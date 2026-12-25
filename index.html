@@ -1417,3 +1417,5 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 
 <script src="rain3d.js"></script><script src="scroll-pages.js"></script>
 <script src="pages.js"></script><script src="sound.js"></script>
+<script>/* the speaker's film: where the host cannot hand it out in pieces an iPhone gives up on it; then it is fetched whole */
+document.querySelectorAll("video.film").forEach(function(v){ var done = 0; function again(){ if (done || !window.fetch) return; done = 1; fetch(v.getAttribute("src")).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){ v.src = URL.createObjectURL(b); v.load(); var q = v.play(); if (q && q.catch) q.catch(function(){}); }).catch(function(){}); } v.addEventListener("error", again); if (v.error) again(); });</script>
