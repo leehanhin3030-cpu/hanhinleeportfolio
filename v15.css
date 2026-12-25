@@ -1,0 +1,13 @@
+/* v15: the light of a work does not stop at its first screen. Every picture gives its own colour to the wall round it, and the room slowly takes the colour of what is being looked at */
+@property --hue{ syntax:"<color>"; inherits:true; initial-value:#060607; }
+#v-reel, #v-about{ --hue:#060607; transition:--hue 2.4s cubic-bezier(.3, 0, .3, 1); }
+.hue{ position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(120% 95% at 50% 42%, var(--hue), #060607 78%); opacity:0; } .hue.on{ opacity:1; }
+.hue::after{ content:""; position:absolute; inset:0; background:var(--grain); }   /* a breath of grain, so the dark has no steps */
+#v-reel > .work, #v-about > .work{ position:relative; z-index:1; isolation:isolate; } #v-reel .wbar{ z-index:20; }
+.halo{ position:absolute; z-index:-1; left:-16%; top:-24%; width:132%; height:148%; pointer-events:none; opacity:0; transform:scale(.82); -webkit-mask-image:radial-gradient(closest-side, #000 42%, transparent); mask-image:radial-gradient(closest-side, #000 42%, transparent); }
+.lamp.seen > .halo{ opacity:.56; transform:none; transition:opacity 3s cubic-bezier(.3, 0, .2, 1) calc(var(--w, 0ms) + 120ms), transform 3.4s cubic-bezier(.16, 1, .3, 1) calc(var(--w, 0ms) + 120ms); }
+.rm-p, .rm-r > figure, .rm-card, .rm-unit > figure{ position:relative; }
+@media (prefers-reduced-motion:reduce){ .hue{ transition:none; } .halo{ opacity:.36; transform:none; } }
+#v-reel:not(.over):not(.ended) .wbar-in, .sheet > .vtop{ background:color-mix(in srgb, var(--hue) 58%, #060607) !important; }
+@media (prefers-reduced-motion:reduce){ #v-reel, #v-about{ transition:none; } }
+.thru-in::before{ height:46vh !important; background:linear-gradient(#060607, rgba(6,6,7,.72) 34%, rgba(6,6,7,.24) 70%, transparent) !important; transition:opacity .7s linear !important; }

@@ -1,0 +1,9 @@
+/* v23 */
+#v-reel.turn .wbar :is(.me > span, .wnav > *){ background:linear-gradient(90deg, var(--vl) var(--day), #0B0B0C var(--day)) !important; -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important; transition:none; }
+#v-reel.turn .wbar .wnow span{ color:transparent !important; }
+/* About opened by its address: the pictures wait for nobody, the light comes to them */
+.ab-hall.gl .rm-r img, .ab-hall.gl > canvas{ transition:opacity 1.1s linear; } .ab-hall.gl.is-early .rm-r img{ opacity:1; } .ab-hall.gl.is-early > canvas{ opacity:0; }
+@media (prefers-reduced-motion:reduce){ .ab-hall.gl .rm-r img, .ab-hall.gl > canvas{ transition:none; } }
+.dv-first > canvas.held{ position:absolute; inset:auto; opacity:1; transition:opacity 1.1s linear; } .dv-first > canvas.held.gone{ opacity:0; }
+#dive{ transition:opacity 1.1s linear; } .held9{ position:absolute; z-index:0; pointer-events:none; opacity:0; transition:opacity 1.1s linear; } .st-menu.gl.is-early .held9{ opacity:1; } .nine.wait9 #dive, .waitday #dive{ opacity:0 !important; transition:none; } body:is(.waitday, .daycomes) .home.home{ background:#F3F2EE !important; }
+@media (prefers-reduced-motion:reduce){ .held9, #dive{ transition:none; } }

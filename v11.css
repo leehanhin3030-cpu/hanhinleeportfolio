@@ -1,0 +1,109 @@
+/* v11: less. One quiet room, one light at a time, one size of title, one line under it. Everything stands on the same two margins and the same foot */
+:root{ --vf:clamp(26px, 4.6vh, 48px); --v1:clamp(30px, 3.05vw, 60px); --v2:clamp(26px, 2.35vw, 46px); --vb:clamp(16px, 1.14vw, 20px); --vs:clamp(14px, .97vw, 16px); --vl:#EFEDE8; --vd:#A3A09A; }
+/* the first screen: the name, who, and that there is more */
+.dv-list{ display:none !important; }
+#home .dv-role{ position:absolute !important; top:auto !important; right:auto !important; left:var(--gl) !important; bottom:var(--vf) !important; margin:0 !important; font:400 var(--vb)/1.4 "Noto Sans KR", sans-serif !important; letter-spacing:-.01em !important; color:var(--vl) !important; }
+.st-nav{ display:flex !important; top:auto !important; right:var(--gr) !important; bottom:calc(var(--vf) - 12px) !important; transform:none !important; } .st-nav button{ opacity:0; } .st-nav:has(button:first-child:disabled) button:last-child, .st-nav button:focus-visible{ opacity:1; } .st-nav:not(:has(button:first-child:disabled)){ pointer-events:none; }
+/* a work: number and kind, its name; then what it was, and the way in. The same four places every time */
+.dv-cap, .st-panel.dv .dv-cap, .thru .dv-cap, .dv-first .dv-cap{ padding:0 var(--gr) var(--vf) var(--gl) !important; display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 6fr) auto !important; grid-template-rows:auto auto !important; column-gap:clamp(24px, 3vw, 60px); row-gap:clamp(6px, 1vh, 12px) !important; align-content:end !important; align-items:baseline !important; }
+.dv-cap::after, .dv-cap::before{ display:none !important; }
+.dv-cap .dv-txt{ display:contents !important; }
+.dv-cap h2, .thru .dv-cap b, .dv-first .dv-cap h2{ grid-area:2 / 1; margin:0 !important; font:300 var(--v1)/1.18 Hahmlet, serif !important; letter-spacing:-.045em !important; white-space:nowrap !important; color:var(--vl) !important; }
+.dv-cap .dv-k{ grid-area:1 / 1; font:400 var(--vs)/1.4 "Noto Sans KR", sans-serif !important; letter-spacing:0 !important; color:var(--vd) !important; white-space:pre; }
+.dv-cap .dv-txt p, .thru .dv-txt i{ grid-area:2 / 2; margin:0 !important; max-width:34em !important; font:400 var(--vb)/1.6 "Noto Sans KR", sans-serif !important; letter-spacing:-.01em !important; color:var(--vl) !important; }
+.dv-cap .dv-go{ grid-area:2 / 3; margin:0 !important; font:500 var(--vb)/1.6 "Noto Sans KR", sans-serif !important; color:var(--vl) !important; white-space:nowrap; border:0 !important; padding:0 !important; text-decoration:underline; text-underline-offset:.42em; text-decoration-thickness:1px; }
+.ui > .top{ background:none !important; }
+/* the works: nine pictures at rest on the wall, with room between them */
+.wl{ gap:clamp(18px, 3.2vh, 34px) clamp(24px, 2.8vw, 52px); padding:calc(var(--belt-h) + clamp(8px, 2vh, 24px)) 11vw clamp(22px, 4vh, 44px); }
+.wl-g{ display:none; } .wl-i b, .wl-i.thin b{ font-size:clamp(17px, 1.2vw, 24px); margin-top:10px; } .wl-i small{ color:var(--vd); font-size:var(--vs); }
+/* daylight: only the address */
+.st-panel.dv .st-contact{ display:block !important; position:absolute; inset:0; } .st-panel.dv .st-dark{ display:none !important; }
+.st-panel.dv .st-reach{ position:absolute; left:var(--gl); right:var(--gr); bottom:var(--vf); padding:0 !important; }
+.st-panel.dv .st-reach h2, .st-panel.dv .st-reach .h2{ margin:0 0 clamp(6px, 1vh, 12px) !important; font:400 var(--vs)/1.4 "Noto Sans KR", sans-serif !important; letter-spacing:0 !important; color:#5E5C57 !important; }
+.st-panel.dv .st-mail{ margin:0 !important; } .st-panel.dv .st-mail .mail{ font:300 clamp(24px, 4.6vw, 92px)/1.2 Hahmlet, serif !important; letter-spacing:-.045em !important; color:#0B0B0C !important; text-decoration:none; }
+.st-panel.dv .st-btn{ position:absolute; right:0; left:auto; bottom:.5em; width:auto; white-space:nowrap; min-height:44px; margin:0 !important; padding:0 !important; border:0 !important; background:none !important; font:500 var(--vb)/1.6 "Noto Sans KR", sans-serif !important; color:#0B0B0C !important; text-decoration:underline; text-underline-offset:.42em; text-decoration-thickness:1px; }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
+  :root{ --vf:calc(26px + env(safe-area-inset-bottom, 0px)); --v1:clamp(30px, 8.6vw, 52px); --v2:clamp(25px, 6.7vw, 42px); --vb:clamp(16px, 4.2vw, 19px); --vs:15px; }
+  .dv-cap, .st-panel.dv .dv-cap, .thru .dv-cap, .dv-first .dv-cap{ grid-template-columns:minmax(0, 1fr) !important; grid-template-rows:auto !important; row-gap:8px !important; padding-top:calc(64svh + 8px) !important; align-content:start !important; }
+  .dv-cap .dv-txt p, .thru .dv-txt i{ grid-area:3 / 1; } .dv-cap .dv-go{ grid-area:4 / 1; margin-top:8px !important; }
+  .wl{ padding:12px var(--gr) 40px var(--gl); gap:26px 14px; }
+  .st-panel.dv .st-mail .mail{ font-size:7.6vw !important; } .st-panel.dv .st-btn{ position:static; margin-top:14px; }
+}
+
+/* ===== inside a work. One room, one rule =====
+   twelve columns: what it is stands in the first four, what it says from the fifth on. A picture is as wide as the page or as wide as the text, and always whole */
+#v-reel, #v-about{ background:#060607 !important; color:var(--vl); --ink:#EFEDE8; --ink2:#D8D5CF; --ink3:#A3A09A; }
+#v-reel .wbar-in, #v-reel.ended .wbar-in, #v-reel:not([data-at="hanhin"]):not([data-at="askal"]):not(.over) .wbar-in{ background:#060607 !important; color:var(--vl) !important; border:0 !important; } #v-reel.over .wbar-in{ background:none !important; }
+#v-reel .wbar-in :is(a, button, span){ color:var(--vl) !important; } #v-reel.over-ink .wbar-in :is(a, button, span){ color:#0B0B0C !important; }
+#v-reel.ended .wbar-in, #v-reel.over-ink.ended .wbar-in{ background:none !important; } #v-reel.ended .wbar-in :is(a, button, span){ color:#0B0B0C !important; }
+.dusk{ display:none !important; }
+.dv-first::after{ content:""; position:absolute; inset:auto 0 0; height:16vh; background:linear-gradient(transparent, #060607); pointer-events:none; } .dv-first .dv-cap{ z-index:1; }
+#v-reel .work > .thru{ height:170vh; height:170svh; margin:0 !important; border:0; } .thru-in::before{ content:""; position:absolute; inset:0 0 auto; height:18vh; background:linear-gradient(#060607, transparent); pointer-events:none; z-index:1; } .thru.go .thru-in::before{ opacity:0; } .thru-in::before{ transition:opacity .4s linear; }
+.work{ --vg:clamp(24px, 2.4vw, 44px); --vbeat:clamp(110px, 19vh, 220px); --vnear:clamp(40px, 7vh, 80px); }
+.rm-top, .rm-s, .rm-end, .rm-unit, .rm-two{ display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--vg); padding:0 var(--gr) 0 var(--gl); }
+.rm-top{ padding-top:clamp(90px, 17vh, 190px); } .rm-id{ grid-column:1 / span 4; } .rm-say{ grid-column:5 / -1; }
+.work .rm-id h2{ margin:0 0 4px; font:500 var(--vb)/1.55 "Noto Sans KR", sans-serif; letter-spacing:-.015em; color:var(--vl); max-width:15em; word-break:keep-all; outline:none; }
+.work .rm-id p, .work .rm-k, .work .rm-m, .work .rm-s h3{ margin:0; font:400 var(--vs)/1.65 "Noto Sans KR", sans-serif; letter-spacing:0; text-transform:none; color:var(--vd); max-width:19em; word-break:keep-all; } .work .rm-id .en{ margin-bottom:18px; }
+.work .rm-k{ margin-bottom:10px; }
+.work .rm-say .lead, .work .rm-t .lead{ margin:0; font:300 var(--v2)/1.5 Hahmlet, serif; letter-spacing:-.045em; color:var(--vl); max-width:21em; word-break:keep-all; text-wrap:pretty; }
+.work .rm-c, .work .rm-b > p{ margin:0; font:400 var(--vb)/1.85 "Noto Sans KR", sans-serif; letter-spacing:-.01em; color:#CFCCC5; max-width:36em; word-break:keep-all; text-wrap:pretty; } .work .rm-c{ margin-top:22px; } .work .rm-b > p + p{ margin-top:1em; } .work .rm-b > .rm-m{ font-size:var(--vs); color:var(--vd); margin-bottom:0; }
+.rm-f{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:26px var(--vg); margin:clamp(36px, 6.4vh, 70px) 0 0; } .rm-f dt, .rm-f .fact span{ display:block; margin:0 0 6px; font:400 var(--vs)/1.5 "Noto Sans KR", sans-serif; letter-spacing:0; color:var(--vd); } .rm-f dd, .rm-f .fact b{ display:block; margin:0; font:400 var(--vb)/1.65 "Noto Sans KR", sans-serif; letter-spacing:-.01em; color:var(--vl); word-break:keep-all; }
+.rm-f .fact{ display:block; border:0; padding:0; margin:0; } .rm-f .fact.dup{ display:none; }
+.rm-s, .rm-two{ margin-top:var(--vbeat); } .rm-s h3{ grid-column:1 / span 4; padding-top:.62em; } .rm-t{ grid-column:5 / -1; min-width:0; } .rm-b{ margin-top:clamp(20px, 3.2vh, 34px); }
+.rm-p, .rm-r, .rm-unit, .rm-book, .work .ratio{ margin:var(--vnear) var(--gr) 0 var(--gl); } .rm-top + .rm-p, .rm-top + .rm-book{ margin-top:var(--vbeat); } .rm-p + .rm-p, .rm-p + .rm-r, .rm-r + .rm-r, .rm-r + .rm-p, .rm-unit + .rm-p, .rm-p + .ratio, .ratio + .rm-p{ margin-top:var(--vg); } .rm-r + .rm-r.four{ margin-top:var(--vg); }
+.rm-p img, .rm-p video, .rm-r img, .rm-card img{ display:block; width:100% !important; height:auto !important; max-width:none; margin:0; object-fit:contain; clip-path:none; transform:none; filter:none; position:static; }
+/* the whole width, but never taller than the screen */
+.rm-p.full:not(.rm-cab):not(.rm-rl){ width:min(calc(100% - var(--gl) - var(--gr)), calc((100vh - var(--belt-h) - 40px) * var(--r, 1.7778))); }
+/* as wide as the text: from the fifth column to the edge */
+.rm-p.col, .rm-r.col{ margin-left:calc(var(--gl) + (100% - var(--gl) - var(--gr) + var(--vg)) / 3); } .rm-p.col{ max-width:calc((100vh - var(--belt-h) - 40px) * var(--r)); }
+.rm-r{ display:flex; flex-wrap:wrap; gap:var(--vg); } .rm-r > figure{ flex:var(--r) 1 0; min-width:0; margin:0; } .rm-r > p{ flex:1 0 100%; margin:-8px 0 0; font:400 var(--vs)/1.6 "Noto Sans KR", sans-serif; color:var(--vd); }
+.rm-r .zoom, .rm-p .zoom{ display:block; width:100%; padding:0; margin:0; border:0; background:none; cursor:zoom-in; position:relative; } .zoom::after{ display:none !important; } .rm-r .zoom:focus-visible, .rm-p .zoom:focus-visible{ outline:2px solid #fff; outline-offset:4px; }
+.work .rm-u{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:24px var(--vg); } .work .rm-u li{ font:400 var(--vb)/1.75 "Noto Sans KR", sans-serif; letter-spacing:-.01em; color:#CFCCC5; word-break:keep-all; border:0; padding:0; margin:0; } .work .rm-u b{ display:block; margin-bottom:2px; font:400 var(--vs)/1.6 "Noto Sans KR", sans-serif; color:var(--vd); }
+.work .rm-l{ display:grid; gap:22px; margin:0; max-width:50em; } .work .rm-l > div{ display:grid; grid-template-columns:minmax(8em, 11em) minmax(0, 1fr); column-gap:var(--vg); } .work .rm-l dt{ font:400 var(--vs)/1.95 "Noto Sans KR", sans-serif; color:var(--vd); margin:0; } .work .rm-l dd{ margin:0; font:400 var(--vb)/1.8 "Noto Sans KR", sans-serif; letter-spacing:-.01em; color:#CFCCC5; word-break:keep-all; } .work .rm-l + p, .work .rm-b > p + .rm-l{ margin-top:clamp(30px, 5vh, 54px) !important; }
+.rm-end{ margin-top:var(--vbeat); padding-bottom:var(--vbeat); border:0; } .rm-end .rm-f{ grid-column:5 / -1; margin:0; }
+.work .rm-a{ color:var(--vl); text-decoration:underline; text-underline-offset:.4em; text-decoration-thickness:1px; font:400 var(--vb)/1.6 "Noto Sans KR", sans-serif; }
+/* a picture beside its words: the card in the first four columns' room and a little more */
+.rm-two{ align-items:end; } .rm-card{ grid-column:1 / span 5; margin:0; } .rm-two .rm-s{ grid-column:7 / -1; display:block; margin:0; padding:0; } .rm-two .rm-s h3{ padding:0; margin-bottom:10px; } .rm-card figcaption{ margin-top:14px; } .rm-card .ig-open{ position:static !important; inset:auto; min-height:44px; padding:0 !important; border:0 !important; background:none !important; color:var(--vl) !important; font:400 var(--vb)/1.6 "Noto Sans KR", sans-serif !important; letter-spacing:-.01em; text-transform:none; text-decoration:underline; text-underline-offset:.4em; text-decoration-thickness:1px; cursor:pointer; }
+.work .rm-n{ margin:.12em 0 .16em !important; font:300 clamp(64px, 8.4vw, 170px)/1.05 Hahmlet, serif !important; letter-spacing:-.05em !important; color:var(--vl) !important; } .work .rm-n small{ font:400 var(--vb)/1 "Noto Sans KR", sans-serif; letter-spacing:0; margin:0 .5em 0 0; } .work .rm-n small:last-child:not(:first-child){ margin:0 0 0 .3em; }
+.rm-unit{ padding:0; } .rm-unit figure{ grid-column:span 6; margin:0; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:var(--vg); align-items:center; } .rm-unit .u-img{ position:relative; display:block; aspect-ratio:1; width:100% !important; height:auto !important; overflow:hidden; transform:none; } .rm-unit figcaption{ font:400 var(--vb)/1.75 "Noto Sans KR", sans-serif; color:#CFCCC5; word-break:keep-all; } .rm-unit b{ display:block; font:300 var(--v2)/1.4 Hahmlet, serif; color:var(--vl); }
+.rm-cab, .rm-rl{ overflow:hidden; } .rm-cab .cab, .rm-rl .rl{ margin:0; width:100%; } .rm-rl{ max-width:calc((100vh - var(--belt-h) - 40px) * 1.3337); }
+.lamp{ opacity:0; } .lamp.seen{ opacity:1; transition:opacity 1.3s cubic-bezier(.3, 0, .3, 1) var(--w, 0ms); }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
+  .work{ --vg:14px; --vbeat:96px; --vnear:36px; }
+  .rm-id, .rm-say, .rm-s h3, .rm-t, .rm-end .rm-f, .rm-card, .rm-two .rm-s, .rm-unit figure{ grid-column:1 / -1; } .rm-say{ margin-top:52px; } .rm-s h3{ padding:0 0 10px; } .rm-f, .rm-end .rm-f{ grid-template-columns:1fr; gap:22px; }
+  .rm-p.col, .rm-r.col{ margin-left:var(--gl); } .rm-p, .rm-p.full{ max-width:none !important; width:auto !important; } .rm-two .rm-s{ margin-top:32px; } .work .rm-u, .work .rm-l > div{ grid-template-columns:1fr; } .rm-r.four > figure{ flex:0 0 calc(50% - var(--vg) / 2); } .rm-unit{ row-gap:20px; }
+}
+.rm-top, .rm-s, .rm-end, .rm-two, .rm-p, .rm-r, .rm-unit{ box-sizing:border-box; }
+/* a single picture that cannot fill the width stands in the middle of it */
+.rm-p.full{ margin-left:auto !important; margin-right:auto !important; } .rm-p.full.rm-cab{ margin-left:var(--gl) !important; margin-right:var(--gr) !important; }
+#v-reel .rm .ratio, .work .ratio{ height:min(58vh, 560px) !important; }
+/* about: the same page, the same rule */
+.sheet > .vtop{ background:#060607 !important; border:0 !important; } .sheet > .vtop, .sheet > .vtop .mono, .sheet > .vtop a, .sheet > .vtop a:hover{ color:var(--vl) !important; }
+.rm-ab{ display:block !important; } .work.rm-ab .rm-say h2{ margin:0; font:300 var(--v1)/1.42 Hahmlet, serif; letter-spacing:-.05em; color:var(--vl); word-break:keep-all; outline:none; }
+.rm-ab .rm-top{ padding-top:clamp(70px, 15vh, 170px); } .rm-ab .rm-r{ margin-top:var(--vbeat); } .rm-ab .rm-r a{ display:block; color:var(--vl); text-decoration:none; } .rm-ab .rm-r span{ display:block; margin-top:12px; font:400 var(--vs)/1.5 "Noto Sans KR", sans-serif; color:var(--vd); } .rm-ab .rm-r a:hover span, .rm-ab .rm-r a:focus-visible span{ color:var(--vl); text-decoration:underline; text-underline-offset:.4em; }
+.rm-ab .rm-sk{ margin-top:clamp(64px, 10vh, 120px); } .rm-ab .rm-s h3{ padding-top:.1em; } .rm-ab .rm-l{ gap:12px; } .rm-sk .rm-l dt{ color:var(--vl); font-size:var(--vb); line-height:1.8; } .rm-sk .rm-l dd{ color:var(--vd); }
+.rm-foot{ display:flex; justify-content:space-between; padding:var(--vbeat) var(--gr) var(--vf) var(--gl); } .rm-foot a{ color:var(--vl) !important; font:400 var(--vb)/2.6 "Noto Sans KR", sans-serif !important; letter-spacing:-.01em; text-transform:none; text-decoration:underline; text-underline-offset:.4em; text-decoration-thickness:1px; }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){ .rm-ab .rm-r > figure{ flex:0 0 calc(50% - var(--vg) / 2); } .rm-ab .rm-l > div{ grid-template-columns:minmax(6.5em, 34%) minmax(0, 1fr) !important; } }
+.rm-unit .u-img, .rm-unit .u-img img{ mix-blend-mode:normal !important; opacity:1 !important; filter:none !important; } .rm-f .fact b, .rm-f dd{ font-weight:400 !important; }
+/* words do not jump up; they are lit, like everything else */
+.st-panel.dv .ch, .thru .ch, .st-panel.dv.on .ch, .thru.in .ch{ transform:none !important; transition:none !important; } .dv-cap h2 .wd, .thru .dv-cap b .wd{ clip-path:none !important; }
+.st-panel.dv .dv-cap h2, .thru .dv-cap b{ opacity:0; transition:opacity .25s linear; } .st-panel.dv.on .dv-cap h2, .thru.in .dv-cap b{ opacity:1; transition:opacity .9s cubic-bezier(.3, 0, .3, 1); }
+.st-panel.dv.on .dv-txt > *{ transition:opacity .9s cubic-bezier(.3, 0, .3, 1) .12s !important; }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){ .st-panel.dv .st-mail .mail{ font-size:6.7vw !important; } .rm-p, .rm-p.full{ margin-left:var(--gl) !important; margin-right:var(--gr) !important; } }
+.st-panel.dv .st-reach{ width:auto !important; } .st-panel.dv .st-mail .mail{ border:0 !important; }
+/* the end of the last work is the same daylight and the same address */
+#v-reel .reel-end{ background:#F3F2EE !important; color:#0B0B0C !important; min-height:100vh; min-height:100svh; box-sizing:border-box; padding:0 var(--gr) var(--vf) var(--gl) !important; flex-direction:column; justify-content:flex-end; } #v-reel[data-at="askal"] .reel-end{ display:flex !important; }
+#v-reel .reel-end .proj-head{ border:0 !important; margin:0 0 clamp(6px, 1vh, 12px) !important; padding:0 !important; } #v-reel .reel-end .proj-head .mono, #v-reel .reel-end .cnote{ font:400 var(--vs)/1.5 "Noto Sans KR", sans-serif !important; letter-spacing:0; text-transform:none; color:#5E5C57 !important; margin:0; } #v-reel .reel-end .proj-head .mono:last-child{ display:none; }
+#v-reel .reel-end .mail{ font:300 clamp(24px, 4.6vw, 92px)/1.2 Hahmlet, serif !important; letter-spacing:-.045em !important; color:#0B0B0C !important; border:0 !important; text-decoration:none; align-self:flex-start; margin:0 !important; }
+#v-reel .reel-end .cnote{ margin-top:10px !important; } #v-reel .reel-end .copy{ align-self:flex-start; min-height:44px; margin:8px 0 clamp(40px, 9vh, 90px) !important; padding:0 !important; border:0 !important; background:none !important; font:500 var(--vb)/1.6 "Noto Sans KR", sans-serif !important; letter-spacing:-.01em; color:#0B0B0C !important; text-decoration:underline; text-underline-offset:.42em; text-decoration-thickness:1px; }
+#v-reel .reel-end .room-foot{ border:0 !important; padding:0 !important; margin:0 !important; } #v-reel .reel-end .room-foot a{ color:#0B0B0C !important; font:400 var(--vb)/2.4 "Noto Sans KR", sans-serif !important; letter-spacing:-.01em; text-transform:none; }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){ #v-reel .reel-end .mail{ font-size:6.7vw !important; } }
+/* the address stands in the same daylight the last work clears to: no empty screen between them */
+#v-reel .reel-end{ position:relative; z-index:8; margin-top:-100vh !important; margin-top:-100svh !important; background:none !important; opacity:0; transition:opacity .6s linear; } #v-reel:has(#r-askal .thru.in) .reel-end{ opacity:1; } #v-reel #r-askal > .thru{ height:210vh; height:210svh; }
+#home .dv-role{ padding:0 !important; height:auto !important; min-height:0 !important; line-height:1.6 !important; }
+.leap{ position:fixed; inset:0; z-index:60; overflow:hidden; } .leap > div{ position:absolute; overflow:hidden; } .leap img{ display:block; width:100%; height:100%; max-width:none; object-fit:cover; }
+.thru .dv-cap .dv-txt > *{ opacity:0; transition:opacity .25s linear; } .thru.in .dv-cap .dv-txt > *{ opacity:1; transition:opacity .9s cubic-bezier(.3, 0, .3, 1) .12s; }
+.rm-card .ig-open{ display:inline-block !important; width:auto !important; text-align:left; transform:none !important; margin:0 !important; } .rm-card figcaption{ text-align:left; }
+.work .rm-id p, .work .rm-id .rm-m{ max-width:none; text-wrap:balance; }
+/* a sentence of two lines grows upward: the name and the way in never move */
+@media (min-width:1101px), (min-width:721px) and (orientation:landscape){ .dv-cap, .st-panel.dv .dv-cap, .thru .dv-cap, .dv-first .dv-cap{ align-items:last baseline !important; } }

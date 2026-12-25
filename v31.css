@@ -1,0 +1,20 @@
+/* v31: titles and the first line are written like the sentences inside */
+.is-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media (prefers-reduced-motion:no-preference){
+.st-panel.dv.on .dv-cap h2, .thru.in .dv-cap b{ opacity:1 !important; transition:none !important; }
+.st-panel.dv.on .dv-cap h2 .ch, .thru.in .dv-cap b .ch, .st-panel.on .is-rc{ -webkit-mask:linear-gradient(97deg, #000 44%, transparent 56%) 100% 0 / 260% 100% no-repeat; mask:linear-gradient(97deg, #000 44%, transparent 56%) 100% 0 / 260% 100% no-repeat; animation:is-written .15s linear calc(var(--i, 0) * 46ms + 60ms) both; }
+.st-panel.on .is-rc{ animation-delay:var(--d, 0ms); animation-duration:.13s; }
+}
+/* the brand book: a black book needs light under it. It lies on a pale, lit ground of its own, with the white edge of its paper and its shadow */
+.rm-book{ background:linear-gradient(165deg, #E2E0DC 0%, #CBC9C5 46%, #A9A7A3 100%); padding:clamp(28px, 5.4vh, 60px) clamp(20px, 5.5vw, 110px) clamp(26px, 4.6vh, 52px); box-shadow:0 0 170px 10px rgba(226,224,218,.16); color:#111315; --ink:#111315; --ink2:#2b2d30; --ink3:#2b2d30; }
+.rm-book .book{ margin-top:0 !important; max-width:min(100%, calc((100svh - var(--belt-h, 54px) - 230px) * var(--ar))) !important; }
+.rm-book .book-h{ align-items:baseline; margin-bottom:clamp(16px, 2.6vh, 30px); } .is-bt{ display:inline-flex; flex-wrap:wrap; align-items:baseline; column-gap:18px; } .is-bt b{ font:300 var(--v2)/1.25 Hahmlet, serif; letter-spacing:-.045em; color:#111315; }
+.rm-book .mono, .rm-book .book-btn, .rm-book a{ color:#111315 !important; } .rm-book .book-btn:disabled{ opacity:.38; }
+.rm-book .bk-edge{ background:repeating-linear-gradient(90deg, #F4F3F0 0 1px, #C9C7C2 1px 2px); } .rm-book .bk-l{ box-shadow:-26px 44px 60px -22px rgba(20,20,22,.62), 0 3px 8px rgba(20,20,22,.4); } .rm-book .bk-r{ box-shadow:26px 44px 60px -22px rgba(20,20,22,.62), 0 3px 8px rgba(20,20,22,.4); }
+.rm-book .bk-l::before, .rm-book .bk-r::before{ content:""; position:absolute; left:0; right:0; top:100%; height:5px; background:repeating-linear-gradient(#F4F3F0 0 1px, #C9C7C2 1px 2px); }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){ .rm-book{ margin-left:0 !important; margin-right:0 !important; padding:34px 18px 28px; } }
+/* until the hall is made */
+.rm-deep .rm-p.in-deep, .rm-deep canvas.is-stand{ transition:opacity .8s linear; } .rm-deep.is-bare .rm-p.in-deep{ opacity:1 !important; }
+.rm-deep .rm-p.in-deep img, .rm-deep .rm-p.in-deep video{ width:100%; height:76svh; object-fit:contain; }
+.rm-deep canvas.is-stand{ inset:12% 4% auto; width:92%; height:76%; object-fit:contain; opacity:0; -webkit-mask-image:none; mask-image:none; } .rm-deep.is-bare canvas.is-stand{ opacity:1; }
+.rm-deep .rm-p.in-deep, .rm-deep .rm-p.in-deep > *{ aspect-ratio:auto !important; } .rm-deep .rm-p.in-deep :is(img, video){ position:static !important; display:block; width:100% !important; height:74svh !important; max-height:none !important; object-fit:contain !important; }

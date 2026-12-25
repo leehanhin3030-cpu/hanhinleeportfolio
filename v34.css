@@ -1,0 +1,6 @@
+/* v34: the great pictures keep their water in sight */
+.rm-deep canvas{ -webkit-mask-image:linear-gradient(transparent, #000 13%, #000 93%, transparent); mask-image:linear-gradient(transparent, #000 13%, #000 93%, transparent); }
+.rm-deep canvas.is-stand{ -webkit-mask-image:none; mask-image:none; }
+/* the plain picture is gone before the hall stands there: never two of them at once */
+.rm-deep canvas.is-stand, .rm-deep .rm-p.in-deep{ transition:opacity .18s linear; }
+

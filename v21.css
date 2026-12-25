@@ -1,0 +1,10 @@
+/* v21: easier to read, better paced */
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
+  /* on a phone the words lie over the water: a shade under them, so no wave can shine through a line */
+  .st-panel.dv .dv-cap::before, .dv-first .dv-cap::before, .thru .dv-cap::before{ content:"" !important; display:block !important; position:absolute; left:0; right:0; bottom:0; top:62svh; z-index:-1; opacity:1 !important; background:linear-gradient(transparent, rgba(6,6,7,.62) 9%, rgba(6,6,7,.62) 58%, rgba(6,6,7,.2) 84%, transparent) !important; }
+  .st-panel.dv .dv-cap, .dv-first .dv-cap, .thru .dv-cap{ isolation:isolate; }
+}
+/* where the page meets the hall it is exactly the hall's dark: the grain goes too, or a faint line shows */
+.hue::after{ transition:opacity .9s linear; } .hue.plain::after{ opacity:0; }
+/* the way to a work's great picture is a breath, not a wait */
+.rm-deep{ margin-top:clamp(12px, 3vh, 36px); } .rm-deep.made{ margin-top:clamp(12px, 3vh, 36px); }

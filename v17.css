@@ -1,0 +1,16 @@
+/* v17: About opens in the hall too: four moments over the water, and someone looking */
+.ab-hall > canvas{ display:none; }
+.ab-hall.gl{ position:relative; height:100vh; height:100svh; margin-top:calc(var(--belt-h) * -1); overflow:hidden; } .ab-hall.gl > canvas{ display:block; position:absolute; inset:0; width:100%; height:100%; }
+.ab-hall.gl::after{ content:""; position:absolute; inset:auto 0 0; height:14vh; background:linear-gradient(transparent, #060607); pointer-events:none; }
+.ab-hall.gl .rm-top{ position:absolute; left:0; right:0; top:0; padding-top:calc(var(--belt-h) + 7vh) !important; display:block; padding-left:var(--gl); } .ab-hall.gl .rm-id .rm-m{ display:inline-block; margin-right:18px; }
+.ab-hall.gl .rm-say{ margin-top:14px; } .work.rm-ab .ab-hall.gl .rm-say h2{ font-size:clamp(38px, 4.5vw, 96px); line-height:1.25; letter-spacing:-.06em; }
+.ab-hall.gl .rm-r{ display:block; margin:0; } .ab-hall.gl .rm-r > figure{ position:absolute; margin:0; opacity:1 !important; } .ab-hall.gl .rm-r > figure .halo{ display:none; } .ab-hall.gl .rm-r img{ height:var(--th) !important; opacity:0; } .ab-hall.gl .rm-r span{ margin-top:10px; color:var(--vl); transition:opacity .45s linear; } .ab-hall.gl .rm-r figure.off span{ opacity:.28; }
+.ab-hall.gl .rm-r a{ outline:none; } .ab-hall.gl .rm-r a:focus-visible{ outline:2px solid #fff; outline-offset:5px; }
+#v-about .vtop{ background:none !important; z-index:4; } #v-about .vtop::before{ content:""; position:absolute; inset:0; z-index:-1; background:color-mix(in srgb, var(--hue) 58%, #060607); opacity:0; transition:opacity .3s linear; } #v-about.down .vtop::before{ opacity:1; }
+/* a sentence is lit by a light that goes past it, once */
+@property --sw{ syntax:"<percentage>"; inherits:false; initial-value:-25%; }
+.rm-t.lamp, .rm-say.lamp{ opacity:1; } .rm-t.lamp > *, .rm-say.lamp > *{ opacity:0; } .rm-t.lamp.seen > *, .rm-say.lamp.seen > *{ opacity:1; transition:opacity 1.2s cubic-bezier(.3, 0, .3, 1) calc(var(--w, 0ms) + 520ms); }
+.work .lamp > .lead, .work .lamp > h2{ --sw:-25%; background:linear-gradient(98deg, var(--vl) calc(var(--sw) - 26%), #fff calc(var(--sw) - 9%), rgba(255, 255, 255, 0) var(--sw)); -webkit-background-clip:text; background-clip:text; color:transparent !important; }
+.work .lamp.seen > .lead, .work .lamp.seen > h2{ --sw:130%; opacity:1; transition:--sw 2.1s cubic-bezier(.35, .05, .3, 1) var(--w, 0ms); }
+.work .lamp.lit > .lead, .work .lamp.lit > h2{ background:none; color:var(--vl) !important; }
+@media (prefers-reduced-motion:reduce){ .work .lead, .work h2{ background:none !important; color:var(--vl) !important; opacity:1 !important; } }

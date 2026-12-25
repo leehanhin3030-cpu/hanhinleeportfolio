@@ -1,39 +1,45 @@
 <!doctype html>
 <html lang="ko">
 <meta charset="utf-8">
+<style>html,body,.home,#dive{ background:#060607 !important; }</style>
+<link rel="preload" as="script" href="glyphs.js">
+<link rel="preload" as="script" href="hall.js">
+<link rel="preload" as="script" href="scroll-pages.js">
 <title>이한힌 포트폴리오</title>
+<style>/* the raw text of the first page is only for the script to read */ .home-in{ display:none; } html{ background:#000; }</style>
+<noscript><style>.home-in{ display:block; } .home.intro .home-gap{ visibility:visible; }</style></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="브랜드·제품·패션·캠페인 디자이너 이한힌(Han Hin Lee)의 포트폴리오. 조용히 보고, 끝까지 그립니다.">
+<meta name="description" content="브랜드와 비주얼을 만드는 디자이너 이한힌(Han Hin Lee)의 포트폴리오. 조용히 보고, 끝까지 그립니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanhin.pages.dev/">
 <meta property="og:title" content="이한힌 포트폴리오">
-<meta property="og:description" content="조용히 보고, 끝까지 그립니다. 브랜드·제품·패션·캠페인 디자인 작업 8편.">
+<meta property="og:description" content="조용히 보고, 끝까지 그립니다. 디자인 작업 9편.">
 <meta property="og:image" content="https://hanhin.pages.dev/w/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://hanhin.pages.dev/">
+<script type="application/ld+json" data-levelup>{"@context":"https://schema.org","@type":"Person","name":"이한힌","alternateName":"Han Hin Lee","jobTitle":"디자이너","url":"https://hanhin.pages.dev/"}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='81.5 58 1100 1100'%3E%3Crect x='81.5' y='58' width='1100' height='1100' rx='240' fill='%23111315'/%3E%3Cg fill='none' stroke='%23F8F8F5' stroke-width='64'%3E%3Cpath d='M629 198V298.5'/%3E%3Cpath d='M267 298.5H629A352 352 0 0 1 634 1002.46'/%3E%3Cpath d='M644 411.33A218.5 218.5 0 1 0 856.5 633'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- the name's face, cut down to the two syllables it sets (about 3KB) -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@100..900&text=%ED%95%9C%ED%9E%8C&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@100..900&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@100..900&display=swap"></noscript>
 <style>
 /* the ink intro holds the page back until the name has been written */
 html.intro .arr{ animation-play-state:paused; }
 html.intro-h1 .name h1{ animation:none; visibility:hidden; }
-html.intro-cover body::after{ content:""; position:fixed; inset:0; z-index:59; background:#F8F8F5; }
+html.intro-cover body::after{ content:""; position:fixed; inset:0; z-index:59; background:#F3F2EE; }
 #type-intro{ position:fixed; inset:0; z-index:60; width:100%; height:100%; display:block; cursor:pointer; overflow:hidden; transition:opacity .5s ease; }
 #type-intro.gone{ opacity:0; pointer-events:none; }
 </style>
-<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && location.hash.length < 2) document.documentElement.classList.add("intro", "intro-h1", "intro-cover");</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;300;400;500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;300;400;500;700&display=swap"></noscript>
 <style>
 /* Layout: one screen of white paper, wet. Ink drops land, bloom, and stop.
    Type is ink on paper, small and to the left. Nothing moves unless a drop is falling. */
 :root{
   color-scheme:light;
-  --paper:#F8F8F5;
+  --paper:#F3F2EE;
   --ink:#111315;
   --ink2:#585C60;
   --ink3:#6B6F73;   /* 4.9:1 on paper; the old #8E9195 was 3:1 */
@@ -78,8 +84,10 @@ html{ -webkit-tap-highlight-color:transparent; }
 /* the name: a dry hairline beside the wet ink, so the two never say the same thing */
 .name h1{ margin:0; font-family:"Hahmlet",var(--sans); font-weight:180; font-size:clamp(74px,10.5vw,176px); line-height:.86; letter-spacing:-.05em; }
 .name p{ margin:32px 0 0; max-width:28ch; color:var(--ink2); font-size:15px; }
+.name p.name-role{ margin-top:26px; color:var(--ink); font-size:clamp(16px, 1.3vw, 19px); font-weight:400; max-width:none; }
+.name p.name-role + p{ margin-top:10px; }
 .name .mono{ margin-top:14px; max-width:none; font-size:11px; line-height:1.8; color:var(--ink3); }
-@media (max-width:720px){ .name p{ margin-top:24px; } }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){ .name p{ margin-top:24px; } }
 /* the hint is also the keyboard's way to drop ink */
 .hint{ pointer-events:auto; display:block; margin:10px 0 0; padding:0; border:0; background:none; cursor:pointer;
   font-family:var(--sans); font-size:12px; color:var(--ink3); transition:opacity .8s ease, color .2s; }
@@ -87,7 +95,7 @@ html{ -webkit-tap-highlight-color:transparent; }
 .hint:focus-visible{ outline:2px solid var(--ink); outline-offset:4px; }
 .hint.off{ opacity:.5; }
 
-@media (max-width:720px){
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
   .top{ flex-wrap:wrap; row-gap:8px; }
   .top nav{ gap:16px; }
   .bottom{ flex-direction:column; align-items:flex-start; }
@@ -129,7 +137,7 @@ a.irow:hover b, a.irow:focus-visible b{ transform:translateX(10px); }
 a.irow:focus-visible{ outline:2px solid var(--ink); outline-offset:4px; }
 .irow.off b{ color:#9C9FA2; }
 .top nav a[aria-expanded="true"]{ color:var(--ink); text-decoration:underline; text-underline-offset:5px; }
-@media (max-width:720px){
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
   .mid{ grid-template-columns:minmax(0,1fr); }
   .name h1{ font-size:clamp(80px, 22vw, 120px); }
   /* on a phone the list rises over the lower half of the sheet */
@@ -168,11 +176,11 @@ a.irow:focus-visible{ outline:2px solid var(--ink); outline-offset:4px; }
 a.row{ cursor:pointer; }
 a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 .row.off .nm{ color:#9C9FA2; }
-@media (max-width:720px){ .row{ grid-template-columns:1fr; gap:6px; padding:18px 0; } }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){ .row{ grid-template-columns:1fr; gap:6px; padding:18px 0; } }
 
 /* a room: no paper, one lamp */
 .room{ z-index:7; background:var(--paper); }
-.stage{ position:relative; height:100vh; height:100svh; min-height:520px; overflow:hidden; background:#04060A; color:#EEF3F6; touch-action:pan-y; }
+.stage{ padding:8px 0; position:relative; height:100vh; height:100svh; min-height:520px; overflow:hidden; background:#000; color:#EEF3F6; touch-action:pan-y; }
 /* the room keeps the ordinary cursor: on near-black it stays findable, and it is plainly what pushes the light */
 .stage img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }   /* until layout places it */
 /* on a narrow screen the whole car is shown; its render's edges melt into the room */
@@ -198,7 +206,7 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
   color:#C4CCD3; border:1px solid rgba(238,243,246,.32); padding:13px 26px; transition:color .22s, border-color .22s; }
 .illum:hover, .illum:focus-visible{ color:#EEF3F6; border-color:rgba(238,243,246,.85); }
 .illum:focus-visible{ outline:1px solid rgba(238,243,246,.85); outline-offset:3px; }
-@media (max-width:720px){
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
   .stage-hud{ flex-wrap:wrap; row-gap:18px; align-items:flex-end; }
   .illum{ order:-1; flex:1 0 100%; padding:16px 0; }
 }
@@ -228,13 +236,13 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 .acts .brief div{ border-color:rgba(238,243,246,.22); }
 .acts .brief dt{ color:rgba(238,243,246,.5); }
 .acts .brief dd{ color:#EEF3F6; }
-.acts-dark{ background:#04060A; }
-.acts-warm{ background:linear-gradient(#04060A, #2A2522 70%, #2A2522); }
+.acts-dark{ background:#000; }
+.acts-warm{ background:#000; padding-top:8px; }
 .acts-fade{ height:clamp(120px, 24vh, 260px); background:linear-gradient(#2A2522, var(--paper)); }
 .act{ max-width:1180px; margin:0 auto; padding:clamp(80px,14vh,170px) var(--gr) 0 var(--gl); }
 .acts-warm .act{ padding-bottom:clamp(40px,8vh,90px); }
 .act-h{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; }
-.act-h h3{ margin:0; font-size:clamp(52px, 9vw, 132px); font-weight:700; letter-spacing:-.02em; line-height:.9; text-transform:uppercase; }
+.act-h h3{ margin:0; font-size:clamp(44px, 6.4vw, 92px); font-weight:700; letter-spacing:-.02em; line-height:.9; text-transform:uppercase; }
 .act-h h3 small{ display:block; font-size:.42em; letter-spacing:.02em; }
 .act-h .mono{ padding-top:.6em; color:inherit; opacity:.6; white-space:nowrap; }
 .act-row{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(28px,5vw,80px); align-items:end; margin-top:clamp(36px,6vh,64px); }
@@ -244,7 +252,7 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 .act-pair{ display:grid; grid-template-columns:1fr 1.5fr; gap:clamp(10px,1.6vw,20px); margin-top:clamp(10px,1.6vw,20px); align-items:start; }
 .act-paper{ color:var(--ink); }
 .act-paper .act-h .mono{ opacity:.5; }
-@media (max-width:720px){
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
   .act-row, .act-pair{ grid-template-columns:1fr; }
   .act-h{ flex-direction:column-reverse; gap:10px; }
   .act-h .mono{ padding-top:0; }
@@ -265,7 +273,7 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 .act .post{ max-width:420px; justify-self:end; width:100%; }
 .act-link{ border-bottom:1px solid currentColor; }
 .act .why{ margin-top:8px; }
-@media (max-width:720px){ .act-pair.even{ grid-template-columns:1fr 1fr; } .act .post{ justify-self:stretch; max-width:none; } }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){ .act-pair.even{ grid-template-columns:1fr 1fr; } .act .post{ justify-self:stretch; max-width:none; } }
 
 /* a sheet: a work that stays on paper. The two posts sit side by side as they were published */
 .sheet{ z-index:7; background:var(--paper); }
@@ -274,10 +282,10 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 .feed{ display:grid; grid-template-columns:repeat(2, minmax(0, 420px)); justify-content:center; gap:clamp(24px,4vw,64px); margin:56px 0 0; }
 .post{ margin:0; }
 /* the embed keeps a 4:5 card plus Instagram's own header and footer */
-.ig{ container-type:inline-size; background:#fff; box-shadow:0 0 0 1px rgba(17,19,21,.1); }
+.ig{ container-type:inline-size; }
 .ig iframe{ display:block; width:100%; height:calc(100cqw * 1.25 + 214px); border:0; }
 .ig img{ display:block; width:100%; height:auto; }
-.ig-open{ display:block; width:100%; padding:13px 0; border:0; border-top:1px solid rgba(17,19,21,.1); background:#fff; color:var(--ink); cursor:pointer;
+.ig-open{ display:block; width:100%; padding:13px 0; border:0; background:#fff; color:var(--ink); cursor:pointer;
           font-size:11px; letter-spacing:.12em; }
 .ig-open:hover, .ig-open:focus-visible{ background:var(--ink); color:var(--paper); }
 .post figcaption{ display:grid; gap:6px; margin-top:16px; }
@@ -288,14 +296,15 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 .sheet h2:focus{ outline:none; }
 /* the works, one long sheet: HANHIN's dark stage first, then paper to the end; between works only white space and the head's hairline */
 .reel{ z-index:7; background:var(--paper); }
-.dusk{ height:clamp(120px, 26vh, 280px); background:linear-gradient(#04060A, var(--paper)); }
+.dusk{ height:clamp(120px, 26vh, 280px); background:linear-gradient(#000, var(--paper)); }
 .reel .proj h2{ font-size:clamp(38px, 5.4vw, 84px); word-break:keep-all; line-height:1.08; }
 .reel h2:focus{ outline:none; }
 /* where you are: a thin line of type over the work, light on the dark stage and dark on paper */
 .wbar{ position:sticky; top:0; z-index:8; height:0; mix-blend-mode:difference; }
-.wbar-in{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:calc(18px + env(safe-area-inset-top, 0px)) var(--gr) 0 var(--gl); color:#F8F8F5; }
+.wbar-in{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:calc(18px + env(safe-area-inset-top, 0px)) var(--gr) 0 var(--gl); color:#F3F2EE; }
 .wbar-in .mono{ color:inherit; }
 .wnow{ all:unset; cursor:pointer; font-family:var(--mono); font-size:11px; letter-spacing:.09em; text-transform:uppercase; white-space:nowrap; }
+.wkind{ font-family:var(--sans); letter-spacing:0; opacity:.72; margin-left:4px; }
 .wnow:focus-visible, .wbar-in a:focus-visible{ outline:1px solid currentColor; outline-offset:4px; }
 .wmenu{ position:fixed; z-index:9; top:calc(44px + env(safe-area-inset-top, 0px)); right:var(--gr); width:min(340px, calc(100vw - 32px));
   background:var(--paper); box-shadow:0 0 0 1px rgba(17,19,21,.14), 0 18px 40px rgba(17,19,21,.12); padding:6px 16px; }
@@ -311,7 +320,7 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 .work.on{ display:block; }
 .reel.swap .work.on{ opacity:0; }
 .reel-end{ display:none; }
-.reel[data-at="emart"] .reel-end{ display:block; }
+.reel[data-at="askal"] .reel-end{ display:block; }
 .wnav{ display:flex; align-items:baseline; gap:18px; }
 .wstep{ padding:4px 2px; }
 .wstep[aria-disabled="true"]{ opacity:.3; pointer-events:none; }
@@ -347,9 +356,11 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 /* eight cards: four by two on a wide screen, two by four on a phone, filling the window either way */
 .hero-wall{ display:grid; grid-template-columns:repeat(4, 1fr); grid-template-rows:repeat(2, 1fr); background:#E8E4DA; }
 .hero-cap{ position:absolute; z-index:2; left:0; right:0; bottom:calc(26px + env(safe-area-inset-bottom, 0px)); margin:0; display:flex; justify-content:space-between; gap:24px;
-  padding:0 var(--gr) 0 var(--gl); color:#F8F8F5; mix-blend-mode:difference; }
+  padding:0 var(--gr) 0 var(--gl); color:#F3F2EE; mix-blend-mode:difference; }
 .hero-cap .mono{ color:inherit; }
-@media (max-width:720px){
+/* the seam fades the foot of the hero away; the caption stands just above it, where it can still be read */
+.reel.st-seams .hero-cap{ bottom:calc(16vh + env(safe-area-inset-bottom, 0px)); }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
   .hero-split{ grid-template-columns:1fr; }
   .hero-side{ display:none; }
   .wnav{ gap:12px; }
@@ -364,7 +375,7 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 .slit img{ width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(.9); transform:scale(1.04); transition:filter .45s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
 .slit-type{ display:grid; place-items:center; height:100%; font-weight:200; font-size:clamp(40px,6vw,96px); letter-spacing:-.04em; color:#B9BCBE; white-space:nowrap; }
 .slit::after{ content:""; position:absolute; inset:-12%;
-  background:radial-gradient(42% 80% at 34% 56%, rgba(4,6,10,.32), rgba(4,6,10,.8) 58%, rgba(4,6,10,.93) 100%);
+  background:radial-gradient(42% 80% at 34% 56%, rgba(0,0,0,.32), rgba(0,0,0,.8) 58%, rgba(0,0,0,.93) 100%);
   transition:opacity .45s ease, transform .45s ease; }
 .tease:hover .slit::after, .tease:focus-visible .slit::after{ opacity:.55; transform:scale(1.1); }
 .tease:hover .slit img, .tease:focus-visible .slit img{ transform:scale(1.01); }
@@ -381,7 +392,7 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 @media (max-width:900px){ .skills{ grid-template-columns:1fr; } }
 /* long Korean titles break between words, never inside one */
 .sheet .proj h2{ font-size:clamp(38px, 5.4vw, 84px); word-break:keep-all; line-height:1.08; }
-@media (max-width:720px){ .feed{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){ .feed{ grid-template-columns:minmax(0,1fr); } }
 
 /* a work's images: one grid per room, columns set where it is used; wide images run the full row */
 .gal{ display:grid; grid-template-columns:var(--cols, 1fr); gap:clamp(10px, 1.6vw, 20px); margin:48px 0 0; }
@@ -389,14 +400,14 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 .gal img{ display:block; width:100%; height:100%; object-fit:cover; background:#ECECE8; }
 .gal .wide{ grid-column:1 / -1; height:auto; }
 .gal.tall img{ aspect-ratio:9 / 16; object-position:top; }
-@media (max-width:720px){ .gal{ grid-template-columns:1fr 1fr !important; } .gal > img:last-child:nth-child(odd):not(.wide){ grid-column:1 / -1; } }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){ .gal{ grid-template-columns:1fr 1fr !important; } .gal > img:last-child:nth-child(odd):not(.wide){ grid-column:1 / -1; } }
 .gal-h{ display:flex; justify-content:space-between; gap:16px; margin:72px 0 0; padding-top:12px; border-top:1px solid var(--ink);
         font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink2); }
 .gal-h span + span{ color:var(--ink3); }
 .gal-h + .gal{ margin-top:18px; }
 .gal.fit{ align-items:center; }
 .gal.fit img{ height:auto; }
-@media (max-width:720px){
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
   .hero-wall{ grid-template-columns:repeat(2, 1fr); grid-template-rows:repeat(4, 1fr); }
   .hero-contain.pair{ flex-direction:column; }
   .hero-contain.pair img{ max-width:100%; max-height:calc(50% - 11px); }
@@ -405,7 +416,7 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 }
 .why{ list-style:none; margin:24px 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px 32px; max-width:900px; font-size:14px; color:var(--ink2); }
 .why b{ display:block; margin-bottom:4px; font-family:var(--mono); font-size:11px; font-weight:400; letter-spacing:.12em; color:var(--ink); }
-@media (max-width:720px){ .why{ grid-template-columns:1fr; } }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){ .why{ grid-template-columns:1fr; } }
 
 /* below the first sheet: scroll on and the paper carries a short look at the work, three of them large, then the rest by name.
    The first screen of it is clear, so the ink and the name stay where they were; a press there still drops ink */
@@ -422,7 +433,6 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 .home-more{ display:inline-block; margin-top:28px; border-bottom:1px solid rgba(17,19,21,.3); color:var(--ink2); text-decoration:none; transition:color .2s, border-color .2s; }
 .home-more:hover, .home-more:focus-visible{ color:var(--ink); border-color:var(--ink); }
 .feat{ display:block; color:var(--ink); text-decoration:none; }
-.feat .act-h h3 small{ font-size:.26em; letter-spacing:.06em; margin-bottom:.5em; }
 .feat .act-row img, .feat-img{ transition:transform 1.2s cubic-bezier(.2,.7,.2,1); }
 .feat:hover .act-row > img, .feat:hover .feat-img, .feat:focus-visible .act-row > img, .feat:focus-visible .feat-img{ transform:scale(1.02); }
 .feat .go{ display:inline-block; margin-top:8px; color:var(--ink); border-bottom:1px solid currentColor; transition:transform .35s cubic-bezier(.2,.7,.2,1); }
@@ -440,7 +450,7 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 /* scrolled down, the name steps aside */
 .mid{ transition:opacity .35s ease; }
 .ui.down .mid{ opacity:0; visibility:hidden; transition:opacity .35s ease, visibility 0s .35s; }
-@media (max-width:720px){
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
   .home-end{ flex-direction:column; gap:6px; }
 }
 
@@ -459,9 +469,9 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 .ui > .top{ position:relative; min-height:54px; align-items:center; flex-wrap:nowrap; }
 @media (max-width:360px){ .ui > .top > p{ display:none; } }
 .sheet > .vtop{ position:sticky; top:0; z-index:3; min-height:var(--belt-h); align-items:center;
-  padding:env(safe-area-inset-top, 0px) var(--gr) 0 var(--gl); background:var(--belt); }
+  padding:calc(8px + env(safe-area-inset-top, 0px)) var(--gr) 8px var(--gl); background:var(--belt); }
 .wbar{ mix-blend-mode:normal; }
-.wbar-in{ align-items:center; min-height:var(--belt-h); padding:env(safe-area-inset-top, 0px) var(--gr) 0 var(--gl);
+.wbar-in{ align-items:center; min-height:var(--belt-h); padding:calc(8px + env(safe-area-inset-top, 0px)) var(--gr) 8px var(--gl);
   color:var(--belt-ink); background:var(--belt); }
 .wmenu{ top:calc(var(--belt-h) + 8px); }
 
@@ -484,7 +494,7 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 .bk-l::after{ background:linear-gradient(to left, rgba(0,0,0,.5), rgba(0,0,0,.12) 4%, rgba(255,255,255,.04) 9%, rgba(0,0,0,0) 16%); }
 .bk-r::after{ background:linear-gradient(to right, rgba(0,0,0,.5), rgba(0,0,0,.12) 4%, rgba(255,255,255,.04) 9%, rgba(0,0,0,0) 16%); }
 /* the stack of pages under each side; thicker on the side that has more of the book */
-.bk-edge{ position:absolute; top:4px; bottom:4px; pointer-events:none; background:repeating-linear-gradient(to right, #26272a 0 1px, #111214 1px 2px); }
+.bk-edge{ position:absolute; top:4px; bottom:4px; pointer-events:none; background:#1b1c1f; }
 .bk-edge.l{ right:100%; }
 .bk-edge.r{ left:100%; }
 /* shadow the turning leaf throws on the page beneath it */
@@ -502,33 +512,56 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 .book-btn{ font:inherit; font-family:var(--mono); font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink); background:none; border:0; border-bottom:1px solid currentColor; padding:6px 0; cursor:pointer; }
 .book-btn:disabled{ opacity:.25; cursor:default; }
 .book-btn:focus-visible, .book:focus-visible .book-stage{ outline:2px solid var(--ink); outline-offset:3px; }
+/* the HANHIN mark on the opening drop: drawn in shadow, then lit once */
+.hmark{ position:absolute; z-index:3; width:0; height:0; color:var(--ink); text-decoration:none; }
+.hmark svg{ position:absolute; height:calc(var(--r) * 1.06); width:auto; aspect-ratio:768 / 860; left:0; top:0; transform:translate(-50%, -50%); overflow:visible; }
+.hmark path{ fill:none; stroke-width:31; stroke-linecap:butt; }
+.hm-dim path{ stroke:#4b4f56; stroke-dasharray:1 1; stroke-dashoffset:1; transition:stroke-dashoffset .5s cubic-bezier(.35,.1,.25,1); }
+.hm-dim .s2{ transition-duration:.85s; }
+.hm-dim .s3{ transition-duration:.7s; }
+.hmark.on .hm-dim path{ stroke-dashoffset:0; }
+.hmark.on .hm-dim .s1{ transition-delay:.05s; }
+.hmark.on .hm-dim .s2{ transition-delay:.4s; }
+.hmark.on .hm-dim .s3{ transition-delay:1.3s; }
+.hm-lit path{ stroke:#F6F5F1; }
+.hm-sweep{ transform:translateX(0); transition:transform 1.2s cubic-bezier(.45,0,.2,1) 2.1s; }
+.hmark.on .hm-sweep{ transform:translateX(900px); }
+.hmark.now *{ transition:none !important; }
+.hmark-cap{ position:absolute; left:0; top:calc(var(--r) * 1.02); transform:translateX(-50%); white-space:nowrap; font-size:14px; color:var(--ink2);
+  opacity:0; transition:opacity .6s ease 2.9s; border-bottom:1px solid transparent; padding-bottom:2px; }
+.hmark-cap .mono{ letter-spacing:.06em; margin-right:6px; color:var(--ink); }
+.hmark-cap > span:not(.mono){ color:var(--ink3, #6b6f76); margin:0 4px; }
+.hmark.on .hmark-cap{ opacity:1; }
+.hmark:hover .hmark-cap, .hmark:focus-visible .hmark-cap{ color:var(--ink); border-color:currentColor; }
+.hmark:focus-visible{ outline:none; }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){ .hmark-cap{ font-size:13px; } .mid{ align-items:start; padding-top:clamp(20px, 4vh, 40px); } }
 </style>
-
-<canvas id="paper" aria-label="흰 종이 위에 먹 방울이 떨어져 번지다 멈춘다. 누르면 한 방울이 떨어진다"></canvas>
+<link rel="stylesheet" href="v3.css" id="v3">
+<link rel="stylesheet" href="v7.css">
+<link rel="stylesheet" href="v8.css">
+<link rel="stylesheet" href="v9.css">
+<link rel="stylesheet" href="v10.css"><link rel="stylesheet" href="v11.css"><link rel="stylesheet" href="v15.css"><link rel="stylesheet" href="v16.css"><link rel="stylesheet" href="v17.css"><link rel="stylesheet" href="v18.css"><link rel="stylesheet" href="v19.css"><link rel="stylesheet" href="v20.css"><link rel="stylesheet" href="v21.css"><link rel="stylesheet" href="v22.css"><link rel="stylesheet" href="v23.css"><link rel="stylesheet" href="v24.css"><link rel="stylesheet" href="v25.css"><link rel="stylesheet" href="v26.css"><link rel="stylesheet" href="v27.css"><link rel="stylesheet" href="v31.css">
+<link rel="stylesheet" href="v34.css">
+<link rel="stylesheet" href="v39.css">
 
 <div class="ui">
   <div class="top arr" style="--d:.2s">
-    <a class="mono me" href="#" aria-label="처음 화면으로">이한힌 · Han Hin Lee</a>
-    <nav aria-label="사이트"><a href="#works" id="works-toggle" aria-controls="works-panel" aria-expanded="false">Works</a><a href="#about">About</a><a href="#contact" id="contact-toggle" aria-controls="contact-panel" aria-expanded="false">Contact</a></nav>
+    <a class="mono me" href="#" aria-label="이한힌, 처음 화면으로"><svg class="hh" viewBox="247 178 768 860" aria-hidden="true"><g class="hh-g"><path d="M629.5 198V306"/><path d="M267 306H631A348 348 0 0 1 631 1002"/><path d="M636 414A218 218 0 1 0 854 632"/></g><g class="hh-l"><path pathLength="1" d="M629.5 198V306"/><path pathLength="1" d="M267 306H631A348 348 0 0 1 631 1002"/><path pathLength="1" d="M636 414A218 218 0 1 0 854 632"/></g></svg><span>이한힌</span></a>
+    <nav aria-label="사이트"><a href="#works" id="works-toggle" aria-controls="works-panel" aria-expanded="false">작업</a><a href="#about">소개</a><a href="#contact" id="contact-toggle" aria-controls="contact-panel" aria-expanded="false">연락</a></nav>
   </div>
   <div class="mid">
-    <div class="name">
-      <h1 class="arr" style="--d:.5s">한힌</h1>
-      <p class="arr" style="--d:.8s">크고 맑은 흰 종이에 먹 한 방울. 번진 만큼이 그림이 된다.</p>
-      <p class="mono arr" style="--d:1s">Portfolio 2022~2026</p>
-      <button class="hint arr" id="hint" type="button" style="--d:1.1s">누르면 먹이 떨어집니다</button>
-    </div>
     <!-- the works open on this same sheet, in the paper to the right of the name; no page of their own -->
     <nav class="panel" id="works-panel" aria-label="작업 목록">
-      <div class="ihead"><span class="k">Works 작업</span><span class="k">08</span></div>
-      <a class="irow" href="#hanhin" data-room="hanhin"><span class="k">01</span><b>HANHIN</b><span class="k">브랜드 아이덴티티</span><span class="k yr">2026</span></a>
-      <a class="irow" href="#relic"><span class="k">02</span><b>유물이 된 슈퍼카</b><span class="k">조각 &middot; 졸업작품</span><span class="k yr">2024</span></a>
-      <a class="irow" href="#speaker"><span class="k">03</span><b>빗물 스피커</b><span class="k">제품 컨셉</span><span class="k yr">2026</span></a>
-      <a class="irow" href="#bag"><span class="k">04</span><b>트위드 백</b><span class="k">패션 소품</span><span class="k yr">2025</span></a>
-      <a class="irow" href="#cardnews"><span class="k">05</span><b>엔터테크 카드뉴스</b><span class="k">실무 &middot; SBA</span><span class="k yr">2026</span></a>
-      <a class="irow" href="#beauty"><span class="k">06</span><b>Beauty Seoul 2026</b><span class="k">기업연계 &middot; 행사 아이덴티티</span><span class="k yr">2026</span></a>
-      <a class="irow" href="#ediya"><span class="k">07</span><b>이디야</b><span class="k">교육 과제 &middot; 캠페인</span><span class="k yr">2026</span></a>
-      <a class="irow" href="#emart"><span class="k">08</span><b>이마트</b><span class="k">교육 과제 &middot; 카드뉴스</span><span class="k yr">2026</span></a>
+      <div class="ihead"><span class="k">Works 작업</span><span class="k">09</span></div>
+      <a class="irow" href="#beauty"><span class="k">01</span><b>뷰티 서울 2026</b><span class="k">기업연계 &middot; 행사 아이덴티티</span><span class="k yr">2026</span></a>
+      <a class="irow" href="#cardnews"><span class="k">02</span><b>엔터테크 카드뉴스</b><span class="k">실무 &middot; SBA</span><span class="k yr">2026</span></a>
+      <a class="irow" href="#hanhin" data-room="hanhin"><span class="k">03</span><b>한힌</b><span class="k">브랜드 아이덴티티</span><span class="k yr">2026</span></a>
+      <a class="irow" href="#relic"><span class="k">04</span><b>유물이 된 슈퍼카</b><span class="k">조각 &middot; 졸업작품</span><span class="k yr">2024</span></a>
+      <a class="irow" href="#speaker"><span class="k">05</span><b>빗물 스피커</b><span class="k">제품 컨셉</span><span class="k yr">2026</span></a>
+      <a class="irow" href="#bag"><span class="k">06</span><b>트위드 백</b><span class="k">패션 소품</span><span class="k yr">2025</span></a>
+      <a class="irow" href="#ediya"><span class="k">07</span><b>이디야 컬러 이벤트</b><span class="k">교육 과제 &middot; 캠페인</span><span class="k yr">2026</span></a>
+      <a class="irow" href="#emart"><span class="k">08</span><b>이마트 장난감 기부</b><span class="k">교육 과제 &middot; 카드뉴스</span><span class="k yr">2026</span></a>
+      <a class="irow" href="#askal"><span class="k">09</span><b>쿠데타의 밤</b><span class="k">개인 창작 &middot; 스토리보드</span><span class="k yr">2026</span></a>
     </nav>
     <!-- contact opens in the same place as the works: a short thing, it needs no page -->
     <div class="panel" id="contact-panel" role="region" aria-label="연락">
@@ -542,8 +575,15 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
   </div>
 </div>
 
-<main class="home" id="home" aria-label="작업 미리 보기">
-  <div class="home-gap" id="home-gap" aria-hidden="true"><span class="mono home-cue">Scroll &darr;</span></div>
+<main class="home intro" id="home" aria-label="작업 미리 보기">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lift" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1.7" exponent=".66" offset="-.05"/><feFuncG type="gamma" amplitude="1.7" exponent=".66" offset="-.05"/><feFuncB type="gamma" amplitude="1.62" exponent=".7" offset="-.05"/></feComponentTransfer></filter></svg>
+  <link rel="preload" as="image" href="img/spring/splash.webp" fetchpriority="high"><canvas id="dive" aria-hidden="true"></canvas>
+  <script src="glyphs.js"></script><script src="hall.js"></script>
+  <div class="home-gap" id="home-gap">
+    <h1>한힌</h1>
+    <p class="dv-role">브랜드와 비주얼을 만드는 디자이너</p>
+    <nav class="dv-list" id="dv-list" aria-label="작업 아홉 개"></nav>
+  </div>
   <div class="home-in">
     <section class="home-sec" aria-labelledby="home-about">
       <div class="home-h"><span class="mono" id="home-about">About 소개</span><span class="mono">Portfolio 2022~2026</span></div>
@@ -555,7 +595,7 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
     <section aria-labelledby="home-sel">
       <div class="home-sec"><div class="home-h"><span class="mono" id="home-sel">Selected 대표작</span><span class="mono">03</span></div></div>
       <a class="act feat" href="#hanhin">
-        <div class="act-h"><h3><small>Brand identity</small>Hanhin</h3><span class="mono">01 / 08 개인 작업</span></div>
+        <div class="act-h"><h2><small>Brand identity</small>Hanhin</h2><span class="mono">01 / 09 개인 작업</span></div>
         <div class="act-row">
           <div>
             <p class="lead">로고부터 브랜드북·가이드라인까지 혼자 만든 모빌리티 브랜드입니다.</p>
@@ -567,7 +607,7 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
       </a>
       <div class="act-band">
         <a class="act feat" href="#cardnews">
-          <div class="act-h"><h3><small>Card news &middot; SBA</small>Entertech</h3><span class="mono">05 / 08 실무</span></div>
+          <div class="act-h"><h2><small>Card news &middot; SBA</small>Entertech</h2><span class="mono">03 / 09 실무</span></div>
           <div class="act-row">
             <div>
               <p class="lead">「엔터테크, 서울 2026」 홍보 카드뉴스 7편 중 2편을 디자인했습니다.</p>
@@ -580,7 +620,7 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
         </a>
       </div>
       <a class="act feat" href="#beauty">
-        <div class="act-h"><h3><small>Event identity</small>Beauty Seoul</h3><span class="mono">06 / 08 기업연계 &middot; 서울 매력일자리 교육과정</span></div>
+        <div class="act-h"><h2><small>Event identity</small>Beauty Seoul</h2><span class="mono">02 / 09 기업연계 &middot; 서울 매력일자리 교육과정</span></div>
         <div class="act-row">
           <div>
             <p class="lead">지엘컴 기업연계 프로젝트로 원텍 행사의 아이덴티티를 제안했습니다.</p>
@@ -593,7 +633,7 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
     </section>
 
     <section class="home-sec" aria-labelledby="home-all">
-      <div class="home-h"><span class="mono" id="home-all">All works 전체 작업</span><span class="mono">08</span></div>
+      <div class="home-h"><span class="mono" id="home-all">All works 전체 작업</span><span class="mono">09</span></div>
       <nav class="home-list" id="home-list" aria-labelledby="home-all"></nav>
     </section>
 
@@ -613,617 +653,195 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 
 <!-- about: the same paper room as a work, with the person as the subject -->
 <section class="view sheet" id="v-about" aria-label="소개">
-  <div class="vtop"><a class="mono" href="#">&larr; 처음으로</a><p class="mono">About</p></div>
-  <div class="proj">
-    <div class="proj-head"><span class="mono">About 소개</span><span class="mono">이한힌 &middot; Han Hin Lee</span></div>
-    <h2 tabindex="-1">조용히 보고, 끝까지 그립니다.</h2>
-    <p class="en">Brand &middot; Product &middot; Fashion &middot; Campaign</p>
-    <div class="proj-body">
-      <div>
-        <p class="lead">일상에서 스치듯 지나가는 순간을 그냥 흘려보내지 않는 편입니다.</p>
-        <p>한글 자음의 형태, 경복궁 기왓장에 떨어지는 빗물 한 방울, 광고 속 한 장면처럼 누구나 지나칠 법한 순간들이 브랜드와 제품, 패션 소품으로 이어졌습니다. 청새치의 유선형에서 슈퍼카의 형태를 찾아내고, 랄프로렌의 광고에서 컨셉을 발견했던 것처럼, 저에게 디자인은 거창한 기획보다 작은 발견에서 시작되는 작업입니다.</p>
-        <p>형태를 만드는 데서 멈추지 않고, 실제로 운영 가능한 결과물 단위로 정리해야 일이 끝났다고 느낍니다. 한힌 브랜드 로고 하나에서 출발한 작업을 컬러, 타이포그래피, 적용 규정까지 포함한 가이드라인 시스템으로 끝까지 완성한 것도 그래서입니다.</p>
-        <p>브랜드, 제품, 패션, 캠페인까지 여러 영역에서 작업해왔고, 영역은 달라도 작동 방식은 같았습니다. 작은 영감을 포착하고, 이를 시각적 형태나 구조로 구체화하는 것. 최근에는 AI와 노코드 도구로 웹을 직접 만들고 배포까지 하고 있습니다.</p>
-      </div>
-      <div class="facts">
-        <div class="fact"><span>학력</span><b>2026.08 예원예술대학교 융합조형디자인과 졸업</b></div>
-        <div class="fact"><span>전시</span><b>2025.12 양주시청 오픈갤러리</b></div>
-        <div class="fact"><span>수상</span><b>교양 교과목 성적 우수상 (장학금)</b></div>
-        <div class="fact"><span>자격</span><b>남아미술교육전문가</b></div>
-        <div class="fact"><span>경력</span><b>자라다남아미술교육 · 2025.12~2026.03 · 아동미술 지도</b></div>
-        <div class="fact"><span>교육</span><b>서울 매력일자리 교육과정 · 2026</b></div>
-      </div>
-    </div>
-
-    <div class="skills">
-      <div class="sk">
-        <p class="k">01 Design tool</p>
-        <ul><li><b>Illustrator</b>로고 디자인</li><li><b>InDesign</b>브랜드북 등 편집 디자인</li><li><b>Figma</b>기본 기능</li><li><b>Adobe Express</b>가이드라인 제작</li><li><b>Photoshop</b>기초 보정</li><li><b>Lightroom</b>색감 보정</li></ul>
-      </div>
-      <div class="sk">
-        <p class="k">02 AI · No code</p>
-        <ul><li><b>Gemini · GPT</b>이미지 생성 · 기획 보조</li><li><b>Firefly</b>이미지 생성 · 영상 제작</li><li><b>Google Flow</b>이미지 수정 · 영상 제작</li><li><b>Claude</b>기획 · 카피라이팅 · 바이브 코딩</li><li><b>Lovable</b>노코드 웹 제작 · 배포</li><li><b>Cloudflare</b>배포</li></ul>
-      </div>
-    </div>
-
-    <div class="room-foot"><a class="mono" href="#">&larr; 처음으로</a><a class="mono" href="#contact">Contact &rarr;</a></div>
+  <div class="vtop"><a class="mono" href="#">&larr; 처음으로</a><p class="mono">소개</p></div>
+  <div class="work rm-ab">
+    <header class="rm-top"><div class="rm-id ab-lamp"><p class="rm-m">About 소개</p><p class="rm-m">이한힌 &middot; Han Hin Lee</p></div><div class="rm-say ab-lamp"><h2 tabindex="-1">조용히 보고, 끝까지 그립니다.</h2></div></header>
+    <!-- the four moments the text names, in its order. Each goes to what it became -->
+    <div class="rm-r"><figure class="ab-lamp" style="--r:1.0000"><a href="#hanhin"><img src="w/hanhin-logo.jpg" width="1254" height="1254" alt="" loading="lazy"><span>한글 자음의 형태</span></a></figure><figure class="ab-lamp" style="--r:1.0000"><a href="#speaker"><img src="w/speaker-2.jpg" width="1024" height="1024" alt="" loading="lazy"><span>빗물 한 방울</span></a></figure><figure class="ab-lamp" style="--r:0.7498"><a href="#bag"><img src="w/bag-model.jpg" width="896" height="1195" alt="" loading="lazy"><span>광고 속 한 장면</span></a></figure><figure class="ab-lamp" style="--r:1.5526"><a href="#hanhin"><img src="img/marlin.jpg" width="2200" height="1417" alt="" loading="lazy"><span>청새치의 유선형</span></a></figure></div>
+    <section class="rm-s"><h3></h3><div class="rm-t ab-lamp"><p class="lead">일상에서 스치듯 지나가는 순간을 그냥 흘려보내지 않는 편입니다.</p><div class="rm-b"><p>한글 자음의 형태, 경복궁 기왓장에 떨어지는 빗물 한 방울, 광고 속 한 장면처럼 누구나 지나칠 법한 순간들이 브랜드와 제품, 패션 소품으로 이어졌습니다. 청새치의 유선형에서 슈퍼카의 형태를 찾아내고, 랄프로렌의 광고에서 컨셉을 발견했던 것처럼, 저에게 디자인은 거창한 기획보다 작은 발견에서 시작되는 작업입니다.</p><p>형태를 만드는 데서 멈추지 않고, 실제로 운영 가능한 결과물 단위로 정리해야 일이 끝났다고 느낍니다. 한힌 브랜드 로고 하나에서 출발한 작업을 컬러, 타이포그래피, 적용 규정까지 포함한 가이드라인 시스템으로 끝까지 완성한 것도 그래서입니다.</p><p>브랜드, 제품, 패션, 캠페인까지 여러 영역에서 작업해왔고, 영역은 달라도 작동 방식은 같았습니다. 작은 영감을 포착하고, 이를 시각적 형태나 구조로 구체화하는 것. 최근에는 AI와 노코드 도구로 웹을 직접 만들고 배포까지 하고 있습니다.</p></div></div></section>
+    <section class="rm-s rm-sk"><h3 class="ab-lamp">01 Design tool</h3><div class="rm-t ab-lamp"><dl class="rm-l"><div><dt>Illustrator</dt><dd>로고 디자인</dd></div><div><dt>InDesign</dt><dd>브랜드북 등 편집 디자인</dd></div><div><dt>Figma</dt><dd>화면 구성</dd></div><div><dt>Adobe Express</dt><dd>가이드라인 제작</dd></div><div><dt>Photoshop</dt><dd>이미지 보정</dd></div><div><dt>Lightroom</dt><dd>색감 보정</dd></div></dl></div></section>
+    <section class="rm-s rm-sk"><h3 class="ab-lamp">02 AI · No code</h3><div class="rm-t ab-lamp"><dl class="rm-l"><div><dt>Gemini · GPT</dt><dd>이미지 생성 · 기획 보조</dd></div><div><dt>Firefly</dt><dd>이미지 생성 · 영상 제작</dd></div><div><dt>Google Flow</dt><dd>이미지 수정 · 영상 제작</dd></div><div><dt>Claude</dt><dd>기획 · 카피라이팅 · 바이브 코딩</dd></div><div><dt>Lovable</dt><dd>노코드 웹 제작 · 배포</dd></div><div><dt>Cloudflare</dt><dd>배포</dd></div></dl></div></section>
+    <div class="rm-foot"><a class="mono" href="#">&larr; 처음으로</a><a class="mono" href="#contact">Contact &rarr;</a></div>
   </div>
 </section>
 
 <!-- the works: one long sheet, 01 to 08. One click opens it at that work; after that it is only scrolling -->
 <section class="view reel" id="v-reel" aria-label="작업">
   <div class="wbar"><div class="wbar-in">
-    <a class="mono" href="#">&larr; 처음으로</a>
+    <a class="mono me" href="#"><svg class="hh" viewBox="247 178 768 860" aria-hidden="true"><g class="hh-g"><path d="M629.5 198V306"/><path d="M267 306H631A348 348 0 0 1 631 1002"/><path d="M636 414A218 218 0 1 0 854 632"/></g><g class="hh-l"><path pathLength="1" d="M629.5 198V306"/><path pathLength="1" d="M267 306H631A348 348 0 0 1 631 1002"/><path pathLength="1" d="M636 414A218 218 0 1 0 854 632"/></g></svg><span>처음으로</span></a>
     <span class="wnav">
       <a class="mono wstep" id="wprev" href="#" aria-label="이전 작업">&larr;</a>
-      <button type="button" class="mono wnow" id="wnow" aria-expanded="false" aria-controls="wmenu"><span id="wnum">01 / 08</span> <span id="wname">HANHIN</span> <span aria-hidden="true">&#9662;</span></button>
+      <button type="button" class="mono wnow" id="wnow" aria-expanded="false" aria-controls="wmenu"><span id="wnum">01 / 09</span> <span id="wname">HANHIN</span> <span class="wkind" id="wkind">개인 작업</span> <span aria-hidden="true">&#9662;</span></button>
       <a class="mono wstep" id="wnext" href="#" aria-label="다음 작업">&rarr;</a>
     </span>
   </div></div>
   <nav class="wmenu" id="wmenu" aria-label="작업 바로가기" hidden></nav>
 
-  <article class="work" id="w-hanhin" data-work="hanhin" aria-label="HANHIN">
-  <div class="stage" id="stage-car">
-    <img id="car" src="curvature-car.jpg" alt="HANHIN 청새치의 유선형에서 가져온 차량, 사이드 뷰">
-    <!-- the same light, for keys and screen readers: arrows push it along the line -->
-    <input type="range" class="rail-range" id="rail-range" min="0" max="100" step="1" value="6" aria-label="스트립 라이트 위치, 노즈에서 테일까지">
-    <canvas id="veil-car"></canvas>
-    <div class="ghost" aria-hidden="true">Hanhin</div>
-    <div class="stage-hud">
-      <span class="mono" id="hint-car">빛을 밀어 차체 라인을 따라가세요 &middot; 키보드는 &larr; &rarr;</span>
-      <button type="button" class="illum" id="illum-car" aria-pressed="false">Illuminate</button>
-      <span class="mono">Scroll &darr;</span>
-    </div>
-  </div>
-  <div class="acts">
-  <div class="acts-dark">
-    <div class="proj">
-      <div class="proj-head">
-        <span class="mono">01 / 2026</span>
-        <span class="mono">Brand identity 개인 작업</span>
-      </div>
-      <h2 tabindex="-1">HANHIN</h2>
-      <p class="en">형태 그 자체로 말하는 것</p>
-      <dl class="brief">
-        <div><dt>문제</dt><dd>로고 없이 형태만으로 알아보는 브랜드를 만들 수 있을까</dd></div>
-        <div><dt>내 역할</dt><dd>개인 작업 · 기획부터 가이드라인까지 단독</dd></div>
-        <div><dt>핵심 결정</dt><dd>'ㅎ'에 전기 회로의 선을 결합한 로고, 청새치의 유선형에서 가져온 차체</dd></div>
-        <div><dt>결과</dt><dd>로고 · 브랜드북 · 브랜드 가이드라인</dd></div>
-      </dl>
-    </div>
+  <article class="work" id="r-beauty" data-work="beauty" data-kind="기업연계" aria-label="Beauty Seoul 2026 행사 아이덴티티">
+<header class="rm-top"><div class="rm-id"><h2 tabindex="-1">Beauty Seoul 2026, 겹겹이 맞물리는 에너지</h2><p class="en">Wontech Beauty Seoul 2026</p><p class="rm-m">Event identity 행사 아이덴티티 · 애플리케이션</p><p class="rm-m">기업연계 · 서울 매력일자리 교육과정 · 지엘컴 · 3인 팀</p></div>
+<div class="rm-say"><p class="rm-k">핵심 결정</p><p class="lead">팀이 확정한 원형 패턴이 비율이 전혀 다른 띠⁠·펜⁠·명찰⁠·큰 화면에서도 한 행사로 읽히게</p><p class="rm-c">서울 매력일자리 교육과정의 기업연계 프로젝트입니다. 지엘컴 담당자와 화상 미팅으로 피드백을 주고받으며 원텍의 실제 행사를 위한 아이덴티티를 제안했습니다.</p><dl class="rm-f"><div><dt>문제</dt><dd>원텍 행사 「Beauty Seoul 2026」의 아이덴티티</dd></div><div><dt>내 역할</dt><dd>리서치·키비주얼 스케치는 팀과 함께, 애플리케이션 디자인 단독 (기여도 95%)</dd></div><div><dt>결과</dt><dd>노트 · 펜 · 랜야드 · 명찰 · 디지털 사이니지</dd></div></dl></div></header>
+<figure class="rm-p full" style="--r:1.4546"><img src="w/beauty-signage.jpg" width="1571" height="1080" alt="DDP 1관 디지털 사이니지에 띄운 Beauty Seoul 2026 행사 화면" loading="lazy"></figure>
+<section class="rm-s" aria-labelledby="bs-1h"><h3 id="bs-1h">내 스케치 · 팀 투표 전</h3><div class="rm-t"><p class="lead">원텍 브랜드와 키비주얼 레퍼런스를 팀원들과 함께 리서치한 뒤, 각자 스케치를 만들어 투표로 정했습니다.</p><div class="rm-b"><ul class="rm-u"><li><b>팔각형</b>원텍 기기 캡의 실루엣에서 그대로 가져온 도형</li><li><b>여러 겹</b>올리지오·RF의 "에너지가 심부까지 층층이 쌓인다"는 원리</li><li><b>꽃</b>원텍 비전 "건강에서 발현되는 아름다움", 20·30대 여성까지 넓어진 타겟</li><li><b>수정</b>완전 대칭이면 만화경으로 읽힌다는 피드백 → 흰 십자 채널로 격자 논리를 더함</li></ul></div></div></section>
+<div class="rm-r col" style="--sum:1.415"><figure style="--r:0.7072"><img src="w/beauty-sketch-1.jpg" width="1000" height="1414" alt="주황 팔각형을 여러 겹 쌓아 꽃처럼 피어나는 키비주얼 스케치" loading="lazy"></figure>
+<figure style="--r:0.7077"><img src="w/beauty-sketch-2.jpg" width="1000" height="1413" alt="중심에서 퍼지는 팔각형 겹과 흰 십자 채널을 넣은 두 번째 스케치" loading="lazy"></figure></div>
+<section class="rm-s" aria-labelledby="bs-2h"><h3 id="bs-2h">팀 키비주얼 · 로고</h3><div class="rm-t"><p class="lead">스케치 투표 뒤 팀이 함께 원형 유닛 패턴과 로고를 확정했습니다.</p><div class="rm-b"><p>RF는 확산과 응집, HIFU는 수렴과 집속을 나타내는 두 원형 유닛이 격자 위에서 맞물립니다.</p></div></div></section>
+<div class="rm-unit"><figure><span class="u-img"><img src="w/beauty-kv-logic.jpg" alt="RF 유닛, 바깥으로 퍼지는 원형" loading="lazy"></span><figcaption><b>RF</b>확산 · 응집<br>파동(나이테) 텍스처를 담아 중심 기준 회전 대칭으로 퍼지거나 모이는 형태</figcaption></figure>
+<figure><span class="u-img two"><img src="w/beauty-kv-logic.jpg" alt="HIFU 유닛, 중심으로 모이는 원형" loading="lazy"></span><figcaption><b>HIFU</b>수렴 · 집속<br>직선이 하나의 중심점으로 정확히 모여 완결되는 형태</figcaption></figure></div>
+<figure class="rm-p full" style="--r:1.4085"><img src="w/beauty-kv.jpg" width="1200" height="852" alt="주황·청록 원형 유닛이 격자 위에서 맞물린 확정 키비주얼 패턴" loading="lazy"></figure>
+<figure class="rm-p full" style="--r:2.5974"><img src="w/beauty-logo.jpg" width="1600" height="616" alt="Beauty Seoul 2026 타이틀 로고, 남색과 주황 바탕" loading="lazy"></figure>
+<section class="rm-s" aria-labelledby="bs-3h"><h3 id="bs-3h">내 애플리케이션 · 단독</h3><div class="rm-t"><p class="lead">키비주얼이 정해진 뒤 애플리케이션을 맡아 랜야드⁠·명찰⁠·노트⁠·펜⁠·디지털 사이니지를 디자인하고 목업으로 구현했습니다.</p><div class="rm-b"><p>긴 띠, 좁은 펜 몸통, 큰 화면처럼 비율이 전혀 다른 면 위에서도 같은 패턴과 로고가 한 행사로 읽히도록 맞추는 일이었습니다.</p></div></div></section>
+<figure class="rm-p full" style="--r:1.4884"><img src="w/beauty-note.jpg" width="1600" height="1075" alt="키비주얼 패턴을 입힌 노트 두 권과 펜" loading="lazy"></figure>
+<div class="rm-r" style="--sum:2.980"><figure style="--r:1.4967"><img src="w/beauty-lanyard.jpg" width="1600" height="1069" alt="패턴과 로고가 반복되는 랜야드" loading="lazy"></figure>
+<figure style="--r:1.4829"><img src="w/beauty-pen.jpg" width="1600" height="1079" alt="남색 펜 몸통의 Beauty Seoul 로고" loading="lazy"></figure></div>
+<div class="proj-end rm-end"><div class="rm-f"><div class="fact"><span>기간</span><b>2026.07.03~07.14</b></div><div class="fact dup"><span>분류</span><b>행사 아이덴티티 · 애플리케이션</b></div><div class="fact"><span>형태</span><b>교육과정 기업연계 프로젝트 (지엘컴) · 제안안</b></div><div class="fact"><span>팀</span><b>3인 · 애플리케이션 기여도 95%</b></div><div class="fact"><span>도구</span><b>Figma</b></div></div></div>
+</article>
 
-    <section class="act" aria-labelledby="act-1">
-      <div class="act-h"><h3 id="act-1"><small>The</small>Spark</h3><span class="mono">Part 01 출발점</span></div>
-      <div class="act-row">
-        <div>
-          <p class="lead">로고 없이 존재감만으로 시선을 끌 수 있는 브랜드를 만들어보고 싶다는 생각에서 시작했습니다.</p>
-          <p>브랜드명 '한힌'의 첫 자음 'ㅎ'에 전기 회로의 흐르는 선을 결합해 로고를 만들었고, 차체는 가장 빠른 어종인 청새치의 유선형에서 가져왔습니다.</p>
-        </div>
-        <img src="w/hanhin-logo.jpg" width="1254" height="1254" alt="HANHIN 로고 'ㅎ'에 전기 회로의 흐르는 선을 결합" loading="lazy">
-      </div>
-    </section>
-  </div>
+  <article class="work" id="r-cardnews" data-work="cardnews" data-kind="실무" aria-label="카드뉴스">
+<header class="rm-top"><div class="rm-id"><h2 tabindex="-1">엔터테크, 서울 2026 카드뉴스</h2><p class="en">Card News 실무</p><p class="rm-m">Client 서울경제진흥원(SBA)</p><p class="rm-m">Instagram · 엔터테크, 서울 2026</p></div>
+<div class="rm-say"><p class="rm-k">핵심 결정</p><p class="lead">편마다 목표에 맞춘 구성<br>도달과 참여</p><dl class="rm-f"><div><dt>문제</dt><dd>같은 행사, 한 편은 멀리 닿고 한 편은 댓글을 끌어내야 했습니다</dd></div><div><dt>내 역할</dt><dd>실무 · 7편 중 2편 디자인 (원고 별도)</dd></div><div><dt>결과</dt><dd>도달 약 9,500 · 참여 약 1,360명, 공유·저장 캠페인 1위</dd></div></dl></div></header>
+<section class="rm-s" aria-labelledby="cn-1h"><h3 id="cn-1h">과제</h3><div class="rm-t"><p class="lead">「엔터테크, 서울 2026」 온라인 홍보 카드뉴스 일곱 편 중 두 편을 디자인했습니다.</p><div class="rm-b"><p>같은 행사, 같은 계정이지만 두 편의 목표는 달랐습니다. 홍보대사 공개 편은 멀리 닿아야 했고, 체험존 고르기 편은 댓글로 답하게 만들어야 했습니다.</p></div></div></section>
+<div class="rm-two"><figure class="rm-card" style="--r:.8"><img src="w/cardnews-2.jpg" width="1080" height="1351" alt="카드뉴스 #2 표지 홍보대사 피프티피프티가 왔다" loading="lazy"><figcaption><button type="button" class="ig-open mono" data-embed="https://www.instagram.com/p/DcsElqXDi7m/embed/" data-title="카드뉴스 #2 홍보대사 공개 기념, 인스타그램 게시물">게시물 전체 넘겨 보기</button></figcaption></figure>
+<section class="rm-s" aria-labelledby="cn-2h"><h3 id="cn-2h">#2 도달</h3><div class="rm-t"><p class="lead">홍보대사 공개 기념 편은 멀리 닿는 것이 목표였습니다.</p><div class="rm-b"><p class="rm-m">#2 · 08.31 · 캠페인 7편 중 2위</p><p class="rm-n"><small>도달 약</small>9,500</p><p><a class="rm-a" href="https://www.instagram.com/p/DcsElqXDi7m/" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></p></div></div></section></div>
+<div class="rm-two"><figure class="rm-card" style="--r:.8"><img src="w/cardnews-3.jpg" width="1080" height="1351" alt="카드뉴스 #3 표지 엔터테크, 서울 2026에서만 만날 수 있는 특별한 콘텐츠" loading="lazy"><figcaption><button type="button" class="ig-open mono" data-embed="https://www.instagram.com/p/DcxAbJ0AUWU/embed/" data-title="카드뉴스 #3 첫 체험존 고르기, 인스타그램 게시물">게시물 전체 넘겨 보기</button></figcaption></figure>
+<section class="rm-s" aria-labelledby="cn-3h"><h3 id="cn-3h">#3 참여</h3><div class="rm-t"><p class="lead">첫 체험존 고르기 편은 댓글로 답하게 만드는 것이 목표였습니다.</p><div class="rm-b"><p class="rm-m">#3 · 09.02 · 공유·저장 캠페인 1위</p><p class="rm-n"><small>참여 약</small>1,360<small>명</small></p><p><a class="rm-a" href="https://www.instagram.com/p/DcxAbJ0AUWU/" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></p></div></div></section></div>
+<div class="proj-end rm-end"><div class="rm-f"><div class="fact"><span>연도</span><b>2026</b></div><div class="fact dup"><span>분류</span><b>그래픽 · 카드뉴스</b></div><div class="fact"><span>클라이언트</span><b>서울경제진흥원(SBA)</b></div><div class="fact dup"><span>역할</span><b>디자인 (원고 별도)</b></div><div class="fact"><span>수치</span><b>인스타그램 인사이트 · 09.28 기준</b></div></div></div>
+</article>
 
-  <div class="acts-warm">
-    <section class="act" aria-labelledby="act-2">
-      <div class="act-h"><h3 id="act-2"><small>The</small>Process</h3><span class="mono">Part 02 과정</span></div>
-      <div class="act-row">
-        <div>
-          <p class="lead">시장 조사와 페르소나는 AI로 정리했지만, 방향을 정하는 것은 제 몫이었습니다.</p>
-          <p>차량 비주얼은 AI로 생성하되 한 장씩 형태와 분위기를 지시하고, 고르고, 다시 다듬었습니다. AI는 도구였고 판단은 처음부터 끝까지 직접 내렸습니다.</p>
-        </div>
-        <img src="w/hanhin-car.jpg" width="1600" height="893" alt="HANHIN 차량 비주얼, 흙먼지 속을 달리는 파란 차" loading="lazy">
-      </div>
-    </section>
-  </div>
-  <div class="acts-fade" aria-hidden="true"></div>
-
-  <section class="act act-paper" aria-labelledby="act-3">
-    <div class="act-h"><h3 id="act-3"><small>The</small>System</h3><span class="mono">Part 03 완성</span></div>
-    <div class="act-row">
-      <div>
-        <p class="lead">정리한 컨셉을 컬러, 타이포그래피, 적용 규정까지 포함한 브랜드 가이드라인으로 묶었습니다.</p>
-        <p>브랜드북과 가이드라인까지 완성해, 로고 하나가 아니라 하나의 브랜드 시스템으로 마무리했습니다.</p>
-      </div>
-      <div></div>
-    </div>
-    <div class="book" id="book" tabindex="0" role="region" aria-roledescription="책" aria-label="HANHIN 브랜드북, 좌우 화살표로 넘기기">
-      <div class="book-h"><span class="mono">Brand Book 38 pages</span><a class="mono act-link" href="w/hanhin-brandbook.pdf" target="_blank" rel="noopener">PDF &nearr;</a></div>
+  <article class="work" id="r-hanhin" data-work="hanhin" data-kind="개인 작업" aria-label="HANHIN">
+<header class="rm-top"><div class="rm-id"><h2 tabindex="-1">HANHIN</h2><p class="en">형태 그 자체로 말하는 것</p><p class="rm-m">01 / 2026</p><p class="rm-m">Brand identity 개인 작업</p></div>
+<div class="rm-say"><p class="rm-k">핵심 결정</p><p class="lead">'ㅎ'에 전기 회로의 선을 결합한 로고, 청새치의 유선형에서 가져온 차체</p><dl class="rm-f"><div><dt>문제</dt><dd>로고 없이 형태만으로 알아보는 브랜드를 만들 수 있을까</dd></div><div><dt>내 역할</dt><dd>개인 작업 · 기획부터 가이드라인까지 단독</dd></div><div><dt>결과</dt><dd>로고 · 브랜드북 · 브랜드 가이드라인</dd></div></dl></div></header>
+<section class="rm-book" aria-label="브랜드북"><div class="book" id="book" tabindex="0" role="region" aria-roledescription="책" aria-label="HANHIN 브랜드북, 좌우 화살표로 넘기기">
+      <div class="book-h"><span class="is-bt"><b>브랜드북</b> <span class="mono">Brand Book 38 pages</span></span><a class="mono act-link" href="w/hanhin-brandbook.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
       <div class="book-stage" id="book-stage">
         <div class="bk" id="bk">
-          <div class="bk-pg bk-l"><img alt="" decoding="async"><b class="bk-cast"></b><span class="bk-edge l"></span></div>
-          <div class="bk-pg bk-r"><img alt="" decoding="async"><b class="bk-cast"></b><span class="bk-edge r"></span></div>
-          <div class="bk-leaf" hidden><div class="bk-face bk-front"><img alt=""><i></i></div><div class="bk-face bk-back"><img alt=""><i></i></div></div>
+          <div class="bk-pg bk-l"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" decoding="async"><b class="bk-cast"></b><span class="bk-edge l"></span></div>
+          <div class="bk-pg bk-r"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" decoding="async"><b class="bk-cast"></b><span class="bk-edge r"></span></div>
+          <div class="bk-leaf" hidden=""><div class="bk-face bk-front"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><i></i></div><div class="bk-face bk-back"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><i></i></div></div>
         </div>
       </div>
       <div class="book-bar">
-        <button class="book-btn" type="button" id="book-prev" aria-label="이전 페이지">&larr; Prev</button>
+        <button class="book-btn" type="button" id="book-prev" aria-label="이전 페이지">← Prev</button>
         <span class="mono" id="book-num" aria-live="polite">01 / 38</span>
-        <button class="book-btn" type="button" id="book-next" aria-label="다음 페이지">Next &rarr;</button>
+        <button class="book-btn" type="button" id="book-next" aria-label="다음 페이지">Next →</button>
       </div>
-    </div>
-  </section>
-  </div>
+    </div></section>
+<section class="rm-s" aria-labelledby="act-1"><h3 id="act-1">출발점</h3><div class="rm-t"><p class="lead">로고 없이 존재감만으로 시선을 끌 수 있는 브랜드를 만들어보고 싶다는 생각에서 시작했습니다.</p><div class="rm-b"><p>브랜드명 '한힌'의 첫 자음 'ㅎ'에 전기 회로의 흐르는 선을 결합해 로고를 만들었고, 차체는 가장 빠른 어종인 청새치의 유선형에서 가져왔습니다.</p></div></div></section>
+<figure class="rm-p col" style="--r:1.0000"><img src="w/hanhin-logo.jpg" width="1254" height="1254" alt="HANHIN 로고 'ㅎ'에 전기 회로의 흐르는 선을 결합" loading="lazy"></figure>
+<div class="rm-r col" style="--sum:1.414"><figure style="--r:0.7072"><img src="w/book/p06.jpg" width="1075" height="1520" alt="브랜드북 6쪽, 물속을 가르는 청새치" loading="lazy"></figure>
+<figure style="--r:0.7072"><img src="w/book/p07.jpg" width="1075" height="1520" alt="브랜드북 7쪽, 청새치에서 차체로 이어지는 형태 스케치" loading="lazy"></figure></div>
+<div class="rm-r col" style="--sum:1.414"><figure style="--r:0.7072"><button type="button" class="zoom" aria-label="브랜드북 27쪽 크게 보기"><img src="w/book/p27.jpg" width="1075" height="1520" alt="브랜드북 27쪽, 로고를 잘못 쓴 여덟 가지" loading="lazy"></button></figure>
+<figure style="--r:0.7072"><button type="button" class="zoom" aria-label="브랜드북 31쪽 크게 보기"><img src="w/book/p31.jpg" width="1075" height="1520" alt="브랜드북 31쪽, 한글 서체와 크기 규정" loading="lazy"></button></figure></div>
+<section class="rm-s" aria-labelledby="act-2"><h3 id="act-2">과정</h3><div class="rm-t"><p class="lead">시장 조사와 페르소나는 AI로 정리했지만, 방향을 정하는 것은 제 몫이었습니다.</p><div class="rm-b"><p>차량 비주얼은 AI로 생성하되 한 장씩 형태와 분위기를 지시하고, 고르고, 다시 다듬었습니다. AI는 도구였고 판단은 처음부터 끝까지 직접 내렸습니다.</p></div></div></section>
+<figure class="rm-p full" style="--r:1.7917"><img src="w/hanhin-car.jpg" width="1600" height="893" alt="HANHIN 차량 비주얼, 흙먼지 속을 달리는 파란 차" loading="lazy"></figure>
+<section class="rm-s" aria-labelledby="act-3"><h3 id="act-3">완성</h3><div class="rm-t"><p class="lead">정리한 컨셉을 컬러, 타이포그래피, 적용 규정까지 포함한 브랜드 가이드라인으로 묶었습니다.</p><div class="rm-b"><p>브랜드북과 가이드라인까지 완성해, 로고 하나가 아니라 하나의 브랜드 시스템으로 마무리했습니다.</p></div></div></section>
+<div class="rm-p full rm-cab"><div class="cab" id="cab"><img class="cab-real" src="img/cabin.jpg" width="2200" height="1237" alt="완성된 실내, 푸른 스웨이드와 카본" loading="lazy"><span class="cab-draw"><img src="img/cabin-sketch.jpg" width="2000" height="1334" alt="같은 자리에서 본 실내 선 스케치" loading="lazy"></span></div></div>
+<div class="ratio"><div class="r-black" style="flex:60 0 0;background:#000"><svg class="mk" viewBox="247 178 768 860" role="img" aria-label="한힌 로고"><path d="M629.5 198V306"></path><path d="M267 306H631A348 348 0 0 1 631 1002"></path><path d="M636 414A218 218 0 1 0 854 632"></path></svg><p><b>Black</b><span>바탕 · 어둠</span><span>60%</span></p></div><div class="r-carbon" style="flex:15 0 0;background:#3A3B3E"><p><b>Carbon</b><span>보조 면 · 패널</span><span>15%</span></p></div><div class="r-bone" style="flex:15 0 0;background:#ECE8E2"><p><b>Bone</b><span>글자 · 심볼 · 빛</span><span>15%</span></p></div><div class="r-midnight" style="flex:9 0 0;background:#1C2550"><p class="tl"><b>Taillight</b><span>강조 한 줄</span><span>1%</span></p><p><b>Midnight</b><span>차체 · 실내</span><span>9%</span></p></div><div class="r-taillight" style="flex:1 0 0;background:#B3261E"></div></div>
+<figure class="rm-p full" style="--r:1.1084"><img src="img/pack.jpg" width="1800" height="1624" alt="구긴 종이 질감의 검은 쇼핑백, 대리석 위 빛줄기" loading="lazy"></figure>
+<div class="rm-r col" style="--sum:1.414"><figure style="--r:0.7072"><img src="w/book/p18.jpg" width="1075" height="1520" alt="브랜드북 18쪽, 플래그십 매장의 밤 전경" loading="lazy"></figure>
+<figure style="--r:0.7072"><img src="w/book/p19.jpg" width="1075" height="1520" alt="브랜드북 19쪽, 한힌 청담 플래그십" loading="lazy"></figure></div>
+<div class="proj-end rm-end"><div class="rm-f"><div class="fact"><span>연도</span><b>2026</b></div><div class="fact dup"><span>분류</span><b>브랜드 아이덴티티</b></div><div class="fact"><span>결과물</span><b>로고 · 브랜드북 · 가이드라인</b></div><div class="fact"><span>도구</span><b>Gemini · GPT · Claude · Firefly · InDesign · Illustrator</b></div><div class="fact dup"><span>역할</span><b>개인 작업 · 전 과정 단독</b></div></div></div>
+</article>
 
-  <div class="proj proj-end">
-    <div class="facts">
-      <div class="fact"><span>연도</span><b>2026</b></div>
-      <div class="fact"><span>분류</span><b>브랜드 아이덴티티</b></div>
-      <div class="fact"><span>결과물</span><b>로고 · 브랜드북 · 가이드라인</b></div>
-      <div class="fact"><span>도구</span><b>Gemini · GPT · Claude · Firefly · InDesign · Illustrator</b></div>
-      <div class="fact"><span>역할</span><b>개인 작업 · 전 과정 단독</b></div>
-    </div>
-  </div>
-  </article>
+  <article class="work" id="r-relic" data-work="relic" data-kind="개인 작업" aria-label="슈퍼카도 언젠가는 유물이 된다">
+<header class="rm-top"><div class="rm-id"><h2 tabindex="-1">슈퍼카도 언젠가는 유물이 된다</h2><p class="en">Relic</p><p class="rm-m">Sculpture 조각</p><p class="rm-m">개인 작업 · 졸업작품</p></div>
+<div class="rm-say"><p class="rm-k">핵심 결정</p><p class="lead">같은 원형에 메탈릭과 러스트, 두 표면으로 현재와 미래를</p></div></header>
+<section class="rm-s" aria-labelledby="relic-1"><h3 id="relic-1">출발점</h3><div class="rm-t"><p class="lead">좋아하는 자동차를 직접 조각해 만든 졸업 작품입니다.</p><div class="rm-b"><p>가장 빠른 속도를 상징하는 슈퍼카도 시간이 지나면 땅에 묻힌 유물이 되지 않을까, 라는 생각에서 시작했습니다.</p></div></div></section>
+<div class="rm-p full rm-rl"><div class="rl" id="rl"><span class="rl-now"><img loading="lazy" src="w/relic-metal.jpg" width="1289" height="967" alt="메탈릭 표면 처리를 한 석고 캐스팅 자동차 현재"></span><span class="rl-then"><img loading="lazy" src="w/relic-rust.jpg" width="1375" height="1031" alt="러스트 표면 처리를 한 같은 원형 미래의 유물"></span></div></div>
+<section class="rm-s" aria-labelledby="relic-2"><h3 id="relic-2">과정</h3><div class="rm-t"><p class="lead">유토로 원형을 깎고 실리콘 틀을 떠서 석고로 캐스팅했습니다.</p><div class="rm-b"><p>같은 원형에 메탈릭과 러스트, 두 가지 표면 처리를 입혀 현재와 미래의 모습을 함께 표현했습니다.</p></div></div></section>
+<div class="rm-r" style="--sum:2.667"><figure style="--r:1.3330"><img src="w/relic-metal.jpg" width="1289" height="967" alt="메탈릭 표면 처리를 한 석고 캐스팅 자동차 현재" loading="lazy"></figure>
+<figure style="--r:1.3337"><img src="w/relic-rust.jpg" width="1375" height="1031" alt="러스트 표면 처리를 한 같은 원형 미래의 유물" loading="lazy"></figure></div>
+<section class="rm-s" aria-labelledby="relic-3"><h3 id="relic-3">전시</h3><div class="rm-t"><p class="lead">전시에서는 다수 캐스팅해 산처럼 쌓아, 대량 생산된 사물의 시간성을 보여줬습니다.</p><div class="rm-b"><p>손에 쥐어지는 스케일은 권오상 작가의 '스몰 스컬프쳐'에서, 부식으로 시간성을 표현하는 방식은 다니엘 아샴의 작업에서 이후 유사점을 발견했습니다.</p></div></div></section>
+<div class="proj-end rm-end"><div class="rm-f"><div class="fact"><span>문제</span><b>슈퍼카도 시간이 지나면 유물이 되지 않을까</b></div><div class="fact"><span>내 역할</span><b>개인 작업 · 졸업작품, 원형 조각부터 캐스팅까지</b></div><div class="fact"><span>결과</span><b>석고 캐스팅 다수 · 산처럼 쌓아 전시</b></div><div class="fact"><span>연도</span><b>2024</b></div><div class="fact dup"><span>분류</span><b>조각</b></div><div class="fact"><span>재료</span><b>유토 · 실리콘 몰드 · 석고 · 부식 페인트</b></div><div class="fact dup"><span>역할</span><b>개인 작업 · 졸업작품</b></div></div></div>
+</article>
 
-  <article class="work" id="w-relic" data-work="relic" aria-label="슈퍼카도 언젠가는 유물이 된다">
-  <div class="hero hero-diptych">
-    <img src="w/relic-metal.jpg" width="1289" height="967" alt="메탈릭 표면 처리를 한 석고 캐스팅 자동차 현재">
-    <img src="w/relic-rust.jpg" width="1375" height="1031" alt="러스트 표면 처리를 한 같은 원형 미래의 유물">
-    <p class="hero-cap"><span class="mono">02 / 2024 현재와 미래</span><span class="mono">Scroll &darr;</span></p>
-  </div>
-  <div class="proj proj-top">
-    <div class="proj-head"><span class="mono">Sculpture 조각</span><span class="mono">개인 작업 &middot; 졸업작품</span></div>
-    <h2 tabindex="-1">슈퍼카도 언젠가는 유물이 된다</h2>
-    <p class="en">Relic</p>
-    <dl class="brief">
-      <div><dt>문제</dt><dd>슈퍼카도 시간이 지나면 유물이 되지 않을까</dd></div>
-      <div><dt>내 역할</dt><dd>개인 작업 · 졸업작품, 원형 조각부터 캐스팅까지</dd></div>
-      <div><dt>핵심 결정</dt><dd>같은 원형에 메탈릭과 러스트, 두 표면으로 현재와 미래를</dd></div>
-      <div><dt>결과</dt><dd>석고 캐스팅 다수 · 산처럼 쌓아 전시</dd></div>
-    </dl>
-  </div>
-  <section class="act" aria-labelledby="relic-1">
-    <div class="act-h"><h3 id="relic-1"><small>The</small>Idea</h3><span class="mono">Part 01 출발점</span></div>
-    <div class="act-row solo">
-      <div>
-        <p class="lead">좋아하는 자동차를 직접 조각해 만든 졸업 작품입니다.</p>
-        <p>가장 빠른 속도를 상징하는 슈퍼카도 시간이 지나면 땅에 묻힌 유물이 되지 않을까, 라는 생각에서 시작했습니다.</p>
-      </div>
-    </div>
-  </section>
-  <div class="act-band">
-    <section class="act" aria-labelledby="relic-2">
-      <div class="act-h"><h3 id="relic-2"><small>The</small>Cast</h3><span class="mono">Part 02 과정</span></div>
-      <div class="act-row solo">
-        <div>
-          <p class="lead">유토로 원형을 깎고 실리콘 틀을 떠서 석고로 캐스팅했습니다.</p>
-          <p>같은 원형에 메탈릭과 러스트, 두 가지 표면 처리를 입혀 현재와 미래의 모습을 함께 표현했습니다.</p>
-        </div>
-      </div>
-      <div class="act-pair even">
-        <img src="w/relic-metal.jpg" width="1289" height="967" alt="메탈릭 표면 처리를 한 석고 캐스팅 자동차 현재" loading="lazy">
-        <img src="w/relic-rust.jpg" width="1375" height="1031" alt="러스트 표면 처리를 한 같은 원형 미래의 유물" loading="lazy">
-      </div>
-    </section>
-  </div>
-  <section class="act" aria-labelledby="relic-3">
-    <div class="act-h"><h3 id="relic-3"><small>The</small>Relic</h3><span class="mono">Part 03 전시</span></div>
-    <div class="act-row solo">
-      <div>
-        <p class="lead">전시에서는 다수 캐스팅해 산처럼 쌓아, 대량 생산된 사물의 시간성을 보여줬습니다.</p>
-        <p>손에 쥐어지는 스케일은 권오상 작가의 '스몰 스컬프쳐'에서, 부식으로 시간성을 표현하는 방식은 다니엘 아샴의 작업에서 이후 유사점을 발견했습니다.</p>
-      </div>
-    </div>
-  </section>
-  <div class="proj proj-end">
-    <div class="facts">
-      <div class="fact"><span>연도</span><b>2024</b></div>
-      <div class="fact"><span>분류</span><b>조각</b></div>
-      <div class="fact"><span>재료</span><b>유토 · 실리콘 몰드 · 석고 · 부식 페인트</b></div>
-      <div class="fact"><span>역할</span><b>개인 작업 · 졸업작품</b></div>
-    </div>
-  </div>
-  </article>
+  <article class="work" id="r-speaker" data-work="speaker" data-kind="개인 작업" aria-label="기왓장에 떨어진 빗물, 스피커가 되다">
+<header class="rm-top"><div class="rm-id"><h2 tabindex="-1">기왓장에 떨어진 빗물, 스피커가 되다</h2><p class="en">Rain Speaker</p><p class="rm-m">Product concept 제품 컨셉</p><p class="rm-m">개인 작업</p></div>
+<div class="rm-say"><p class="rm-k">핵심 결정</p><p class="lead">기와 곡선은 본체로, 퍼지는 파동은 그릴로, 소재는 메탈릭</p></div></header>
+<figure class="rm-p full rm-film"><video class="film" src="w/speaker.mp4" poster="w/speaker-1.jpg" muted="" loop="" playsinline="" preload="metadata" aria-label="창가 벽면에 설치된 메탈릭 스피커, 그릴의 동심원 파동이 움직이는 영상"></video></figure>
+<section class="rm-s" aria-labelledby="speaker-1h"><h3 id="speaker-1h">출발점</h3><div class="rm-t"><p class="lead">경복궁에서 기왓장에 빗물이 떨어지는 순간을 보다가, 그 찰나의 감각이 그대로 머릿속에 남았습니다.</p><div class="rm-b"><p>빗방울이 만들어내는 동심원 모양의 파동을 보면서, 전통 건축의 형태를 현대적인 제품으로 옮겨보고 싶다는 생각으로 이어졌습니다.</p></div></div></section>
+<figure class="rm-p col" style="--r:1.0000"><img src="w/speaker-2.jpg" width="1024" height="1024" alt="메탈릭 그릴의 동심원 파동과 가운데 타공을 가까이 본 모습" loading="lazy"></figure>
+<section class="rm-s" aria-labelledby="speaker-2h"><h3 id="speaker-2h">형태</h3><div class="rm-t"><p class="lead">기왓장의 완만한 곡선은 스피커 본체로, 물결이 퍼져나가는 파동은 그릴의 원형 패턴으로 옮겼습니다.</p><div class="rm-b"><p>기왓장과 물이 주는 차가운 인상을 살리기 위해 소재는 메탈릭 톤으로 표현했습니다.</p></div></div></section>
+<section class="rm-s" aria-labelledby="speaker-3h"><h3 id="speaker-3h">공간</h3><div class="rm-t"><p class="lead">실제 제품 제작이나 음향 설계 없이 진행한 디자인 컨셉 작업입니다.</p><div class="rm-b"><p>Gemini와 GPT로 형태와 재질, 공간 속 배치까지 렌더링해 구현했습니다.</p></div></div></section>
+<div class="proj-end rm-end"><div class="rm-f"><div class="fact"><span>문제</span><b>기왓장에 떨어지는 빗물의 찰나를 제품으로 옮기기</b></div><div class="fact"><span>내 역할</span><b>개인 작업 · 컨셉과 렌더링</b></div><div class="fact"><span>결과</span><b>디자인 컨셉 렌더링 · 영상 (실물 제작 없음)</b></div><div class="fact"><span>연도</span><b>2026</b></div><div class="fact dup"><span>분류</span><b>제품 컨셉</b></div><div class="fact"><span>도구</span><b>Gemini · GPT</b></div><div class="fact dup"><span>역할</span><b>개인 작업</b></div></div></div>
+</article>
 
-  <article class="work" id="w-speaker" data-work="speaker" aria-label="기왓장에 떨어진 빗물, 스피커가 되다">
-  <!-- the rain speaker moves: its film plays, silent, while this work is on the sheet -->
-  <div class="hero">
-    <video class="film" src="w/speaker.mp4" poster="w/speaker-1.jpg" muted loop playsinline preload="metadata" aria-label="창가 벽면에 설치된 메탈릭 스피커, 그릴의 동심원 파동이 움직이는 영상"></video>
-    <p class="hero-cap"><span class="mono">03 / 2026 Rain Speaker</span><span class="mono">Scroll &darr;</span></p>
-  </div>
-  <div class="proj proj-top">
-    <div class="proj-head"><span class="mono">Product concept 제품 컨셉</span><span class="mono">개인 작업</span></div>
-    <h2 tabindex="-1">기왓장에 떨어진 빗물, 스피커가 되다</h2>
-    <p class="en">Rain Speaker</p>
-    <dl class="brief">
-      <div><dt>문제</dt><dd>기왓장에 떨어지는 빗물의 찰나를 제품으로 옮기기</dd></div>
-      <div><dt>내 역할</dt><dd>개인 작업 · 컨셉과 렌더링</dd></div>
-      <div><dt>핵심 결정</dt><dd>기와 곡선은 본체로, 퍼지는 파동은 그릴로, 소재는 메탈릭</dd></div>
-      <div><dt>결과</dt><dd>디자인 컨셉 렌더링 · 영상 (실물 제작 없음)</dd></div>
-    </dl>
-  </div>
-  <section class="act" aria-labelledby="speaker-1h">
-    <div class="act-h"><h3 id="speaker-1h"><small>The</small>Moment</h3><span class="mono">Part 01 출발점</span></div>
-    <div class="act-row solo">
-      <div>
-        <p class="lead">경복궁에서 기왓장에 빗물이 떨어지는 순간을 보다가, 그 찰나의 감각이 그대로 머릿속에 남았습니다.</p>
-        <p>빗방울이 만들어내는 동심원 모양의 파동을 보면서, 전통 건축의 형태를 현대적인 제품으로 옮겨보고 싶다는 생각으로 이어졌습니다.</p>
-      </div>
-    </div>
-  </section>
-  <div class="act-band">
-    <section class="act" aria-labelledby="speaker-2h">
-      <div class="act-h"><h3 id="speaker-2h"><small>The</small>Form</h3><span class="mono">Part 02 형태</span></div>
-      <div class="act-row solo">
-        <div>
-          <p class="lead">기왓장의 완만한 곡선은 스피커 본체로, 물결이 퍼져나가는 파동은 그릴의 원형 패턴으로 옮겼습니다.</p>
-          <p>기왓장과 물이 주는 차가운 인상을 살리기 위해 소재는 메탈릭 톤으로 표현했습니다.</p>
-        </div>
-      </div>
-      <div class="act-pair even">
-        <img src="w/speaker-1.jpg" width="1024" height="1024" alt="창가 벽면에 놓인 메탈릭 스피커, 물결 파동 모양의 그릴" loading="lazy">
-        <img src="w/speaker-2.jpg" width="1024" height="1024" alt="스피커 그릴 중심부 확대 동심원 파동" loading="lazy">
-      </div>
-    </section>
-  </div>
-  <section class="act" aria-labelledby="speaker-3h">
-    <div class="act-h"><h3 id="speaker-3h"><small>The</small>Space</h3><span class="mono">Part 03 공간</span></div>
-    <div class="act-row">
-      <div>
-        <p class="lead">실제 제품 제작이나 음향 설계 없이 진행한 디자인 컨셉 작업입니다.</p>
-        <p>Gemini와 GPT로 형태와 재질, 공간 속 배치까지 렌더링해 구현했습니다.</p>
-      </div>
-      <img src="w/speaker-3.jpg" width="1375" height="768" alt="석재 벽 앞에 설치된 스피커 전경" loading="lazy">
-    </div>
-  </section>
-  <div class="proj proj-end">
-    <div class="facts">
-      <div class="fact"><span>연도</span><b>2026</b></div>
-      <div class="fact"><span>분류</span><b>제품 컨셉</b></div>
-      <div class="fact"><span>도구</span><b>Gemini · GPT</b></div>
-      <div class="fact"><span>역할</span><b>개인 작업</b></div>
-    </div>
-  </div>
-  </article>
+  <article class="work" id="r-bag" data-work="bag" data-kind="개인 작업" aria-label="스친 장면 하나, 가방이 되다">
+<header class="rm-top"><div class="rm-id"><h2 tabindex="-1">스친 장면 하나, 가방이 되다</h2><p class="en">Tweed &amp; Pearl</p><p class="rm-m">Fashion accessory 패션 소품</p><p class="rm-m">개인 작업</p></div>
+<div class="rm-say"><p class="rm-k">핵심 결정</p><p class="lead">거친 트위드와 매끈한 진주의 대비, 손이 닿는 곳에 진주</p></div></header>
+<section class="rm-s" aria-labelledby="bag-1h"><h3 id="bag-1h">출발점</h3><div class="rm-t"><p class="lead">폴로 랄프로렌 봄/여름 시즌 광고를 보다가 문득 떠오른 이미지에서 출발한 작업입니다.</p><div class="rm-b"><p>둥근 바스켓 형태의 실루엣에, 거친 트위드의 질감과 매끈한 진주의 대비를 담고 싶었습니다.</p></div></div></section>
+<figure class="rm-p col" style="--r:0.7498"><img src="w/bag-model.jpg" width="896" height="1195" alt="트위드 셋업을 입은 모델이 바스켓 백을 든 모습" loading="lazy"></figure>
+<section class="rm-s" aria-labelledby="bag-2h"><h3 id="bag-2h">디테일</h3><div class="rm-t"><p class="lead">손잡이와 드로스트링 끝에 진주를 매달았습니다.</p><div class="rm-b"><p>가방을 들었을 때 두 질감이 가장 먼저 닿는 지점에서 대비가 드러나도록 했습니다.</p></div></div></section>
+<div class="rm-r col" style="--sum:1.500"><figure style="--r:0.7500"><img src="w/bag-2.jpg" width="1200" height="1600" alt="드로스트링을 연 가방 내부" loading="lazy"></figure>
+<figure style="--r:0.7500"><img src="w/bag-1.jpg" width="384" height="512" alt="진주가 달린 손잡이와 트위드 질감" loading="lazy"></figure></div>
+<section class="rm-s" aria-labelledby="bag-3h"><h3 id="bag-3h">비주얼</h3><div class="rm-t"><p class="lead">실물 제작과 촬영 없이 브랜드 비주얼로 완성했습니다.</p><div class="rm-b"><p>Gemini와 GPT로 가방의 형태·소재·진주 디테일부터 착용한 모델과 공간까지 생성했습니다.</p></div></div></section>
+<figure class="rm-p col" style="--r:0.7494"><img src="w/bag-3.jpg" width="1199" height="1600" alt="진주 소품과 함께 놓인 트위드 바스켓 백" loading="lazy"></figure>
+<div class="proj-end rm-end"><div class="rm-f"><div class="fact"><span>문제</span><b>광고 속 한 장면을 가방 하나로</b></div><div class="fact"><span>내 역할</span><b>개인 작업 · 컨셉과 비주얼</b></div><div class="fact"><span>결과</span><b>모델 착용 컷까지 AI로 만든 브랜드 비주얼 (실물 제작 없음)</b></div><div class="fact"><span>연도</span><b>2025</b></div><div class="fact dup"><span>분류</span><b>패션 소품 컨셉</b></div><div class="fact"><span>도구</span><b>Gemini · GPT</b></div><div class="fact dup"><span>역할</span><b>개인 작업</b></div></div></div>
+</article>
 
-  <article class="work" id="w-bag" data-work="bag" aria-label="스친 장면 하나, 가방이 되다">
-  <div class="hero hero-split">
-    <img src="w/bag-model.jpg" width="896" height="1195" alt="트위드 셋업을 입은 모델이 바스켓 백을 든 모습">
-    <div class="hero-side" aria-hidden="true"><span>Tweed</span><span>&amp; Pearl</span></div>
-    <p class="hero-cap"><span class="mono">04 / 2025 패션 소품</span><span class="mono">Scroll &darr;</span></p>
-  </div>
-  <div class="proj proj-top">
-    <div class="proj-head"><span class="mono">Fashion accessory 패션 소품</span><span class="mono">개인 작업</span></div>
-    <h2 tabindex="-1">스친 장면 하나, 가방이 되다</h2>
-    <p class="en">Tweed &amp; Pearl</p>
-    <dl class="brief">
-      <div><dt>문제</dt><dd>광고 속 한 장면을 가방 하나로</dd></div>
-      <div><dt>내 역할</dt><dd>개인 작업 · 컨셉과 비주얼</dd></div>
-      <div><dt>핵심 결정</dt><dd>거친 트위드와 매끈한 진주의 대비, 손이 닿는 곳에 진주</dd></div>
-      <div><dt>결과</dt><dd>모델 착용 컷까지 AI로 만든 브랜드 비주얼 (실물 제작 없음)</dd></div>
-    </dl>
-  </div>
-  <section class="act" aria-labelledby="bag-1h">
-    <div class="act-h"><h3 id="bag-1h"><small>The</small>Scene</h3><span class="mono">Part 01 출발점</span></div>
-    <div class="act-row solo">
-      <div>
-        <p class="lead">폴로 랄프로렌 봄/여름 시즌 광고를 보다가 문득 떠오른 이미지에서 출발한 작업입니다.</p>
-        <p>둥근 바스켓 형태의 실루엣에, 거친 트위드의 질감과 매끈한 진주의 대비를 담고 싶었습니다.</p>
-      </div>
-    </div>
-  </section>
-  <div class="act-band">
-    <section class="act" aria-labelledby="bag-2h">
-      <div class="act-h"><h3 id="bag-2h"><small>The</small>Contrast</h3><span class="mono">Part 02 디테일</span></div>
-      <div class="act-row solo">
-        <div>
-          <p class="lead">손잡이와 드로스트링 끝에 진주를 매달았습니다.</p>
-          <p>가방을 들었을 때 두 질감이 가장 먼저 닿는 지점에서 대비가 드러나도록 했습니다.</p>
-        </div>
-      </div>
-      <div class="act-pair even">
-        <img src="w/bag-2.jpg" width="1200" height="1600" alt="드로스트링을 연 가방 내부" loading="lazy">
-        <img src="w/bag-1.jpg" width="384" height="512" alt="진주가 달린 손잡이와 트위드 질감" loading="lazy">
-      </div>
-    </section>
-  </div>
-  <section class="act" aria-labelledby="bag-3h">
-    <div class="act-h"><h3 id="bag-3h"><small>The</small>Visual</h3><span class="mono">Part 03 비주얼</span></div>
-    <div class="act-row">
-      <div>
-        <p class="lead">실물 제작과 촬영 없이 브랜드 비주얼로 완성했습니다.</p>
-        <p>Gemini와 GPT로 가방의 형태·소재·진주 디테일부터 착용한 모델과 공간까지 생성했습니다.</p>
-      </div>
-      <img src="w/bag-3.jpg" width="1199" height="1600" alt="진주 소품과 함께 놓인 트위드 바스켓 백" loading="lazy">
-    </div>
-  </section>
-  <div class="proj proj-end">
-    <div class="facts">
-      <div class="fact"><span>연도</span><b>2025</b></div>
-      <div class="fact"><span>분류</span><b>패션 소품 컨셉</b></div>
-      <div class="fact"><span>도구</span><b>Gemini · GPT</b></div>
-      <div class="fact"><span>역할</span><b>개인 작업</b></div>
-    </div>
-  </div>
-  </article>
+  <article class="work" id="r-ediya" data-work="ediya" data-kind="교육 과제" aria-label="이디야 컬러 이벤트">
+<header class="rm-top"><div class="rm-id"><h2 tabindex="-1">이디야, 14일의 컬러를 찾아라</h2><p class="en">Ediya Color Hunt</p><p class="rm-m">Campaign 캠페인 · 캐릭터</p><p class="rm-m">교육 과제 · 팀 프로젝트 · 서울 매력일자리 교육과정</p></div>
+<div class="rm-say"><p class="rm-k">핵심 결정</p><p class="lead">14일 동안 매일 다른 컬러를 AR로 찾기, 익숙한 토끼에 이디야 블루</p><p class="rm-c">서울 매력일자리 교육과정에서 팀 과제로 기획한 제안입니다. 이디야의 의뢰를 받거나 실제로 집행된 캠페인이 아닙니다.</p><dl class="rm-f"><div><dt>문제</dt><dd>매출 감소, 젊은 층이 찾지 않는 브랜드</dd></div><div><dt>내 역할</dt><dd>교육과정 팀 과제 · 캐릭터 초기 디자인, 배너, 랜딩페이지</dd></div><div><dt>결과</dt><dd>랜딩페이지 · 카드뉴스 · 포스터</dd></div></dl></div></header>
+<figure class="rm-p full" style="--r:2.1080"><img src="w/ediya-banner.jpg" width="1600" height="759" alt="'이디야 컬러를 찾아라' 이벤트 배너, 파란 토끼 캐릭터" loading="lazy"></figure>
+<section class="rm-s" aria-labelledby="ed-1h"><h3 id="ed-1h">출발점</h3><div class="rm-t"><p class="lead">최근 매출이 줄고 있고, 특히 젊은 층에게는 잘 찾지 않는 브랜드라는 문제에서 시작했습니다.</p><div class="rm-b"><p>젊은 세대가 자연스럽게 참여할 수 있는 장치가 필요했습니다.</p></div></div></section>
+<section class="rm-s" aria-labelledby="ed-2h"><h3 id="ed-2h">아이디어</h3><div class="rm-t"><p class="lead">14일 동안 매일 다른 컬러를 AR 카메라로 찾아내는 인터랙션을 중심으로 컬러 이벤트를 기획했습니다.</p><div class="rm-b"><p>캐릭터는 새로운 형태를 만들기보다 누구에게나 익숙한 토끼를 골라 진입장벽을 낮췄습니다. 여기에 이디야 고유의 블루를 입히고 귀여운 톤으로 다듬어 '친근함'이라는 브랜드 키워드를 전달하고자 했습니다.</p></div></div></section>
+<div class="rm-r" style="--sum:2.671"><figure style="--r:0.8003"><img src="w/redy.jpg" width="1122" height="1402" alt="이디야 앞치마를 두르고 커피잔을 든 토끼 캐릭터 레디" loading="lazy"></figure>
+<figure style="--r:0.8706"><img src="w/redy-face.jpg" width="538" height="618" alt="이디야 모자를 쓴 레디 얼굴 스티커" loading="lazy"></figure>
+<figure style="--r:1.0000"><img src="w/redy-keyring.jpg" width="1254" height="1254" alt="가방에 단 레디 키링" loading="lazy"></figure></div>
+<div class="rm-r" style="--sum:2.391"><figure style="--r:1.2496"><img src="w/redy-pouch.jpg" width="1402" height="1122" alt="레디 얼굴 파우치의 앞, 뒤, 안쪽" loading="lazy"></figure>
+<figure style="--r:1.1413"><img src="w/redy-holder.jpg" width="1018" height="892" alt="레디를 새긴 텀블러 홀더" loading="lazy"></figure><p>캐릭터 레디(REDY)와 굿즈</p></div>
+<div class="rm-r" style="--sum:2.264"><figure style="--r:1.0000"><img src="w/ediya-a.jpg" width="1440" height="1440" alt="황금 리워드 이벤트 카드" loading="lazy"></figure>
+<figure style="--r:1.2643"><img src="w/ediya-d.jpg" width="1440" height="1139" alt="'참여할수록 확률 UP' 카드" loading="lazy"></figure></div>
+<section class="rm-s" aria-labelledby="ed-3h"><h3 id="ed-3h">내 담당</h3><div class="rm-t"><p class="lead">결과물은 랜딩페이지·카드뉴스·포스터였고, 그중 캐릭터 초기 디자인과 배너·랜딩페이지 제작을 맡았습니다.</p></div></section>
+<div class="rm-r" style="--sum:1.540"><figure style="--r:0.5125"><img src="w/ediya-ar.jpg" width="736" height="1436" alt="AR 카메라로 컬러를 찾는 화면" loading="lazy"></figure>
+<figure style="--r:0.4763"><button type="button" class="zoom" aria-label="랜딩페이지 크게 보기"><img src="w/ediya-b.jpg" width="762" height="1600" alt="이벤트 랜딩페이지 상단" loading="lazy"></button></figure>
+<figure style="--r:0.5509"><button type="button" class="zoom" aria-label="랜딩페이지 크게 보기"><img src="w/ediya-c.jpg" width="768" height="1394" alt="이벤트 랜딩페이지 참여 안내" loading="lazy"></button></figure></div>
+<div class="proj-end rm-end"><div class="rm-f"><div class="fact"><span>연도</span><b>2026.05</b></div><div class="fact dup"><span>분류</span><b>캠페인 · 캐릭터</b></div><div class="fact"><span>형태</span><b>교육과정 팀 과제 (실제 집행 아님)</b></div><div class="fact dup"><span>담당</span><b>캐릭터 초기 디자인 · 배너 · 랜딩페이지</b></div><div class="fact"><span>도구</span><b>Figma · Gemini · GPT · Claude</b></div></div></div>
+</article>
 
-  <article class="work" id="w-cardnews" data-work="cardnews" aria-label="카드뉴스">
-  <div class="hero hero-contain pair" style="--bg:url(w/cardnews-2.jpg)">
-    <span class="blur" aria-hidden="true"></span>
-    <img src="w/cardnews-2.jpg" width="1080" height="1351" alt="카드뉴스 #2 표지 홍보대사 피프티피프티가 왔다">
-    <img src="w/cardnews-3.jpg" width="1080" height="1351" alt="카드뉴스 #3 표지 엔터테크, 서울 2026에서만 만날 수 있는 특별한 콘텐츠">
-    <p class="hero-cap"><span class="mono">05 / 2026 실무 · SBA</span><span class="mono">Scroll &darr;</span></p>
-  </div>
-  <div class="proj proj-top">
-    <div class="proj-head">
-      <span class="mono">Client 서울경제진흥원(SBA)</span>
-      <span class="mono">Instagram &middot; 엔터테크, 서울 2026</span>
-    </div>
-    <h2 tabindex="-1">엔터테크, 서울 2026 카드뉴스</h2>
-    <p class="en">Card News 실무</p>
-    <dl class="brief">
-      <div><dt>문제</dt><dd>같은 행사, 한 편은 멀리 닿고 한 편은 댓글을 끌어내야 했습니다</dd></div>
-      <div><dt>내 역할</dt><dd>실무 · 7편 중 2편 디자인 (원고 별도)</dd></div>
-      <div><dt>핵심 결정</dt><dd>편마다 목표에 맞춘 구성 도달과 참여</dd></div>
-      <div><dt>결과</dt><dd>도달 약 9,500 · 참여 약 1,360명, 공유·저장 캠페인 1위</dd></div>
-    </dl>
-  </div>
-  <section class="act" aria-labelledby="cn-1h">
-    <div class="act-h"><h3 id="cn-1h"><small>The</small>Brief</h3><span class="mono">Part 01 과제</span></div>
-    <div class="act-row solo">
-      <div>
-        <p class="lead">「엔터테크, 서울 2026」 온라인 홍보 카드뉴스 일곱 편 중 두 편을 디자인했습니다.</p>
-        <p>같은 행사, 같은 계정이지만 두 편의 목표는 달랐습니다. 홍보대사 공개 편은 멀리 닿아야 했고, 체험존 고르기 편은 댓글로 답하게 만들어야 했습니다.</p>
-      </div>
-    </div>
-  </section>
-  <div class="act-band">
-    <section class="act" aria-labelledby="cn-2h">
-      <div class="act-h"><h3 id="cn-2h"><small>The</small>Reach</h3><span class="mono">Part 02 #2 도달</span></div>
-      <div class="act-row">
-        <div>
-          <p class="lead">홍보대사 공개 기념 편은 멀리 닿는 것이 목표였습니다.</p>
-          <p class="mono">#2 &middot; 08.31 &middot; 도달 약 9,500 &middot; 캠페인 7편 중 2위</p>
-          <p><a class="mono act-link" href="https://www.instagram.com/p/DcsElqXDi7m/" target="_blank" rel="noopener">인스타그램에서 보기 &nearr;</a></p>
-        </div>
-        <figure class="post"><div class="ig"><img src="w/cardnews-2.jpg" width="1080" height="1351" alt="카드뉴스 #2 표지 엔터테크, 서울 2026 홍보대사 피프티피프티가 왔다" loading="lazy"><button type="button" class="ig-open mono" data-embed="https://www.instagram.com/p/DcsElqXDi7m/embed/" data-title="카드뉴스 #2 홍보대사 공개 기념, 인스타그램 게시물">게시물 전체 넘겨 보기</button></div></figure>
-      </div>
-    </section>
-  </div>
-  <section class="act" aria-labelledby="cn-3h">
-    <div class="act-h"><h3 id="cn-3h"><small>The</small>Response</h3><span class="mono">Part 03 #3 참여</span></div>
-    <div class="act-row">
-      <div>
-        <p class="lead">첫 체험존 고르기 편은 댓글로 답하게 만드는 것이 목표였습니다.</p>
-        <p class="mono">#3 &middot; 09.02 &middot; 참여 약 1,360명 &middot; 공유&middot;저장 캠페인 1위</p>
-        <p><a class="mono act-link" href="https://www.instagram.com/p/DcxAbJ0AUWU/" target="_blank" rel="noopener">인스타그램에서 보기 &nearr;</a></p>
-      </div>
-      <figure class="post"><div class="ig"><img src="w/cardnews-3.jpg" width="1080" height="1351" alt="카드뉴스 #3 표지 엔터테크, 서울 2026에서만 만날 수 있는 특별한 콘텐츠" loading="lazy"><button type="button" class="ig-open mono" data-embed="https://www.instagram.com/p/DcxAbJ0AUWU/embed/" data-title="카드뉴스 #3 첫 체험존 고르기, 인스타그램 게시물">게시물 전체 넘겨 보기</button></div></figure>
-    </div>
-  </section>
-  <div class="proj proj-end">
-    <div class="facts">
-      <div class="fact"><span>연도</span><b>2026</b></div>
-      <div class="fact"><span>분류</span><b>그래픽 · 카드뉴스</b></div>
-      <div class="fact"><span>클라이언트</span><b>서울경제진흥원(SBA)</b></div>
-      <div class="fact"><span>역할</span><b>디자인 (원고 별도)</b></div>
-      <div class="fact"><span>수치</span><b>인스타그램 인사이트 · 09.28 기준</b></div>
-    </div>
-  </div>
-  </article>
+  <article class="work" id="r-emart" data-work="emart" data-kind="교육 과제" aria-label="이마트 장난감 기부 캠페인">
+<header class="rm-top"><div class="rm-id"><h2 tabindex="-1">이마트, 장난감의 두 번째 생일</h2><p class="en">Emart Toy Donation</p><p class="rm-m">Card news 카드뉴스 8장</p><p class="rm-m">교육 과제 · 팀 프로젝트 · 서울 매력일자리 교육과정</p></div>
+<div class="rm-say"><p class="rm-k">핵심 결정</p><p class="lead">기부처와 품목을 분명히, 많이 낼수록 커지는 보상, 부모 세대를 위한 픽셀 그래픽</p><p class="rm-c">서울 매력일자리 교육과정에서 팀 과제로 기획한 제안입니다. 이마트의 의뢰를 받거나 실제로 집행된 캠페인이 아닙니다.</p><dl class="rm-f"><div><dt>문제</dt><dd>어디에, 무엇을 기부할 수 있는지 모르는 캠페인</dd></div><div><dt>내 역할</dt><dd>교육과정 팀 과제 · 최종 카드뉴스 디자인</dd></div><div><dt>결과</dt><dd>카드뉴스 8장</dd></div></dl></div></header>
+<section class="rm-s" aria-labelledby="em-1h"><h3 id="em-1h">분석</h3><div class="rm-t"><p class="lead">원래 있던 중고 장난감 기부 캠페인을 분석하면서 시작했습니다.</p><div class="rm-b"><p>실제 반응에서 "어디에 기부하면 되는지 모르겠다", "어떤 품목은 기부가 안 되는지 명확하지 않다"는 문제가 보였고, 카드뉴스에서 이 부분을 분명하게 짚어주는 방향으로 디벨롭했습니다.</p></div></div></section>
+<div class="rm-r four" style="--sum:4.000"><figure style="--r:1.0000"><img src="w/emart-1.jpg" width="960" height="960" alt="1/8 장난감의 두 번째 생일, 토이킹덤 기사단 모집" loading="lazy"></figure>
+<figure style="--r:1.0000"><button type="button" class="zoom" aria-label="2번 카드 크게 보기"><img src="w/emart-2.jpg" width="960" height="960" alt="2/8 아이가 자랄수록 장난감은 쌓인다" loading="lazy"></button></figure>
+<figure style="--r:1.0000"><button type="button" class="zoom" aria-label="3번 카드 크게 보기"><img src="w/emart-3.jpg" width="960" height="960" alt="3/8 낡은 장난감이 선물로 변신합니다" loading="lazy"></button></figure>
+<figure style="--r:1.0000"><button type="button" class="zoom" aria-label="4번 카드 크게 보기"><img src="w/emart-4.jpg" width="960" height="960" alt="4/8 기부 가능한 장난감과 어려운 장난감" loading="lazy"></button></figure></div>
+<section class="rm-s" aria-labelledby="em-2h"><h3 id="em-2h">구조</h3><div class="rm-t"><p class="lead">기부하는 양이 많을수록 보상도 커지는 구조를 더했습니다.</p><div class="rm-b"><p>한 번이 아니라 계속 참여하고 싶어지도록 만들기 위해서였습니다.</p></div></div></section>
+<div class="rm-r four" style="--sum:4.000"><figure style="--r:1.0000"><button type="button" class="zoom" aria-label="5번 카드 크게 보기"><img src="w/emart-5.jpg" width="960" height="960" alt="5/8 장난감의 여행이 시작됩니다" loading="lazy"></button></figure>
+<figure style="--r:1.0000"><button type="button" class="zoom" aria-label="6번 카드 크게 보기"><img src="w/emart-6.jpg" width="960" height="960" alt="6/8 이렇게 참여하세요" loading="lazy"></button></figure>
+<figure style="--r:1.0000"><button type="button" class="zoom" aria-label="7번 카드 크게 보기"><img src="w/emart-7.jpg" width="960" height="960" alt="7/8 기부하면 드리는 선물" loading="lazy"></button></figure>
+<figure style="--r:1.0000"><button type="button" class="zoom" aria-label="8번 카드 크게 보기"><img src="w/emart-8.jpg" width="960" height="960" alt="8/8 장난감에게 두 번째 생일을 선물하세요" loading="lazy"></button></figure></div>
+<section class="rm-s" aria-labelledby="em-3h"><h3 id="em-3h">비주얼</h3><div class="rm-t"><p class="lead">기부를 결정하는 주 타겟이 부모님 세대인 만큼, 어린 시절 게임 화면을 떠올리게 하는 픽셀 그래픽을 골랐습니다.</p><div class="rm-b"><p>디자인 방향은 팀원들과 의견을 나누며 잡았고, 이 흐름을 담은 최종 카드뉴스 8장을 만들었습니다.</p></div></div></section>
+<div class="proj-end rm-end"><div class="rm-f"><div class="fact"><span>연도</span><b>2026.05</b></div><div class="fact dup"><span>분류</span><b>캠페인 · 카드뉴스</b></div><div class="fact"><span>형태</span><b>교육과정 팀 과제 (실제 집행 아님)</b></div><div class="fact dup"><span>담당</span><b>최종 카드뉴스 디자인</b></div><div class="fact"><span>도구</span><b>Figma · Gemini · GPT · Claude</b></div></div></div>
+</article>
 
-  <article class="work" id="w-beauty" data-work="beauty" aria-label="Beauty Seoul 2026 행사 아이덴티티">
-  <div class="hero">
-    <img src="w/beauty-signage.jpg" width="1571" height="1080" alt="DDP 1관 디지털 사이니지에 띄운 Beauty Seoul 2026 행사 화면">
-    <p class="hero-cap"><span class="mono">06 / 2026 Beauty Seoul 2026</span><span class="mono">Scroll &darr;</span></p>
-  </div>
-  <div class="proj proj-top">
-    <div class="proj-head"><span class="mono">Event identity 행사 아이덴티티 · 애플리케이션</span><span class="mono">기업연계 &middot; 서울 매력일자리 교육과정 &middot; 지엘컴 &middot; 3인 팀</span></div>
-    <h2 tabindex="-1">Beauty Seoul 2026, 겹겹이 맞물리는 에너지</h2>
-    <p class="en">Wontech Beauty Seoul 2026</p>
-    <p class="course">서울 매력일자리 교육과정의 기업연계 프로젝트입니다. 지엘컴 담당자와 화상 미팅으로 피드백을 주고받으며 원텍의 실제 행사를 위한 아이덴티티를 제안했습니다.</p>
-    <dl class="brief">
-      <div><dt>문제</dt><dd>원텍 행사 「Beauty Seoul 2026」의 아이덴티티</dd></div>
-      <div><dt>내 역할</dt><dd>리서치·키비주얼 스케치는 팀과 함께, 애플리케이션 디자인 단독 (기여도 95%)</dd></div>
-      <div><dt>핵심 결정</dt><dd>팀이 확정한 원형 패턴이 비율이 전혀 다른 띠·펜·명찰·큰 화면에서도 한 행사로 읽히게</dd></div>
-      <div><dt>결과</dt><dd>노트 · 펜 · 랜야드 · 명찰 · 디지털 사이니지</dd></div>
-    </dl>
-  </div>
-  <section class="act" aria-labelledby="bs-1h">
-    <div class="act-h"><h3 id="bs-1h"><small>The</small>Sketch</h3><span class="mono">Part 01 내 스케치 · 팀 투표 전</span></div>
-    <div class="act-row">
-      <div>
-        <p class="lead">원텍 브랜드와 키비주얼 레퍼런스를 팀원들과 함께 리서치한 뒤, 각자 스케치를 만들어 투표로 정했습니다.</p>
-        <ul class="why">
-          <li><b>팔각형</b>원텍 기기 캡의 실루엣에서 그대로 가져온 도형</li>
-          <li><b>여러 겹</b>올리지오·RF의 "에너지가 심부까지 층층이 쌓인다"는 원리</li>
-          <li><b>꽃</b>원텍 비전 "건강에서 발현되는 아름다움", 20·30대 여성까지 넓어진 타겟</li>
-          <li><b>수정</b>완전 대칭이면 만화경으로 읽힌다는 피드백 &rarr; 흰 십자 채널로 격자 논리를 더함</li>
-        </ul>
-      </div>
-      <div class="act-pair even">
-        <img src="w/beauty-sketch-1.jpg" width="1000" height="1414" alt="주황 팔각형을 여러 겹 쌓아 꽃처럼 피어나는 키비주얼 스케치" loading="lazy">
-        <img src="w/beauty-sketch-2.jpg" width="1000" height="1413" alt="중심에서 퍼지는 팔각형 겹과 흰 십자 채널을 넣은 두 번째 스케치" loading="lazy">
-      </div>
-    </div>
-  </section>
-  <div class="act-band">
-    <section class="act" aria-labelledby="bs-2h">
-      <div class="act-h"><h3 id="bs-2h"><small>The</small>Pattern</h3><span class="mono">Part 02 팀 키비주얼 · 로고</span></div>
-      <div class="act-row solo">
-        <div>
-          <p class="lead">스케치 투표 뒤 팀이 함께 원형 유닛 패턴과 로고를 확정했습니다.</p>
-          <p>RF는 확산과 응집, HIFU는 수렴과 집속을 나타내는 두 원형 유닛이 격자 위에서 맞물립니다.</p>
-        </div>
-      </div>
-      <img class="act-wide" src="w/beauty-kv-logic.jpg" width="1600" height="1018" alt="RF는 확산·응집, HIFU는 수렴·집속을 나타내는 두 원형 유닛" loading="lazy">
-      <img class="act-wide" src="w/beauty-kv.jpg" width="1200" height="852" alt="주황·청록 원형 유닛이 격자 위에서 맞물린 확정 키비주얼 패턴" loading="lazy">
-      <img class="act-wide" src="w/beauty-logo.jpg" width="1600" height="616" alt="Beauty Seoul 2026 타이틀 로고, 남색과 주황 바탕" loading="lazy">
-    </section>
-  </div>
-  <section class="act" aria-labelledby="bs-3h">
-    <div class="act-h"><h3 id="bs-3h"><small>The</small>Objects</h3><span class="mono">Part 03 내 애플리케이션 · 단독</span></div>
-    <div class="act-row solo">
-      <div>
-        <p class="lead">키비주얼이 정해진 뒤 애플리케이션을 맡아 랜야드·명찰·노트·펜·디지털 사이니지를 디자인하고 목업으로 구현했습니다.</p>
-        <p>긴 띠, 좁은 펜 몸통, 큰 화면처럼 비율이 전혀 다른 면 위에서도 같은 패턴과 로고가 한 행사로 읽히도록 맞추는 일이었습니다.</p>
-      </div>
-    </div>
-    <div class="gal" style="--cols:1fr 1fr">
-      <img class="wide" src="w/beauty-lanyard.jpg" width="1600" height="1069" alt="패턴과 로고가 반복되는 랜야드" loading="lazy">
-      <img src="w/beauty-badge.jpg" width="1595" height="1080" alt="PRESS 명찰과 주황 명찰이 달린 랜야드 두 줄" loading="lazy">
-      <img src="w/beauty-pen.jpg" width="1600" height="1079" alt="남색 펜 몸통의 Beauty Seoul 로고" loading="lazy">
-      <img class="wide" src="w/beauty-note.jpg" width="1600" height="1075" alt="키비주얼 패턴을 입힌 노트 두 권과 펜" loading="lazy">
-    </div>
-  </section>
-  <div class="proj proj-end">
-    <div class="facts">
-      <div class="fact"><span>기간</span><b>2026.07.03~07.14</b></div>
-      <div class="fact"><span>분류</span><b>행사 아이덴티티 · 애플리케이션</b></div>
-      <div class="fact"><span>형태</span><b>교육과정 기업연계 프로젝트 (지엘컴) · 제안안</b></div>
-      <div class="fact"><span>팀</span><b>3인 · 애플리케이션 기여도 95%</b></div>
-      <div class="fact"><span>도구</span><b>Figma</b></div>
-    </div>
-  </div>
-  </article>
-
-  <article class="work" id="w-ediya" data-work="ediya" aria-label="이디야 컬러 이벤트">
-  <div class="hero hero-contain" style="--bg:url(w/ediya-banner.jpg)">
-    <span class="blur" aria-hidden="true"></span>
-    <img src="w/ediya-banner.jpg" width="1600" height="759" alt="'이디야 컬러를 찾아라' 이벤트 배너, 파란 토끼 캐릭터">
-    <p class="hero-cap"><span class="mono">07 / 2026 교육 과제</span><span class="mono">Scroll &darr;</span></p>
-  </div>
-  <div class="proj proj-top">
-    <div class="proj-head"><span class="mono">Campaign 캠페인 · 캐릭터</span><span class="mono">팀 프로젝트 &middot; 서울 매력일자리 교육과정</span></div>
-    <h2 tabindex="-1">이디야, 14일의 컬러를 찾아라</h2>
-    <p class="en">Ediya Color Hunt</p>
-    <p class="course">서울 매력일자리 교육과정에서 팀 과제로 기획한 제안입니다. 이디야의 의뢰를 받거나 실제로 집행된 캠페인이 아닙니다.</p>
-    <dl class="brief">
-      <div><dt>문제</dt><dd>매출 감소, 젊은 층이 찾지 않는 브랜드</dd></div>
-      <div><dt>내 역할</dt><dd>교육과정 팀 과제 · 캐릭터 초기 디자인, 배너, 랜딩페이지</dd></div>
-      <div><dt>핵심 결정</dt><dd>14일 동안 매일 다른 컬러를 AR로 찾기, 익숙한 토끼에 이디야 블루</dd></div>
-      <div><dt>결과</dt><dd>랜딩페이지 · 카드뉴스 · 포스터</dd></div>
-    </dl>
-  </div>
-  <section class="act" aria-labelledby="ed-1h">
-    <div class="act-h"><h3 id="ed-1h"><small>The</small>Problem</h3><span class="mono">Part 01 출발점</span></div>
-    <div class="act-row solo">
-      <div>
-        <p class="lead">최근 매출이 줄고 있고, 특히 젊은 층에게는 잘 찾지 않는 브랜드라는 문제에서 시작했습니다.</p>
-        <p>젊은 세대가 자연스럽게 참여할 수 있는 장치가 필요했습니다.</p>
-      </div>
-    </div>
-  </section>
-  <div class="act-band">
-    <section class="act" aria-labelledby="ed-2h">
-      <div class="act-h"><h3 id="ed-2h"><small>The</small>Hunt</h3><span class="mono">Part 02 아이디어</span></div>
-      <div class="act-row solo">
-        <div>
-          <p class="lead">14일 동안 매일 다른 컬러를 AR 카메라로 찾아내는 인터랙션을 중심으로 컬러 이벤트를 기획했습니다.</p>
-          <p>캐릭터는 새로운 형태를 만들기보다 누구에게나 익숙한 토끼를 골라 진입장벽을 낮췄습니다. 여기에 이디야 고유의 블루를 입히고 귀여운 톤으로 다듬어 '친근함'이라는 브랜드 키워드를 전달하고자 했습니다.</p>
-        </div>
-      </div>
-      <div class="act-pair even">
-        <img src="w/ediya-a.jpg" width="1440" height="1440" alt="황금 리워드 이벤트 카드" loading="lazy">
-        <img src="w/ediya-d.jpg" width="1440" height="1139" alt="'참여할수록 확률 UP' 카드" loading="lazy">
-      </div>
-    </section>
-  </div>
-  <section class="act" aria-labelledby="ed-3h">
-    <div class="act-h"><h3 id="ed-3h"><small>The</small>Pages</h3><span class="mono">Part 03 내 담당</span></div>
-    <div class="act-row solo">
-      <div>
-        <p class="lead">결과물은 랜딩페이지·카드뉴스·포스터였고, 그중 캐릭터 초기 디자인과 배너·랜딩페이지 제작을 맡았습니다.</p>
-      </div>
-    </div>
-    <div class="gal tall" style="--cols:1fr 1fr 1fr">
-      <img src="w/ediya-ar.jpg" width="736" height="1436" alt="AR 카메라로 컬러를 찾는 화면" loading="lazy">
-      <img src="w/ediya-b.jpg" width="762" height="1600" alt="이벤트 랜딩페이지 상단" loading="lazy">
-      <img src="w/ediya-c.jpg" width="768" height="1394" alt="이벤트 랜딩페이지 참여 안내" loading="lazy">
-    </div>
-  </section>
-  <div class="proj proj-end">
-    <div class="facts">
-      <div class="fact"><span>연도</span><b>2026.05</b></div>
-      <div class="fact"><span>분류</span><b>캠페인 · 캐릭터</b></div>
-      <div class="fact"><span>형태</span><b>교육과정 팀 과제 (실제 집행 아님)</b></div>
-      <div class="fact"><span>담당</span><b>캐릭터 초기 디자인 · 배너 · 랜딩페이지</b></div>
-      <div class="fact"><span>도구</span><b>Figma · Gemini · GPT · Claude</b></div>
-    </div>
-  </div>
-  </article>
-
-  <article class="work" id="w-emart" data-work="emart" aria-label="이마트 장난감 기부 캠페인">
-  <div class="hero hero-wall">
-      <img src="w/emart-1.jpg" width="960" height="960" alt="1/8 장난감의 두 번째 생일, 토이킹덤 기사단 모집">
-      <img src="w/emart-2.jpg" width="960" height="960" alt="2/8 아이가 자랄수록 장난감은 쌓인다">
-      <img src="w/emart-3.jpg" width="960" height="960" alt="3/8 낡은 장난감이 선물로 변신합니다">
-      <img src="w/emart-4.jpg" width="960" height="960" alt="4/8 기부 가능한 장난감과 어려운 장난감">
-      <img src="w/emart-5.jpg" width="960" height="960" alt="5/8 장난감의 여행이 시작됩니다">
-      <img src="w/emart-6.jpg" width="960" height="960" alt="6/8 이렇게 참여하세요">
-      <img src="w/emart-7.jpg" width="960" height="960" alt="7/8 기부하면 드리는 선물">
-      <img src="w/emart-8.jpg" width="960" height="960" alt="8/8 장난감에게 두 번째 생일을 선물하세요">
-      <p class="hero-cap"><span class="mono">08 / 2026 교육 과제</span><span class="mono">Scroll &darr;</span></p>
-  </div>
-  <div class="proj proj-top">
-    <div class="proj-head"><span class="mono">Card news 카드뉴스 8장</span><span class="mono">팀 프로젝트 &middot; 서울 매력일자리 교육과정</span></div>
-    <h2 tabindex="-1">이마트, 장난감의 두 번째 생일</h2>
-    <p class="en">Emart Toy Donation</p>
-    <p class="course">서울 매력일자리 교육과정에서 팀 과제로 기획한 제안입니다. 이마트의 의뢰를 받거나 실제로 집행된 캠페인이 아닙니다.</p>
-    <dl class="brief">
-      <div><dt>문제</dt><dd>어디에, 무엇을 기부할 수 있는지 모르는 캠페인</dd></div>
-      <div><dt>내 역할</dt><dd>교육과정 팀 과제 · 최종 카드뉴스 디자인</dd></div>
-      <div><dt>핵심 결정</dt><dd>기부처와 품목을 분명히, 많이 낼수록 커지는 보상, 부모 세대를 위한 픽셀 그래픽</dd></div>
-      <div><dt>결과</dt><dd>카드뉴스 8장</dd></div>
-    </dl>
-  </div>
-  <section class="act" aria-labelledby="em-1h">
-    <div class="act-h"><h3 id="em-1h"><small>The</small>Gap</h3><span class="mono">Part 01 분석</span></div>
-    <div class="act-row solo">
-      <div>
-        <p class="lead">원래 있던 중고 장난감 기부 캠페인을 분석하면서 시작했습니다.</p>
-        <p>실제 반응에서 "어디에 기부하면 되는지 모르겠다", "어떤 품목은 기부가 안 되는지 명확하지 않다"는 문제가 보였고, 카드뉴스에서 이 부분을 분명하게 짚어주는 방향으로 디벨롭했습니다.</p>
-      </div>
-    </div>
-    <div class="act-pair even">
-      <img src="w/emart-2.jpg" width="960" height="960" alt="2/8 아이가 자랄수록 장난감은 쌓인다" loading="lazy">
-      <img src="w/emart-4.jpg" width="960" height="960" alt="4/8 기부 가능한 장난감과 어려운 장난감" loading="lazy">
-    </div>
-  </section>
-  <div class="act-band">
-    <section class="act" aria-labelledby="em-2h">
-      <div class="act-h"><h3 id="em-2h"><small>The</small>Rules</h3><span class="mono">Part 02 구조</span></div>
-      <div class="act-row solo">
-        <div>
-          <p class="lead">기부하는 양이 많을수록 보상도 커지는 구조를 더했습니다.</p>
-          <p>한 번이 아니라 계속 참여하고 싶어지도록 만들기 위해서였습니다.</p>
-        </div>
-      </div>
-      <div class="act-pair even">
-        <img src="w/emart-6.jpg" width="960" height="960" alt="6/8 이렇게 참여하세요" loading="lazy">
-        <img src="w/emart-7.jpg" width="960" height="960" alt="7/8 기부하면 드리는 선물" loading="lazy">
-      </div>
-    </section>
-  </div>
-  <section class="act" aria-labelledby="em-3h">
-    <div class="act-h"><h3 id="em-3h"><small>The</small>Pixel</h3><span class="mono">Part 03 비주얼</span></div>
-    <div class="act-row solo">
-      <div>
-        <p class="lead">기부를 결정하는 주 타겟이 부모님 세대인 만큼, 어린 시절 게임 화면을 떠올리게 하는 픽셀 그래픽을 골랐습니다.</p>
-        <p>디자인 방향은 팀원들과 의견을 나누며 잡았고, 이 흐름을 담은 최종 카드뉴스 8장을 만들었습니다.</p>
-      </div>
-    </div>
-    <div class="gal" style="--cols:1fr 1fr">
-      <img src="w/emart-1.jpg" width="960" height="960" alt="1/8 장난감의 두 번째 생일, 토이킹덤 기사단 모집" loading="lazy">
-      <img src="w/emart-3.jpg" width="960" height="960" alt="3/8 낡은 장난감이 선물로 변신합니다" loading="lazy">
-      <img src="w/emart-5.jpg" width="960" height="960" alt="5/8 장난감의 여행이 시작됩니다" loading="lazy">
-      <img src="w/emart-8.jpg" width="960" height="960" alt="8/8 장난감에게 두 번째 생일을 선물하세요" loading="lazy">
-    </div>
-  </section>
-  <div class="proj proj-end">
-    <div class="facts">
-      <div class="fact"><span>연도</span><b>2026.05</b></div>
-      <div class="fact"><span>분류</span><b>캠페인 · 카드뉴스</b></div>
-      <div class="fact"><span>형태</span><b>교육과정 팀 과제 (실제 집행 아님)</b></div>
-      <div class="fact"><span>담당</span><b>최종 카드뉴스 디자인</b></div>
-      <div class="fact"><span>도구</span><b>Figma · Gemini · GPT · Claude</b></div>
-    </div>
-  </div>
-  </article>
+  <article class="work" id="r-askal" data-work="askal" data-kind="개인 창작" aria-label="쿠데타의 밤">
+<header class="rm-top"><div class="rm-id"><h2 tabindex="-1">쿠데타의 밤</h2><p class="en">Askal: The Night of the Coup</p><p class="rm-m">Storyboard 스토리보드 5막 40컷</p><p class="rm-m">개인 창작 · 장편의 첫 장면</p></div>
+<div class="rm-say"><p class="rm-k">핵심 결정</p><p class="lead">음악의 높낮이로 막을 나누고, 빛의 색으로 인물을 구분하고, AI가 약한 장면은 연출로 피하기</p><p class="rm-c">모든 이미지는 AI로 생성했습니다. 세계관과 캐릭터 설정, 막과 컷의 구성, 시각적 일관성 검토, 결과물 선별을 직접 했습니다.</p><dl class="rm-f"><div><dt>문제</dt><dd>장편으로 만들고 싶은 이야기의 첫 장면을, 3분 18초짜리 곡 하나 안에 먼저 그려보기</dd></div><div><dt>내 역할</dt><dd>개인 창작 · 세계관, 캐릭터, 컷 구성, 일관성 검토, 선별</dd></div><div><dt>결과</dt><dd>스토리보드 5막 40컷 · 키 비주얼 · 캐릭터 시트 4종</dd></div></dl></div></header>
+<section class="rm-s" aria-labelledby="ask-1h"><h3 id="ask-1h">줄거리와 구조</h3><div class="rm-t"><p class="lead">쿠데타의 밤은 제가 언젠가 장편 영화로 만들고 싶은 이야기, 「태초신의 아들」의 첫 장면입니다.</p><div class="rm-b"><p>이 밤에 태어난 아이가 자라 신들의 산을 오르는 긴 이야기가 여기서 시작됩니다. 이 작업은 그 첫 장면을 테마곡 한 곡 길이의 스토리보드로 먼저 그려본 것입니다. 왕의 딸 아스칼이 아버지의 도시를 무너뜨리는 하룻밤, 그 밤에 태어난 막내와 그 아이를 안고 달아난 세라의 이야기입니다.</p><dl class="rm-l"><div><dt>1막 배신 · 0:00</dt><dd>원정에서 승리하고 돌아온 아스칼의 군대를 보초들이 반갑게 맞아 성문을 엽니다. 그 순간 아스칼이 도시를 올려다보고, 하늘에서 수만 개의 황금빛 화살이 쏟아집니다.</dd></div><div><dt>2막 학살 · 0:48</dt><dd>불타는 도시를 아스칼은 서두르지 않고 걸어 올라갑니다. 공주가 공격을 시작했다는 보고를 들은 왕은 팔걸이를 쥐었다 놓고, 궁전 깊은 곳의 한 방으로 향합니다.</dd></div><div><dt>3막 탄생 · 1:30</dt><dd>그 방에서 막내 리언이 태어납니다. 문밖에서 기다리던 왕은 첫 울음이 터지자 문을 열고, 남은 힘을 아기에게 건넵니다.</dd></div><div><dt>4막 도주 · 1:42</dt><dd>왕은 세라에게 아기를 맡깁니다. 세라가 회랑을 달리는 동안 내성 문 앞에서는 근위대장이 홀로 아스칼을 막아섭니다. 세라는 은백빛 사슬로 병사들을 멈춰 세우고, 후문에서 기다리던 아버지의 말에 오릅니다.</dd></div><div><dt>5막 생존 · 2:44</dt><dd>말은 대륙의 절벽에서 구름 아래로 뛰어내려 밤새 달리고, 동틀 무렵 땅에 닿자 쓰러집니다. 그 정적 속에서 아기가 울음을 터뜨리고, 세라는 아기를 꼭 끌어안습니다.</dd></div></dl><p>다섯 막은 아스칼의 테마곡 3분 18초의 높낮이에 맞춰 나눴습니다. 조용히 차오르는 도입은 배신, 끝까지 밀어붙이는 정점은 학살, 한 번 가라앉는 자리는 탄생, 다시 차오르는 구간은 도주, 정적으로 떨어지는 마지막은 생존입니다. 다가오는 군대의 발소리로 시작해 갓난아기의 울음으로 끝나도록, 처음과 끝을 소리로 감쌌습니다.</p></div></div></section>
+<figure class="rm-p full" style="--r:2.2599"><button type="button" class="zoom" aria-label="스토리보드 크게 보기"><img src="w/askal-board-1.jpg" width="2400" height="1062" alt="1막 스토리보드 CUT 01부터 07, 밤의 도시와 횃불 행렬, 성문이 열리고 하늘에 금빛 점이 켜짐" loading="lazy"></button></figure>
+<figure class="rm-p full" style="--r:1.7778"><img src="w/askal-key.jpg" width="1920" height="1080" alt="흰 갑옷 드레스에 검을 든 아스칼, 무너진 신의 도시 앞" loading="lazy"></figure>
+<section class="rm-s" aria-labelledby="ask-2h"><h3 id="ask-2h">배신</h3><div class="rm-t"><p class="lead">군대는 성문을 부수지 않습니다. 보초가 직접 열어줍니다.</p><div class="rm-b"><p>그날 밤은 아스칼이 긴 원정에서 승리하고 돌아오는 날이었고, 보초들은 반갑게 문을 열었습니다. 부수고 들어간 것이 아니라 믿음으로 열린 문으로 들어갔다는 것, 쿠데타가 배신이라는 것을 장면 하나로 전하고 싶었습니다.</p><p>화살을 부르는 동작은 손이 아니라 시선입니다. 아스칼이 도시를 올려다보면 하늘에 금빛 점 수만 개가 켜지고, 잠시 멈췄다가, 한꺼번에 쏟아지고, 꽂히는 족족 사라집니다. 켜지는 순간 보초들은 그 빛이 아름다워서 넋을 잃고 올려다봅니다.</p></div></div></section>
+<figure class="rm-p full" style="--r:1.7768"><img src="w/askal-gate.jpg" width="1672" height="941" alt="열린 성문 앞, 횃불 행렬의 선두에 선 아스칼의 뒷모습" loading="lazy"></figure>
+<figure class="rm-p full" style="--r:1.7768"><img src="w/askal-sky.jpg" width="1672" height="941" alt="성벽 위 밤하늘에 수만 개의 금빛 점이 켜진 장면" loading="lazy"></figure>
+<section class="rm-s" aria-labelledby="ask-3h"><h3 id="ask-3h">빛과 색</h3><div class="rm-t"><p class="lead">인물은 빛의 색으로 구분했습니다.</p><div class="rm-b"><p>아스칼은 스스로 쟁취한 황금빛, 아버지와 세라와 아기는 물려받은 은백빛, 근위대장은 보랏빛입니다. 세라의 힘은 봉인이라 병사를 죽이지 않고 은백빛 사슬로 묶어 세웁니다. 죽이는 아스칼과 멈추는 세라의 대비입니다.</p><p>빛은 사라지고 불은 남습니다. 화살은 꽂히는 순간 꺼지고, 그 충격에 쓰러진 횃불이 도시를 태웁니다. 성이 무너지는 것을 한눈에 보여주면서, 밤 장면이 너무 어두워지는 문제도 함께 풀었습니다. 금빛과 불은 색이 아니라 성질로 나눴습니다. 금빛은 맑고 흔들리지 않고, 불은 흔들리며 연기를 머금습니다.</p></div></div></section>
+<div class="rm-r" style="--sum:3.554"><figure style="--r:1.7768"><img src="w/askal-burn.jpg" width="1672" height="941" alt="층층이 쌓인 신의 도시가 불타는 전경" loading="lazy"></figure>
+<figure style="--r:1.7768"><img src="w/askal-chain.jpg" width="1672" height="941" alt="아기를 안은 세라가 손을 뻗자 은백빛 사슬이 병사들을 묶음" loading="lazy"></figure></div>
+<section class="rm-s" aria-labelledby="ask-4h"><h3 id="ask-4h">멈춤</h3><div class="rm-t"><p class="lead">아스칼은 절대 서두르지 않습니다. 모두가 뛰는 전장에서 그녀만 걷습니다.</p><div class="rm-b"><p>그날 밤 그녀가 멈추는 건 단 한 번, 어릴 때 검을 가르쳐 준 근위대장 앞입니다. 칼날이 맞닿는 자리에서 금빛과 보랏빛은 섞이지 않고, 금빛은 불꽃처럼 튀지 않고 유리처럼 깨집니다. 얼굴이 드러난 금빛과 얼굴이 가려진 보랏빛을 마주 세웠습니다.</p><p>근위대장의 대사는 "그분은 아직 당신의 아버지십니다" 한 줄입니다. 처음 보는 사람에게 왕이 그녀의 아버지라는 걸 설명 없이 전할 수 있어서 골랐습니다. 이 장면의 액션은 장편으로 만들 때 따로 작업할 계획이라, 지금은 맞부딪히는 한 순간만 남겼습니다.</p></div></div></section>
+<div class="rm-r" style="--sum:3.554"><figure style="--r:1.7768"><img src="w/askal-blades.jpg" width="1672" height="941" alt="근위대장의 보랏빛 검과 아스칼의 금빛 검이 맞부딪히는 클로즈업" loading="lazy"></figure>
+<figure style="--r:1.7768"><img src="w/askal-sheet-captain.jpg" width="1672" height="941" alt="근위대장 캐릭터 시트, 정면 측면 후면과 투구, 보랏빛 검 디테일" loading="lazy"></figure></div>
+<section class="rm-s" aria-labelledby="ask-5h"><h3 id="ask-5h">도주와 생존</h3><div class="rm-t"><p class="lead">인적 드문 후문에서 은백빛 말이 기다리고 있습니다.</p><div class="rm-b"><p>아버지가 쿠데타를 미리 알고 탈출로를 준비해 두었다는 것을, 대사 없이 이 한 컷으로 전하려 했습니다. 아버지의 얼굴은 처음부터 끝까지 보여주지 않고 손과 뒷모습, 목소리로만 나옵니다.</p><p>음악이 정적으로 떨어지는 순간 땅에 닿은 말이 쓰러지고, 그 위로 아기의 울음이 터집니다. 하나의 생명이 꺼지고 하나가 시작됩니다. 마지막은 자막이나 검은 화면 없이, 아기의 은백빛만 남았다가 꺼집니다.</p></div></div></section>
+<figure class="rm-p full" style="--r:2.2599"><button type="button" class="zoom" aria-label="스토리보드 크게 보기"><img src="w/askal-board-4.jpg" width="2400" height="1062" alt="4막 스토리보드 CUT 29부터 34, 회랑을 달리는 세라, 사슬 마법, 후문의 말, 마지막으로 뒤돌아봄" loading="lazy"></button></figure>
+<div class="rm-r" style="--sum:3.554"><figure style="--r:1.7768"><img src="w/askal-clouds.jpg" width="1672" height="941" alt="세라가 아기를 안고 은백빛 말을 타고 구름 아래로 뛰어내림" loading="lazy"></figure>
+<figure style="--r:1.7768"><img src="w/askal-dawn.jpg" width="1672" height="941" alt="동틀 무렵, 쓰러진 말 곁에서 아기를 끌어안은 세라" loading="lazy"></figure></div>
+<section class="rm-s" aria-labelledby="ask-6h"><h3 id="ask-6h">제작</h3><div class="rm-t"><p class="lead">AI가 약한 장면은 도구에 맞추지 않고, 이야기 쪽에서 바꿨습니다.</p><div class="rm-b"><dl class="rm-l"><div><dt>옷이 바뀌는 장면</dt><dd>빛이 굳어 갑옷이 되는 변신을 버리고, 원정에서 돌아오는 길이라 이미 갑옷을 입은 설정으로</dd></div><div><dt>빠른 격투</dt><dd>긴 싸움 대신 한 동작과 그 결과만 짧게</dd></div><div><dt>입 모양</dt><dd>얼굴을 크게 잡고 길게 말하는 장면을 피함. 아버지는 얼굴이 나오지 않고, 전령은 고개를 숙이고, 보초는 멀리 옆모습으로</dd></div><div><dt>손이 많은 장면</dt><dd>세라가 눈물을 훔치는 순간은 얼굴을 꽉 채운 클로즈업으로</dd></div><div><dt>피와 상처</dt><dd>피 없이, 갑옷에 새로 파인 홈과 그 가장자리에 남은 빛으로</dd></div><div><dt>컷의 연결</dt><dd>핵심 컷부터 만들어 톤을 잡고, 앞 컷의 마지막 자세와 다음 컷의 시작을 맞춰 생성</dd></div></dl></div></div></section>
+<figure class="rm-p full" style="--r:1.7768"><img src="w/askal-sheet-ascal.jpg" width="1672" height="941" alt="아스칼 캐릭터 시트, 흰 갑옷 드레스와 금빛 검의 정면 측면 후면" loading="lazy"></figure>
+<section class="rm-s" aria-label="이어지는 이야기"><h3></h3><div class="rm-t"><p class="lead">그리고 이야기는 이어집니다.</p><div class="rm-b"><dl class="rm-l"><div><dt>열두 해</dt><dd>세라는 아이를 데리고 인간의 도시에 숨어 삽니다. 리언은 자신이 무엇인지 모른 채 자라지만, 평온은 열두 해 만에 끝나고 세라는 신들에게 끌려갑니다.</dd></div><div><dt>신들의 산</dt><dd>리언은 누나를 찾아 집을 나섭니다. 그날 밤 아스칼을 막아섰던 근위대장의 딸 리스를 만나 삼 년을 함께 떠돈 뒤, 여섯 개의 문이 있는 신들의 산을 오르기 시작합니다.</dd></div><div><dt>정점</dt><dd>문을 하나씩 넘을 때마다 그날 밤의 기억이 조금씩 열립니다. 산의 꼭대기, 아버지의 자리에는 아스칼이 앉아 있습니다.</dd></div></dl></div></div></section>
+<div class="proj-end rm-end"><div class="rm-f"><div class="fact"><span>연도</span><b>2026</b></div><div class="fact dup"><span>분류</span><b>스토리보드 · 키 비주얼</b></div><div class="fact"><span>형태</span><b>개인 창작 · 장편을 위한 첫 장면 (이미지 모두 AI 생성)</b></div><div class="fact dup"><span>담당</span><b>세계관 · 캐릭터 · 컷 구성 · 일관성 검토 · 선별</b></div></div></div>
+</article>
 
   <footer class="proj reel-end">
-    <div class="proj-head"><span class="mono">End 끝까지 봐주셔서 감사합니다</span><span class="mono">08 / 08</span></div>
+    <div class="proj-head"><span class="mono">End 끝까지 봐주셔서 감사합니다</span><span class="mono">09 / 09</span></div>
     <a class="mail" href="mailto:leehanhin3030@gmail.com">leehanhin3030@gmail.com</a>
     <p class="cnote">메일로 연락 주세요.</p>
     <button class="copy" type="button" data-copy="leehanhin3030@gmail.com">주소 복사</button>
@@ -1237,331 +855,7 @@ a.row:hover .nm, a.row:focus-visible .nm{ transform:translateX(10px); }
 
 
 
-<script id="vs" type="x-shader/x-vertex">
-attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }
-</script>
-<script id="fs" type="x-shader/x-fragment">
-#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-#define MAXD 32
-uniform vec2 uRes;
-uniform float uTime;
-uniform vec4 uDrop[MAXD];   /* x, y, final radius, landing time */
-uniform vec4 uMeta[MAXD];   /* seed, warmth, strength, kind: 1 = main drop (draws the ring), 2 + angle = speck thrown that way */
-uniform int uCount;
 
-float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-vec2 grd(vec2 i){ float a = hash(i) * 6.28318; return vec2(cos(a), sin(a)); }
-float noise(vec2 p){
-  vec2 i = floor(p), f = fract(p);
-  vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
-  float a = dot(grd(i), f), b = dot(grd(i + vec2(1.,0.)), f - vec2(1.,0.));
-  float c = dot(grd(i + vec2(0.,1.)), f - vec2(0.,1.)), d = dot(grd(i + vec2(1.,1.)), f - vec2(1.,1.));
-  return 0.5 + 0.7 * mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
-}
-float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ v += a * noise(p); p = p * 2.03 + 7.1; a *= 0.5; } return v; }
-
-/* after the bloom the paper goes on drinking: the edge keeps creeping out, slower and slower, for minutes */
-float creep(float age){ return 0.6 * (1.0 - exp(-age / 70.0)); }
-
-void main(){
-  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-  float t = uTime;
-  float dens = 0.0;          /* ink in the paper, summed, so touching drops run together */
-  float floodA = 0.0;        /* how deep a flood lies here */
-  float warmSum = 0.0, inkSum = 0.0, ring = 0.0;
-
-  /* a rough first look at which drops cover this point, so an edge buried under another drop can let go */
-  float cover[MAXD];
-  float coverSum = 0.0, reach = 0.0;
-  for (int i = 0; i < MAXD; i++){
-    cover[i] = 0.0;
-    if (i >= uCount) break;
-    vec4 d = uDrop[i];
-    float age = t - d.w;
-    if (age < 0.0 || uMeta[i].w < 0.5 || uMeta[i].w > 1.5) continue;
-    float R = d.z * (0.12 + 0.88 * (1.0 - exp(-age / 0.75)) + creep(age));
-    float rr = length(p - d.xy) / R;
-    cover[i] = smoothstep(1.3, 0.75, rr) * uMeta[i].z;
-    coverSum += cover[i];
-    reach += smoothstep(1.5, 1.0, rr) * uMeta[i].z;   /* how far each drop's wet front reaches */
-  }
-
-  for (int i = 0; i < MAXD; i++){
-    if (i >= uCount) break;
-    vec4 d = uDrop[i]; vec4 m = uMeta[i];
-    float age = t - d.w;
-    if (age < 0.0) continue;
-    vec2 q = p - d.xy;
-    float r = length(q);
-    float cr = m.w < 0.0 ? 0.0 : creep(age) * (m.w > 1.5 ? 0.5 : 1.0);
-    if (r > d.z * (1.9 + cr * 1.9) + 0.02) continue;
-
-    /* the ripple when it lands: a faint ring outward, gone in well under a second */
-    if (m.w > 0.5 && m.w < 1.5 && age < 0.9){
-      float rr = 0.012 + age * 0.34 * d.z * 4.0;
-      /* squared by hand: pow() of a negative base is undefined, and phone GPUs turn it into NaN (a grey screen) */
-      float dr = (r - rr) / 0.0045;
-      ring += exp(-dr * dr) * exp(-age * 4.5) * 0.5;
-    }
-
-    /* bloom: fast at first, slower, then it stops. A flood (kind < 0) is the same bloom, hurried */
-    float grow = 1.0 - exp(-age / (m.w < 0.0 ? 0.6 : 0.75));
-    float R = d.z * (0.12 + 0.88 * grow + cr);
-    /* the outline: bend the whole plane, not the angle, so there are no spokes */
-    vec2 w = q / d.z;
-    vec2 warp = vec2(fbm(w * 2.3 + m.x), fbm(w * 2.3 + m.x + 17.3)) - 0.47;
-    float fibre = fbm(q * 46.0 / max(d.z * 9.0, 0.6) + m.x * 3.0);
-    float a;
-    if (m.w < 1.5){
-      float buried = clamp(coverSum - cover[i], 0.0, 1.0);                 /* another drop already lies here */
-      float x = length(q + warp * R * 0.7) / max(R * (1.0 + 0.12 * (fibre - 0.5) * grow), 1e-4);
-      float fl = m.w < 0.0 ? 1.0 : 0.0;
-      /* a flood is drop-sized at its edge, not screen-sized: a crisp front, ragged at the paper's own scale */
-      x += fl * (fbm(p * 22.0 + m.x) - 0.47) * 0.06;
-      float body = smoothstep(1.0, mix(0.9, 0.985, fl), x);
-      float fill = 0.84 + 0.08 * smoothstep(0.9, 0.0, x);                /* a shade denser inward, no dot */
-      float gather = smoothstep(0.35, 0.65, fbm(w * 1.1 + m.x * 0.7));    /* ink pools on some of the edge, not all */
-      float dx = (x - 0.95) / 0.045;
-      float rim  = exp(-dx * dx) * 0.30 * grow * gather;
-      float halo = exp(-max(x - 0.95, 0.0) * mix(6.0, 40.0, fl)) * (1.0 - body) * grow    /* the wet front, thinning as it travels */
-                 * (0.045 + 0.075 * fibre);
-      a = body * fill + (rim + halo) * (1.0 - buried);
-    } else {
-      /* a thrown speck: drawn out along the way it flew, no ring, no halo */
-      float ang = m.w - 2.0;
-      vec2 s = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * (q + warp * R * 0.5);
-      s.x = s.x > 0.0 ? s.x * 0.55 : s.x * 1.1;                            /* a head ahead, a short tail behind */
-      float x = length(s) / max(R, 1e-4);
-      a = smoothstep(1.0, 0.6, x) * 0.85;
-    }
-    /* paper takes it unevenly, along its fibres rather than in round clouds */
-    float th = m.x * 0.37;
-    vec2 g = mat2(cos(th), -sin(th), sin(th), cos(th)) * w;
-    a *= 0.90 + 0.18 * fbm(g * vec2(5.0, 2.4) + m.x * 1.7);
-    a *= m.z;
-    if (m.w < 0.0) floodA = max(floodA, a);
-
-    float a2 = a * a;
-    dens += a2 * a2 * a2;   /* close to a union: where wet ink meets it runs together into one body */
-    warmSum += a * m.y;
-    inkSum += a;
-  }
-
-  /* where two wet fronts meet, the water joins them and ink fills the notch between */
-  float bridge = 0.0;
-  if (reach > 1.0){
-    float grain = fbm(p * 38.0);                                         /* it creeps along the fibres, ragged */
-    bridge = smoothstep(1.35, 1.85, reach + (grain - 0.47) * 0.9) * (0.62 + 0.2 * grain);
-  }
-  float b2 = bridge * bridge;
-  dens += b2 * b2 * b2;
-
-  float ink = min(1.0 - exp(-pow(max(dens, 1e-12), 1.0 / 6.0) * 3.0), 0.97);   /* deep sumi: a drop reads near black */
-  float warm = inkSum > 0.0 ? warmSum / inkSum : 0.5;
-  vec3 paper = vec3(0.973, 0.973, 0.961);
-  vec3 sumi = mix(vec3(0.070, 0.076, 0.086), vec3(0.094, 0.084, 0.074), warm);
-  vec3 col = mix(paper, sumi, ink);
-  col = mix(col, vec3(0.80, 0.81, 0.81), clamp(ring, 0.0, 1.0) * (1.0 - ink));
-  col -= (hash(gl_FragCoord.xy) - 0.5) * 0.02;
-  /* a flood settles into the room's own black (#04060A), so the handoff has no seam */
-  col = mix(col, vec3(0.016, 0.024, 0.039), smoothstep(0.7, 1.05, floodA));
-  gl_FragColor = vec4(col, 1.0);
-}
-</script>
-
-<script>
-(function(){
-  "use strict";
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var cv = document.getElementById("paper");
-  var hint = document.getElementById("hint");
-  var gl = cv.getContext("webgl", { antialias:false, preserveDrawingBuffer:true });
-  if (!gl){ var fb = document.createElement("div"); fb.className = "fallback"; document.body.insertBefore(fb, cv); cv.remove(); return; }
-
-  function sh(type, src){
-    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-    return s;
-  }
-  var prog = gl.createProgram();
-  gl.attachShader(prog, sh(gl.VERTEX_SHADER, document.getElementById("vs").textContent));
-  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, document.getElementById("fs").textContent));
-  gl.linkProgram(prog); gl.useProgram(prog);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-  var loc = gl.getAttribLocation(prog, "a");
-  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  var U = { res:gl.getUniformLocation(prog, "uRes"), time:gl.getUniformLocation(prog, "uTime"),
-            drop:gl.getUniformLocation(prog, "uDrop"), meta:gl.getUniformLocation(prog, "uMeta"), count:gl.getUniformLocation(prog, "uCount") };
-
-  var MAXD = 32, drops = [], scale = Math.min(window.devicePixelRatio || 1, 1.5), t0 = performance.now();
-  function now(){ return (performance.now() - t0) / 1000; }
-
-  function size(){
-    cv.width = Math.round(window.innerWidth * scale);
-    cv.height = Math.round(window.innerHeight * scale);
-    gl.viewport(0, 0, cv.width, cv.height);
-    wake();
-  }
-
-  /* drops live in height-normalised, centred units, so they keep their shape on resize */
-  function toP(cx, cy){ return [(cx - window.innerWidth / 2) / window.innerHeight, (window.innerHeight / 2 - cy) / window.innerHeight]; }
-
-  /* kind: 1 for the main drop, 2 + angle for a speck thrown in that direction */
-  function add(x, y, R, at, kind, warm, strength){
-    drops.push({ x:x, y:y, R:R, t:at, seed:Math.random() * 50, warm:warm, s:strength, kind:kind, main:kind === 1, fade:1 });
-  }
-  /* one drop: the bloom, and the few specks thrown off when it hits */
-  function drop(x, y, size){
-    /* with reduced motion, a drop arrives already settled: no fall, no spread */
-    var at = reduce ? now() - 10 : now(), warm = Math.random(), R = (0.075 + Math.random() * 0.05) * (size || 1);
-    add(x, y, R, at, 1, warm, 0.95 + Math.random() * 0.1);
-    var n = 1 + (Math.random() * 3 | 0);
-    for (var i = 0; i < n; i++){
-      /* thrown clear of the bloom, so a speck never sits inside it like a dot */
-      var a = Math.random() * Math.PI * 2, d = R * (1.2 + Math.random() * 0.9);
-      add(x + Math.cos(a) * d, y + Math.sin(a) * d, R * (0.05 + Math.random() * 0.09), at + 0.03 + Math.random() * 0.06, 2 + a, warm, 0.8);
-    }
-    /* when the paper is full, the oldest marks give way slowly */
-    while (drops.length > MAXD){
-      var old = drops.find(function(o){ return !o.leaving; });
-      if (!old) break;
-      old.leaving = at;
-      if (drops.filter(function(o){ return !o.leaving; }).length <= MAXD - 6) break;
-    }
-    wake();
-  }
-
-  /* only draw while something is still settling */
-  var running = false;
-  function busy(t){
-    var slow = 0;
-    for (var i = 0; i < drops.length; i++){
-      if (t - drops[i].t < 4.0 || drops[i].leaving) return 2;
-      if (t - drops[i].t < 300) slow = 1;
-    }
-    return slow;
-  }
-  function draw(){
-    var t = now();
-    drops = drops.filter(function(o){ if (!o.leaving) return true; o.fade = Math.max(0, 1 - (t - o.leaving) / 3); return o.fade > 0; });
-    var list = drops.slice(-MAXD);
-    var D = new Float32Array(MAXD * 4), M = new Float32Array(MAXD * 4);
-    list.forEach(function(o, i){
-      D.set([o.x, o.y, o.R, o.t], i * 4);
-      M.set([o.seed, o.warm, o.s * o.fade, o.kind], i * 4);
-    });
-    gl.uniform2f(U.res, cv.width, cv.height);
-    gl.uniform1f(U.time, t);
-    gl.uniform4fv(U.drop, D); gl.uniform4fv(U.meta, M);
-    gl.uniform1i(U.count, list.length);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    return busy(t);
-  }
-  /* landing and blooming are drawn every frame; the creep after it moves so little that ten frames a second is plenty,
-     and while a page lies over the paper nothing is drawn at all */
-  function loop(){
-    var bb = busy(now());
-    if (!bb){ running = false; return; }
-    if (location.hash.length > 1 && bb < 2){ setTimeout(function(){ requestAnimationFrame(loop); }, 600); return; }
-    var b = draw();
-    if (b === 2) requestAnimationFrame(loop);
-    else if (b === 1) setTimeout(function(){ requestAnimationFrame(loop); }, 100);
-    else running = false;
-  }
-  function wake(){
-    if (reduce){ draw(); return; }
-    if (!running){ running = true; requestAnimationFrame(loop); }
-  }
-
-  /* the name is kept dry: a press on the two letters drops nothing. Only the letters: the lines under them
-     cover much of a phone's screen, and keeping all of that dry made presses there seem not to work */
-  var nameBox = document.querySelector(".name h1");
-  function onName(x, y){
-    var r = nameBox.getBoundingClientRect(), m = 12;
-    return x > r.left - m && x < r.right + m && y > r.top - m && y < r.bottom + m;
-  }
-
-  /* the visitor's hand: a press is a drop. Moving does nothing. Only on the first sheet */
-  function press(e){
-    /* with the works open, a press on the bare paper puts them away instead */
-    if (location.hash === "#works" || location.hash === "#contact"){ location.hash = ""; return; }
-    if (location.hash.length > 1 || onName(e.clientX, e.clientY)) return;
-    var p = toP(e.clientX, e.clientY);
-    drop(p[0], p[1], 0.8 + Math.random() * 0.5);
-    hint.classList.add("off");
-  }
-  cv.addEventListener("pointerdown", press);
-  /* the scrolling sheet lies over the paper; its clear first screen hands presses down. A mouse drops at once,
-     a finger only on a tap, so scrolling a phone does not rain ink */
-  var gap = document.getElementById("home-gap");
-  var byMouse = true;
-  gap.addEventListener("pointerdown", function(e){ byMouse = e.pointerType === "mouse"; if (byMouse) press(e); });
-  gap.addEventListener("click", function(e){ if (!byMouse) press(e); });
-
-  /* the hint is a button too, for a keyboard: it drops one where the paper is open */
-  function spot(){
-    var a = window.innerWidth / window.innerHeight;
-    return a > 1 ? [ (0.12 + Math.random() * 0.62) * a * 0.5, (Math.random() - 0.5) * 0.62 ]
-                 : [ (Math.random() - 0.5) * a * 0.7, 0.05 + Math.random() * 0.3 ];
-  }
-  hint.addEventListener("click", function(){
-    var s = spot(); drop(s[0], s[1], 0.8 + Math.random() * 0.5);
-    hint.classList.add("off");
-  });
-
-  window.addEventListener("resize", size);
-  size();
-  /* the opening: one drop. After that, only the visitor drops ink */
-  var a = window.innerWidth / window.innerHeight;
-  /* one drop, low at the end of the name and smaller than a letter: a seal beside a signature, so the eye lands on the name first */
-  function seal(){ setTimeout(function(){
-    var h = document.querySelector(".name h1").getBoundingClientRect();
-    var size = a > 1 ? 0.66 : 0.5, r = 0.1 * size * window.innerHeight;
-    var cx = h.right + window.innerHeight * 0.16, cy = h.top + h.height * 0.7;
-    /* no room to the right (a narrow phone): it sits just above the end of the name instead */
-    var narrow = cx + r > window.innerWidth - 16;
-    if (narrow){ cx = h.right - r * 0.8; cy = h.top - r * 1.5; }
-    var p = toP(cx, cy);
-    drop(p[0], p[1], size);
-    /* and a second, smaller one a beat later, further out from the name, so the two read as a pair;
-       above the name on a phone it steps up and away rather than down into the letters */
-    setTimeout(function(){
-      var r2 = r * 0.55, x2 = cx + r * 1.9, y2 = narrow ? cy - r * 1.2 : cy + r * 1.1;
-      if (x2 + r2 > window.innerWidth - 16) x2 = cx - r * 1.9;
-      var q = toP(x2, y2);
-      drop(q[0], q[1], size * 0.55);
-    }, reduce ? 0 : 700);
-  }, reduce ? 0 : 500); }
-  if (document.documentElement.classList.contains("intro")) document.addEventListener("intro:done", function(){ setTimeout(seal, 150); }, { once:true }); else seal();
-
-  /* for the rooms: one drop big enough to drown the sheet, on a canvas lifted above the cover.
-     The landing's marks are put aside meanwhile and given back when the visitor returns */
-  var kept = null;
-  window.paperFlood = {
-    pour: function(cx, cy){
-      if (!kept) kept = drops;
-      var p = toP(cx, cy), a = window.innerWidth / window.innerHeight;
-      /* just big enough to reach the farthest corner, so the spreading itself is seen */
-      var far = 0;
-      [[-a/2, -0.5], [a/2, -0.5], [-a/2, 0.5], [a/2, 0.5]].forEach(function(c){ far = Math.max(far, Math.hypot(c[0] - p[0], c[1] - p[1])); });
-      drops = [];
-      add(p[0], p[1], far * 1.12, reduce ? now() - 10 : now(), -1, Math.random(), 1.4);
-      cv.classList.add("lifted");
-      wake();
-    },
-    dry: function(){
-      cv.classList.remove("lifted");
-      if (kept){ drops = kept; kept = null; }
-      wake();
-    }
-  };
-})();
-</script>
 
 <script>
 /* ---------- the way through: the first sheet, the works, a room ---------- */
@@ -1575,11 +869,11 @@ void main(){
   var VIEWS = { about:document.getElementById("v-about"), reel:document.getElementById("v-reel") };
   var reel = VIEWS.reel;
   /* the works are places on one long sheet, not pages: each address opens the sheet at that work */
-  var WORKS = ["hanhin", "relic", "speaker", "bag", "cardnews", "beauty", "ediya", "emart"], ART = {}, NAMES = {};
+  var WORKS = ["beauty", "cardnews", "hanhin", "relic", "speaker", "bag", "ediya", "emart", "askal"], ART = {}, NAMES = {};
   var TOTAL = String(WORKS.length).padStart(2, "0");
   var panel = document.getElementById("works-panel");
   WORKS.forEach(function(k){
-    ART[k] = document.getElementById("w-" + k);
+    ART[k] = document.getElementById("r-" + k);
     NAMES[k] = panel.querySelector('a.irow[href="#' + k + '"] b').textContent;
   });
   var PANELS = {
@@ -1587,12 +881,13 @@ void main(){
     contact: { panel:document.getElementById("contact-panel"), toggle:document.getElementById("contact-toggle") }
   };
   var TITLES = { "":"이한힌 포트폴리오", "works":"작업 이한힌", "contact":"연락 이한힌", "about":"소개 이한힌", "hanhin":"HANHIN 이한힌", "relic":"슈퍼카도 언젠가는 유물이 된다 이한힌",
-    "speaker":"빗물 스피커 이한힌", "bag":"트위드 백 이한힌", "cardnews":"엔터테크 카드뉴스 이한힌", "beauty":"Beauty Seoul 2026 이한힌", "ediya":"이디야 이한힌", "emart":"이마트 이한힌" };
+    "speaker":"빗물 스피커 이한힌", "bag":"트위드 백 이한힌", "cardnews":"엔터테크 카드뉴스 이한힌", "beauty":"Beauty Seoul 2026 이한힌", "ediya":"이디야 이한힌", "emart":"이마트 이한힌", "askal":"쿠데타의 밤 이한힌" };
   var flood = window.paperFlood || { pour:function(){}, dry:function(){} };
   var current = null, poured = false;
 
   /* ===== 곡률: a strip light held to the car's line ===== */
   var rail = (function(){
+    if (!document.getElementById("stage-car")) return { enter:function(){}, leave:function(){} };   /* no car on the stage */
     /* the highlight traced from the render's brightest pixel per column, smoothed; 0–1 of the image.
        The front fender (0.17–0.29) and rear haunch (0.74–0.86) were re-traced within a band around the chord */
     var CONTOUR = [[0.08,0.6022],[0.0925,0.5834],[0.105,0.5556],[0.1175,0.5434],[0.13,0.5309],[0.145,0.5087],[0.1675,0.4699],
@@ -1621,12 +916,13 @@ void main(){
       /* fill the stage, unless that would crop the car; then fit the car's length to the width instead.
          The car runs 0.08–0.95 across the render and sits about 0.47 down */
       var s = Math.max(RW / iw, RH / ih);
-      var fit = RW / (iw * s) < 0.88;   /* below this, cover starts cutting into the nose or tail */
+      var fit = RW / (iw * s) < 0.985;   /* below this, cover starts cutting into the nose or tail */
       if (fit) s = RW / (iw * 0.96);
       var dw = iw * s, dh = ih * s;
       var ox = fit ? RW / 2 - 0.515 * dw : (RW - dw) / 2;
       var oy = fit ? RH * 0.44 - 0.47 * dh : (RH - dh) / 2;
       img.style.cssText = "left:" + ox + "px;top:" + oy + "px;width:" + dw + "px;height:" + dh + "px";
+      document.getElementById("car-lit").style.cssText = img.style.cssText;
       stage.classList.toggle("fit-car", fit);
       var frac = total ? cur / total : 0.06;
       pts = CONTOUR.map(function(p){ return [ox + p[0] * dw, oy + p[1] * dh]; });
@@ -1669,7 +965,7 @@ void main(){
     function paint(){
       g.globalCompositeOperation = "source-over";
       g.clearRect(0, 0, RW, RH);
-      g.fillStyle = "rgba(4,6,10," + (1 - reveal).toFixed(3) + ")";
+      g.fillStyle = "rgba(0,0,0," + (1 - reveal).toFixed(3) + ")";
       g.fillRect(0, 0, RW, RH);
       if (reveal > 0.995 || !pts.length) return;   /* nothing to trace until the stage has a size */
       g.globalCompositeOperation = "destination-out";
@@ -1681,8 +977,10 @@ void main(){
     }
     function setBtn(){
       var lit = mode === "lit" || mode === "sweeping";
-      btn.textContent = lit ? "Dim" : "Illuminate";
+      btn.textContent = lit ? "불 끄기" : "불 켜기";
       btn.setAttribute("aria-pressed", lit ? "true" : "false");
+      /* the strip light has gone along the line once; then the studio comes on */
+      stage.classList.toggle("lit", lit); stage.classList.toggle("lit-now", mode === "lit");
     }
     /* the slider follows the light, unless the slider is what is moving it */
     var fromRange = false;
@@ -1703,11 +1001,6 @@ void main(){
       } else if (mode === "dimming"){
         reveal += (0 - reveal) * 0.13;
         if (reveal < 0.006){ reveal = 0; mode = "torch"; }
-      } else if (mode === "torch" && !took && !reduce){
-        /* until someone takes it, the light shows the way: on a phone it paces the car, on a desk it runs once */
-        if (coarse){ pacing = true; target = total * (0.5 + 0.44 * Math.sin((ts - t0) / 9000 * Math.PI * 2)); }
-        else if (ts - t0 < 2800){ pacing = true; target = total * (0.06 + (ts - t0) / 2800 * 0.88); }
-        else target = total * 0.94;
       }
       if (mode === "torch") cur = reduce ? target : cur + (target - cur) * 0.14;
       /* the big word introduces the room, then gives the car back */
@@ -1757,6 +1050,9 @@ void main(){
         setBtn(); layout();
         cur = target = total * 0.06;
         paint(); run();
+        /* one pass of the light, by itself, and the car stays lit: the room never greets a visitor with a black screen.
+           Dim it, and the light is the visitor's to push */
+        if (!reduce) setTimeout(function(){ if (on && mode === "torch" && !took){ mode = "sweeping"; swT0 = performance.now(); setBtn(); run(); } }, 700);
       },
       leave: function(){
         on = false;
@@ -1812,7 +1108,7 @@ void main(){
     if (name === current) return;
     var prev = current, view = viewOf(name);
     /* already in the works: moving to another one keeps the sheet and only changes the work on it */
-    if (ART[name] && prev !== null && ART[prev]){ menu(false); show(name, true); return; }
+    if (ART[name] && prev !== null && ART[prev]){ menu(false); var t = ART[prev].querySelector(".thru.in"); show(name, !(t && WORKS.indexOf(name) === WORKS.indexOf(prev) + 1)); return; }   /* out of the circle of the last work the next page opens on the same picture: no fade */
     current = name;
     var sheet = name === "" || !!PANELS[name];
     document.title = TITLES[name];
@@ -1879,6 +1175,18 @@ void main(){
       pending = setTimeout(function(){ pending = null; location.hash = a.getAttribute("href"); }, reduce ? 0 : 1500);
     });
   });
+  /* the home cards and the works sheet open the room the same way: the ink becomes the room's black */
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('.st-card[href="#hanhin"], .st-item[href="#hanhin"], .ld-item[href="#hanhin"], .ld-win[href="#hanhin"]');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (pending) return;
+    var r = a.getBoundingClientRect();
+    var x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+    poured = true;
+    flood.pour(x, y);
+    pending = setTimeout(function(){ pending = null; location.hash = "#hanhin"; }, reduce ? 0 : 1500);
+  });
 
   /* ===== in the works: the bar says where you are, steps either way, and can take you to any work ===== */
   var wnow = document.getElementById("wnow"), wmenu = document.getElementById("wmenu");
@@ -1892,8 +1200,8 @@ void main(){
   });
 
   /* each work ends with the next one under a wash of ink; a slit of it shows through */
-  var SLIT = { relic:["w/relic-rust.jpg", "50% 45%"], speaker:["w/speaker-2.jpg", "50% 50%"], bag:["w/bag-3.jpg", "50% 42%"], cardnews:["w/cardnews-2.jpg", "50% 30%"],
-               beauty:["w/beauty-signage.jpg", "50% 55%"], ediya:["w/ediya-banner.jpg", "50% 50%"], emart:["w/emart-1.jpg", "50% 40%"] };
+  var SLIT = { hanhin:["img/car.jpg", "50% 62%"], relic:["w/relic-rust.jpg", "50% 45%"], speaker:["w/speaker-3.jpg", "50% 46%"], bag:["w/bag-3.jpg", "50% 42%"], cardnews:["w/cardnews-3.jpg", "50% 33%"],
+               beauty:["w/beauty-kv.jpg", "50% 50%"], ediya:["w/redy.jpg", "50% 45%"], emart:["w/emart-1.jpg", "50% 57%"], askal:["w/askal-burn.jpg", "50% 55%"] };
   WORKS.forEach(function(k, i){
     var nx = WORKS[i + 1];
     if (!nx) return;
@@ -1910,7 +1218,7 @@ void main(){
       e.preventDefault();
       /* the ink lifts off it, then the work is there */
       a.classList.add("lift");
-      setTimeout(function(){ location.hash = nx; }, reduce ? 0 : 380);
+      setTimeout(function(){ location.hash = nx; }, 0);
     });
     ART[k].querySelector(".proj-end").appendChild(a);
   });
@@ -1938,6 +1246,7 @@ void main(){
     var i = WORKS.indexOf(k);
     wnum.textContent = String(i + 1).padStart(2, "0") + " / " + TOTAL;
     wname.textContent = NAMES[k];
+    document.getElementById("wkind").textContent = ART[k].getAttribute("data-kind") || "";
     wmenu.querySelectorAll("a").forEach(function(a, j){ a.setAttribute("aria-current", j === i ? "true" : "false"); });
     [[wprev, WORKS[i - 1]], [wnext, WORKS[i + 1]]].forEach(function(p){
       p[0].href = p[1] ? "#" + p[1] : "#" + k;
@@ -2096,17 +1405,15 @@ void main(){
   stage.addEventListener("pointerup", release);
   stage.addEventListener("pointercancel", release);
 
-  build(); rest();
-  /* the book opens on its own, once, the first time most of it is on screen */
-  function open(){ if (opened) return; opened = true; if (at === 0) setTimeout(function(){ go(1, 1500); }, reduce ? 0 : 380); }
-  if ("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ open(); io.disconnect(); } }); }, { threshold:0.6 });
-    io.observe(stage);
-  } else open();
+  build(); at = reduce ? 3 : 0; rest();
+  /* closed when one comes to it; then it opens by itself, once, and turns to the sea and the drawings (6, 7). A hand on it stops that */
+  if (!reduce){ var auto = true, stop = function(){ auto = false; }; ["pointerdown", "keydown"].forEach(function(n){ root.addEventListener(n, stop, { capture:true }); });
+    for (var w = 1; w < 5; w++) warm(w);
+    var seen = new IntersectionObserver(function(es){ if (!es.some(function(e){ return e.intersectionRatio > .55; })) return; seen.disconnect(); setTimeout(function leafOn(){ if (!auto || at >= 3 || turn) return; if (begin(1)) run(1, at === 0 ? 900 : 560, function(){ setTimeout(leafOn, 60); }); }, 450); }, { threshold:[0, .55, .7] }); seen.observe(stage); }
+  /* it lies open; a click, a key or a drag turns the leaves */
   window.addEventListener("resize", function(){ if (!turn) pose(at, at, 0); });
 })();
 </script>
 
-<script src="w/type-intro.js"></script>
-<script src="w/scroll-pages.js"></script>
-<script src="w/seams.js"></script>
+<script src="rain3d.js"></script><script src="scroll-pages.js"></script>
+<script src="pages.js"></script><script src="sound.js"></script>

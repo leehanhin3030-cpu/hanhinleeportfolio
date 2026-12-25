@@ -1,0 +1,15 @@
+/* v24 */
+/* the last facts stood behind two gaps, their own and an older one: one is the measure of every other section */
+.rm-end{ padding-top:0 !important; }
+/* a phone on its side: a sentence is never cut off */
+@media (max-height:520px) and (orientation:landscape){ .dv-cap p, .dv-cap i, .st-panel.dv .dv-cap p, .thru .dv-cap i, .dv-first .dv-cap p{ white-space:normal !important; overflow:visible !important; text-overflow:clip !important; display:block !important; -webkit-line-clamp:none !important; } }
+/* a small phone on its side is a wide screen, not a tall one: title, sentence and link stand in one line at the bottom */
+@media (max-width:720px) and (orientation:landscape){
+  :root{ --v1:26px; --v2:24px; --vb:15px; --vs:14px; --vf:16px; }
+  .dv-cap .dv-txt p, .thru .dv-cap .dv-txt i{ grid-area:2 / 2 !important; line-height:1.5 !important; } .dv-cap .dv-go{ grid-area:2 / 3 !important; margin:0 !important; }
+  .work.rm-ab .rm-say h2, .work.rm-ab .ab-hall .rm-say h2{ font-size:30px !important; } .rm-say{ margin-top:14px !important; }
+  .st-panel.dv .st-mail .mail{ font-size:34px !important; }
+  .dv-cap.dv-cap, .st-panel.dv .dv-cap.dv-cap, .thru .dv-cap.dv-cap, .dv-first .dv-cap.dv-cap{ grid-template-columns:minmax(0, 4fr) minmax(0, 5fr) auto !important; grid-template-rows:auto auto !important; column-gap:20px !important; row-gap:4px !important; padding-top:0 !important; padding-bottom:16px !important; align-content:end !important; align-items:last baseline !important; }
+  .st-panel.dv .dv-cap::before, .dv-first .dv-cap::before, .thru .dv-cap::before{ display:none !important; }
+}
+@media (max-height:520px) and (orientation:landscape){ .dv-cap .dv-txt p, .thru .dv-txt i{ text-shadow:0 0 6px rgba(6,6,7,.9), 0 0 16px rgba(6,6,7,.8); } }

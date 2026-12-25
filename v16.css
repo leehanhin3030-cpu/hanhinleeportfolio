@@ -1,0 +1,8 @@
+/* v16: the nine works are nine lights in the hall, over the same water. The page only lays their names and the places to press on them */
+.nine .home .st-track, .nine .home .st-nav, .nine .ui{ visibility:hidden !important; } .nine .home, .nine #dive{ visibility:visible !important; opacity:1 !important; }
+.st-menu.gl{ background:none !important; overflow:hidden; } .st-menu.gl .st-mhead{ background:none !important; }
+.st-menu.gl .wl{ display:block; padding:0; } .st-menu.gl .wl-i{ position:absolute; display:block; cursor:pointer; }
+.st-menu.gl .wl-p{ display:block; height:var(--th); opacity:0; } .st-menu.gl .wl-i:focus-visible .wl-p{ opacity:1; } .st-menu.gl .wl-i:focus-visible .wl-p img{ opacity:0; }
+.st-menu.gl .wl-i b{ display:inline-block; margin:clamp(6px, 1vh, 11px) 12px 0 0; font-size:clamp(16px, 1.16vw, 23px); } .st-menu.gl .wl-i small{ display:inline-block; }
+.st-menu.gl .wl-i :is(b, small){ transition:opacity .45s linear; }
+.st-menu.gl:not([hidden]) .wl .wl-i.off :is(b, small){ opacity:.26 !important; animation:none !important; }

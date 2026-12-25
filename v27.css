@@ -1,0 +1,8 @@
+/* v27 */
+#r-askal .rm-deep.made{ height:300vh; height:300svh; margin-top:var(--vnear); } @media (max-width:720px), (max-width:1100px) and (orientation:portrait){ #r-askal .rm-deep.made{ height:240vh; height:240svh; margin-top:40px; } }
+/* the hand writes one letter at a time */
+.work .lamp.wr > .lead, .work .lamp.wr > h2, .work .lamp.wrote > .lead, .work .lamp.wrote > h2{ background:none !important; color:var(--vl) !important; opacity:1; transition:none; }
+.lamp.wr > .rm-b, .lamp.wr > .rm-c, .lamp.wrote > *{ opacity:1 !important; transition:none !important; } .lamp.wr.seen > .rm-k{ transition-delay:0ms; } .lamp.wr.seen > .rm-f, .lamp.wr.seen > .rm-b > dl{ transition-delay:var(--wd, 0ms); }
+.is-ch{ -webkit-mask:linear-gradient(97deg, #000 44%, transparent 56%) 100% 0 / 260% 100% no-repeat; mask:linear-gradient(97deg, #000 44%, transparent 56%) 100% 0 / 260% 100% no-repeat; animation:is-written .13s linear both; }
+@keyframes is-written{ from{ -webkit-mask-position:100% 0; mask-position:100% 0; } to{ -webkit-mask-position:0 0; mask-position:0 0; } }
+.is-ch.is-cs{ -webkit-mask:none; mask:none; animation:is-there .1s linear both; } @keyframes is-there{ from{ color:transparent; } }

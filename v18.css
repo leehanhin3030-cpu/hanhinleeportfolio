@@ -1,0 +1,12 @@
+/* v18: the phone gets the hall as well */
+#works-sheet{ --hue:#060607; transition:--hue 1.5s cubic-bezier(.3, 0, .3, 1); } #works-sheet > .hue{ z-index:0; } #works-sheet.gl > .hue{ display:none; } #works-sheet > .wl{ z-index:1; } #works-sheet > .st-mhead{ z-index:3; }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
+  .st-menu:not(.gl){ background:#060607 !important; scroll-padding:30vh; } .st-menu:not(.gl) .st-mhead{ background:color-mix(in srgb, var(--hue) 58%, #060607) !important; }
+  .st-menu:not(.gl) .wl{ grid-template-columns:minmax(0, 1fr) !important; gap:44px; padding:14vh var(--gr) 34vh var(--gl) !important; }
+  .st-menu:not(.gl) .wl-i, .st-menu:not(.gl) .wl-i:first-child{ grid-column:1; transition:opacity .7s linear; opacity:.34; } .st-menu:not(.gl) .wl-i.is-mid{ opacity:1; }
+  .st-menu:not(.gl) .wl-p, .st-menu:not(.gl) .wl-i:first-child .wl-p{ aspect-ratio:16 / 11 !important; } .st-menu:not(.gl) .wl-i b{ font-size:clamp(24px, 6.6vw, 40px) !important; margin-top:14px; } .st-menu:not(.gl) .wl-i small{ font-size:15px; color:#CFCCC5; }
+  .ab-hall.gl .rm-top{ padding-top:calc(var(--belt-h) + 4vh) !important; } .ab-hall.gl .rm-say{ margin-top:10px; } .work.rm-ab .ab-hall.gl .rm-say h2{ font-size:clamp(30px, 9.6vw, 66px); line-height:1.26; } .ab-hall.gl .rm-r span{ margin-top:6px; font-size:14px; white-space:nowrap; }
+}
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){ .st-menu:not(.gl) .wl-i, .st-menu:not(.gl) .wl-i:first-child{ gap:0 !important; grid-template-rows:auto auto auto !important; align-content:start; } .st-menu:not(.gl) .wl-i small{ margin-top:3px; } .st-menu:not(.gl) .wl-i[data-k=emart] .wl-p img{ object-position:50% 50% !important; transform:scale(1.42); transform-origin:50% 77%; } }
+.hue::after{ background-size:80px 80px; opacity:.8; }
+.nine .home .st-track, .nine .home .st-track *{ visibility:hidden !important; }
