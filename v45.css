@@ -1,0 +1,9 @@
+/* the brand book: the leaf is drawn (book.js); the page that lies wears the same light as the leaf that turns */
+.book-stage{ perspective:3200px; perspective-origin:50% 50%; }
+.bk-leaf{ position:absolute; left:auto; right:auto; bottom:auto; transform:translateZ(1px); transform-origin:50% 50%; pointer-events:none; z-index:3; }
+.bk-shine{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; }
+.bk-leaf[hidden], .bk-shine[hidden]{ display:none; }
+.bk-l::after{ background:linear-gradient(to left, rgba(0,0,0,.42), rgba(0,0,0,.18) 3%, rgba(0,0,0,.05) 8%, rgba(0,0,0,0) 15%), linear-gradient(to left, rgba(255,255,255,0) 3%, rgba(255,255,255,.035) 16%, rgba(255,255,255,0) 42%); }
+.bk-r::after{ background:linear-gradient(to right, rgba(0,0,0,.42), rgba(0,0,0,.18) 3%, rgba(0,0,0,.05) 8%, rgba(0,0,0,0) 15%), linear-gradient(to right, rgba(255,255,255,0) 3%, rgba(255,255,255,.035) 16%, rgba(255,255,255,0) 42%); }
+.bk-pg:has(> .bk-shine:not([hidden]))::after{ background:none; }
+.bk-pg{ transition:box-shadow .5s ease; } .rm-book .bk-pg.empty{ box-shadow:none; }

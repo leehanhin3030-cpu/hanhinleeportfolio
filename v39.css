@@ -1,8 +1,11 @@
+/* a push sideways on a trackpad must not carry the visitor out of the page */
+html, body{ overscroll-behavior:none; } .view, .home, .st-panel{ overscroll-behavior:none; }
 /* the hall above it runs out into the page without an edge */
 .ab-hall.gl::after{ background:none; } .ab-hall.gl > canvas{ -webkit-mask-image:linear-gradient(#000 84%, transparent); mask-image:linear-gradient(#000 84%, transparent); }
-/* from the stage into the work: a dark sheet lies over it and is drawn away. Nothing under it can shine through */
-.view.reel.on::after{ content:""; position:fixed; inset:0; z-index:90; background:#000; pointer-events:none; opacity:0; }
-@media (prefers-reduced-motion:no-preference){ .view.reel{ transition:none !important; } .view.reel.on::after{ animation:in39 .8s cubic-bezier(.3, 0, .3, 1) backwards; } }
-@keyframes in39{ from{ opacity:1; } 28%{ opacity:1; } to{ opacity:0; } }
+/* a work opens on the very place one was looking at: nothing has to be covered */
+@media (prefers-reduced-motion:no-preference){ .view.reel{ transition:none !important; } }
+/* only the words open a work; the place itself can be touched without falling into it */
+a.dv-cap, a.thru{ pointer-events:none; } a.dv-cap > *, a.dv-cap .dv-txt > *, a.thru .dv-cap > *, a.thru .dv-txt > *{ pointer-events:auto; }
+a.dv-cap .dv-go, a.thru .dv-go{ position:relative; } a.dv-cap .dv-go::after, a.thru .dv-go::after{ content:""; position:absolute; inset:-18px -22px; }
 /* what covers the way back is night too, not paper */
 #cover.cover{ background:#000 !important; }

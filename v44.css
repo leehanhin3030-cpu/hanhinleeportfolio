@@ -1,0 +1,38 @@
+/* inside a work: its own place stands still and steps back out of focus; the finished thing comes before it, with what it was for, what I did and what came of it */
+.act9{ position:relative; grid-column:1 / -1; order:-20; }
+.act9 > .dv-first{ position:sticky; top:0; }
+.act9 .dv-first .dv-cap{ will-change:opacity; }
+.act9 .dv-first::after{ opacity:.9; }
+#r-cardnews .dv-first > canvas.held{ filter:grayscale(1); }
+.res9{ position:sticky; top:0; height:100vh; height:100svh; margin-top:-100vh; margin-top:-100svh; overflow:hidden; z-index:2; pointer-events:none; }
+.p9{ position:absolute; left:0; top:0; margin:0; transform-origin:0 0; opacity:0; will-change:transform, opacity; box-shadow:0 26px 90px rgba(0,0,0,.55); }
+.p9.bare{ box-shadow:none; }
+.p9 > img, .p9 > video, .p9 > canvas{ display:block; width:100% !important; height:100% !important; max-width:none !important; max-height:none !important; object-fit:cover; margin:0 !important; position:static !important; opacity:1 !important; }
+.fx9{ position:absolute; opacity:0; color:var(--vl); }
+.fx9 .fx-k{ margin:0 0 clamp(18px, 3.2vh, 34px); font:400 var(--vs)/1.55 "Noto Sans KR", sans-serif; color:#BDB9B2; word-break:keep-all; }
+.fx9 dl{ display:grid; gap:clamp(16px, 2.8vh, 30px); margin:0; }
+.fx9 dt{ margin:0 0 5px; font:400 var(--vs)/1.5 "Noto Sans KR", sans-serif; color:#BDB9B2; }
+.fx9 dd{ margin:0; font:400 clamp(16px, 1.22vw, 21px)/1.6 "Noto Sans KR", sans-serif; letter-spacing:-.01em; color:var(--vl); word-break:keep-all; text-wrap:pretty; }
+.fx9.on{ pointer-events:auto; }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
+  .fx9 .fx-k{ margin-bottom:12px; } .fx9 dl{ gap:12px; } .fx9 dt{ margin:0 0 2px; font-size:14px; } .fx9 dd{ font-size:16px; line-height:1.5; }
+}
+/* where nothing moves: the same, simply one under the other */
+.act9.flat9 > .dv-first{ position:relative; } .act9.flat9 > .res9{ position:relative; height:auto; margin:0; padding:72px var(--gr) 40px var(--gl); display:grid; grid-template-columns:minmax(0, 2.4fr) minmax(0, 1fr); gap:3.4vw; align-items:center; pointer-events:auto; }
+.act9.flat9 .p9, .act9.flat9 .fx9{ position:static; opacity:1; box-shadow:none; } .act9.flat9 .p9 > *{ height:auto !important; max-height:78vh !important; object-fit:contain; }
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){ .act9.flat9 > .res9{ grid-template-columns:1fr; } }
+/* the second great picture of a work, before the same place */
+.rm-deep .deep-pic{ position:absolute !important; left:0; top:0; width:auto; height:auto; opacity:0; transform-origin:50% 50%; will-change:transform, opacity; -webkit-mask-image:none; mask-image:none; }
+.rm-deep .deep-glow{ position:absolute !important; opacity:0; -webkit-mask-image:none; mask-image:none; mix-blend-mode:screen; transform-origin:50% 50%; pointer-events:none; }
+.rm-top{ padding-top:clamp(90px, 15vh, 170px); }
+/* the film is shown a little nearer than it was made: the mark a tool left in its corner stays outside the frame. The file itself is as it was */
+#r-speaker .p9{ overflow:hidden; } #r-speaker .p9 > video{ width:112.4% !important; height:112.4% !important; transform:translateY(-4.6%); }
+/* the About page: its pictures are pictures, and the place behind them stands out of focus */
+.ab-hall.gl .rm-r img{ transition:none; box-shadow:0 18px 60px rgba(0,0,0,.5); }
+/* wide screens: title, line and way in stand together, not at three ends of the screen */
+@media (min-width:1101px), (min-width:721px) and (orientation:landscape){
+  .dv-cap, .st-panel.dv .dv-cap, .thru .dv-cap, .dv-first .dv-cap{ grid-template-columns:minmax(23vw, max-content) minmax(0, max-content) auto !important; justify-content:start !important; column-gap:clamp(24px, 3vw, 58px) !important; }
+  .dv-cap .dv-txt p, .thru .dv-txt i{ max-width:30em !important; } .dv-cap .dv-go{ margin-left:clamp(0px, .6vw, 14px) !important; }
+}
+/* a phone on its side: the book is as wide as it can be, and one scrolls over it */
+@media (max-height:520px) and (orientation:landscape){ .rm-book .book{ max-width:min(100%, 74vw) !important; } }
