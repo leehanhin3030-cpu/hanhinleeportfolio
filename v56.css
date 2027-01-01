@@ -1,0 +1,2 @@
+/* v56: while it plays the words go, and come back to whoever reaches for them */
+.el-mu{ min-height:640px; } .el-mt > *{ transition:opacity 1.4s linear; } .el-mu.is-on .el-mt > p{ opacity:0; transition-delay:2.5s; } .el-mu.is-on .el-mt > h3{ opacity:.72; transition-delay:2.5s; } .el-mu .el-mt:hover > *, .el-mu .el-mt:focus-within > *{ opacity:1 !important; transition-duration:.4s; transition-delay:0s; }

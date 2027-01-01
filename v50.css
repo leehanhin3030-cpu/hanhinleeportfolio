@@ -1,0 +1,28 @@
+/* v50: design only. One left edge in the night's acts; an act without a picture is made of its time; pairs of pictures as large as the screen allows, still whole */
+@media (min-width:721px){
+  .nt:not(.free){ --pw:min(62vh * 1.7768, 69vw); --pl:calc(100% - var(--gr) - var(--pw)); --ph:calc(var(--pw) / 1.7768); --pt:calc(var(--belt-h) + 1.4vh + (62vh - var(--ph)) / 2); }
+  .nt:not(.free) .nt-pic{ left:var(--pl); right:auto; top:var(--pt); width:var(--pw); height:var(--ph); max-width:none; }
+  #v-reel .nt:not(.free) h4{ left:var(--pl); top:calc(var(--pt) + var(--ph) + 3.6vh); line-height:1; }
+  #v-reel .nt:not(.free) .nt-d{ left:var(--pl); top:calc(var(--pt) + var(--ph) + 3.6vh + clamp(26px, 2.35vw, 46px) + 2vh); }
+  #v-reel .nt:not(.free) .nt-time{ top:calc(var(--pt) + var(--ph) + 3.6vh); bottom:auto; line-height:.74; font-size:clamp(64px, (100vw - var(--gl) - var(--gr) - var(--pw) - 26px) / 2.1, 17vw); }
+  /* no picture: the time itself fills the dark, and the words stand where they always stand */
+  #v-reel .nt:not(.free) .bare .nt-time{ top:calc(var(--pt) + var(--ph)); transform:translateY(-100%); font-size:min(40vw, 76vh); font-weight:100; letter-spacing:-.075em; }
+}
+.nt.free .bare .nt-pic{ display:none; }
+@media (min-width:1101px), (min-width:721px) and (orientation:landscape){
+  /* two facing pages of the brand book are one spread, as they are in the book */
+  #v-reel #r-hanhin .rm-r.is-spread{ gap:0; width:min(calc(100% - var(--gl) - var(--gr)), calc((100svh - var(--belt-h) - 24px) * 1.4144)); margin-left:auto; margin-right:auto; }
+  /* pairs that stood small in the column of the text */
+  #v-reel :is(#r-bag, #r-beauty) .rm-r.col{ margin-left:auto; margin-right:auto; width:min(calc(100% - var(--gl) - var(--gr)), calc((100svh - var(--belt-h) - 32px) * var(--sum) + var(--vg))); }
+  #v-reel #r-bag .rm-p.col{ margin-left:auto; margin-right:auto; width:calc((100svh - var(--belt-h) - 32px) * var(--r)); max-width:none; }
+}
+@media (min-width:721px){
+  #v-reel .nt:not(.free) .nt-time{ font-size:clamp(60px, (100vw - var(--gl) - var(--gr) - var(--pw) - 64px) / 2.1, 17vw); }
+  #v-reel .nt:not(.free) .bare .nt-time{ top:calc(var(--pt) + var(--ph) - 3vh); font-size:min(36vw, 66vh); }
+}
+/* one of the two bag pictures is only 384 points wide: it stays at the size it was made, beside the large one */
+@media (min-width:1101px), (min-width:721px) and (orientation:landscape){
+  #v-reel #r-bag .rm-r.col{ justify-content:center; align-items:flex-end; flex-wrap:nowrap; width:calc(100% - var(--gl) - var(--gr)); } #v-reel #r-bag .rm-r.col > figure:first-child{ flex:0 1 calc((100svh - var(--belt-h) - 32px) * var(--r)); } #v-reel #r-bag .rm-r.col > figure:last-child{ flex:0 1 384px; }
+}
+/* one act goes dark before the next one is lit: two sentences are never read through each other */
+.nt-act{ transition:opacity .18s linear, visibility 0s linear .18s; } .nt-act.on{ transition:opacity .6s cubic-bezier(.3, 0, .3, 1) .2s, visibility 0s linear .18s; }

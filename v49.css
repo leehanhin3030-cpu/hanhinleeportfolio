@@ -1,0 +1,28 @@
+/* v49: the same dark house as v46, only drawn out further. Nothing is moved to another ground; words are easier to read, pictures stand larger, what was shown twice is shown so that one can read it */
+
+/* the one sentence of a work is the largest thing under its opening */
+@media (min-width:721px){
+  #v-reel .work .rm-say .lead{ font-size:clamp(34px, 3.35vw, 72px); line-height:1.34; letter-spacing:-.05em; text-wrap:balance; }
+  #v-reel .work .rm-t .lead{ font-size:clamp(28px, 2.55vw, 52px); line-height:1.42; text-wrap:balance; }
+}
+/* a wide picture goes from edge to edge, still whole and still no taller than what is left under the bar */
+@media (min-width:1101px), (min-width:721px) and (orientation:landscape){
+  #v-reel .rm-p.full:not(.rm-cab):not(.rm-rl){ width:min(100%, calc((100svh - var(--belt-h)) * var(--r, 1.7778))) !important; }
+  #v-reel .rm-p.full.rm-cab{ margin-left:0 !important; margin-right:0 !important; }
+  #v-reel .work .ratio{ margin-left:0; margin-right:0; }
+}
+/* card news: the figure is the result, so it is what one sees first */
+@media (min-width:1101px){ #v-reel .work .rm-n{ font-size:clamp(110px, 14.6vw, 300px) !important; font-weight:200 !important; line-height:1 !important; letter-spacing:-.07em !important; margin-left:-.04em !important; white-space:nowrap; } #v-reel .work .rm-n small:first-child{ display:block; margin:0 0 .3em .3em; letter-spacing:0; } }
+/* eight cards were seen all together in the opening; here they are large enough to be read */
+@media (min-width:721px){ #v-reel .rm-r.four > figure{ flex:0 0 calc(50% - var(--vg) / 2); } #v-reel .rm-r.four{ width:min(calc(100% - var(--gl) - var(--gr)), 150vh); margin-left:auto; margin-right:auto; } }
+
+/* the night of the coup: its five acts pass by in the time they take, three minutes and eighteen seconds */
+.nt{ position:relative; height:540vh; margin-top:var(--vbeat); } .nt-pin{ position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
+.nt-act{ position:absolute; inset:0; opacity:0; visibility:hidden; transition:opacity .7s linear, visibility 0s linear .7s; } .nt-act.on{ opacity:1; visibility:visible; transition:opacity .7s linear; }
+.nt-pic{ position:absolute; right:var(--gr); top:calc(var(--belt-h) + 1.4vh); height:62vh; aspect-ratio:1.7768; max-width:calc(100% - var(--gl) - var(--gr)); } .nt-pic img{ display:block; width:100% !important; height:100% !important; object-fit:contain; object-position:100% 0; margin:0; }
+#v-reel .nt :is(.nt-time, h4){ margin:0; font-family:Hahmlet, serif; font-weight:300; color:var(--vl); letter-spacing:-.05em; } #v-reel .nt .nt-time{ position:absolute; left:var(--gl); bottom:12.5vh; font-size:clamp(90px, 14vw, 300px); font-weight:200; line-height:.8; font-variant-numeric:lining-nums tabular-nums; margin-left:-.03em; }
+#v-reel .nt h4{ position:absolute; left:45%; top:calc(var(--belt-h) + 1.4vh + 62vh + 3.4vh); font-size:clamp(26px, 2.35vw, 46px); line-height:1.2; } #v-reel .nt .nt-d{ position:absolute; left:45%; right:var(--gr); top:calc(var(--belt-h) + 1.4vh + 62vh + 3.4vh + clamp(26px, 2.35vw, 46px) * 1.2 + 1.6vh); max-width:38em; margin:0; font:400 var(--vb)/1.72 "Noto Sans KR", sans-serif; letter-spacing:-.01em; color:#CFCCC5; word-break:keep-all; }
+.nt-bar{ position:absolute; left:var(--gl); right:var(--gr); bottom:4vh; display:flex; gap:6px; } .nt-bar i{ height:2px; background:linear-gradient(90deg, #EFEDE8 calc(var(--p, 0) * 100%), rgba(239,237,232,.22) 0); }
+.nt.free{ height:auto; margin-top:56px; } .nt.free .nt-pin{ position:static; height:auto; overflow:visible; } .nt.free .nt-act{ position:static; opacity:1; visibility:visible; padding-bottom:68px; } .nt.free .nt-act > *{ position:static !important; } .nt.free .nt-pic{ width:100%; height:auto; max-width:none; } .nt.free .nt-pic:empty, .nt.free .nt-bar{ display:none; } #v-reel .nt.free :is(.nt-time, h4, .nt-d){ padding:0 var(--gr) 0 var(--gl); } #v-reel .nt.free .nt-time{ font-size:clamp(84px, 25vw, 200px); line-height:1.1; margin-top:8px; } #v-reel .nt.free h4{ margin:0 0 12px; }
+/* on a phone two cards side by side cannot be read: one after another */
+@media (max-width:720px){ #v-reel .rm-r.four > figure{ flex:0 0 100%; } }

@@ -1,0 +1,19 @@
+/* v51: see pairs.js */
+@media (min-width:1101px), (min-width:721px) and (orientation:landscape){
+  /* the cast as it is and as it will be, wall to wall, with nothing between them */
+  #v-reel .rm-r.is-wall{ margin-left:0; margin-right:0; gap:0; flex-wrap:nowrap; } #v-reel .rm-r.is-wall > figure{ flex:1 1 50%; }
+  /* a picture and its words in one screen */
+  #v-reel .rm-two.is-side{ align-items:center; min-height:calc(100svh - var(--belt-h)); margin-top:clamp(60px, 10vh, 120px); } #v-reel .rm-two.is-side .rm-card{ grid-column:1 / span 7; width:min(100%, calc((100svh - var(--belt-h) - 32px) * var(--r))); } #v-reel .rm-two.is-side .rm-s{ grid-column:8 / -1; }
+  #v-reel .rm-two.is-redy .rm-card{ grid-column:1 / span 6; } #v-reel .rm-two.is-redy .rm-s{ grid-column:7 / -1; }
+  /* card news: the card and its figure never apart */
+  #v-reel #r-cardnews .rm-two{ align-items:center; min-height:calc(100svh - var(--belt-h)); margin-top:clamp(40px, 7vh, 90px); } #v-reel #r-cardnews .rm-card{ width:min(100%, calc((100svh - var(--belt-h) - 110px) * .8)); } #v-reel #r-cardnews .work .rm-n, #v-reel #r-cardnews .rm-n{ font-size:min(14.6vw, 34vh, 300px) !important; }
+  /* the two units of the pattern are signs: large enough to see how they are drawn */
+  #v-reel #r-beauty .rm-unit figure{ display:block; } #v-reel #r-beauty .rm-unit .u-img{ width:min(100%, 58vh) !important; } #v-reel #r-beauty .rm-unit figcaption{ margin-top:22px; max-width:26em; }
+  /* the pages with the rules are read, so they are as large as the screen lets them be */
+  #v-reel #r-hanhin .rm-r.col:not(.is-spread){ margin-left:auto; margin-right:auto; width:min(calc(100% - var(--gl) - var(--gr)), calc((100svh - var(--belt-h) - 32px) * 1.4144 + var(--vg))); }
+}
+/* the cast wall to wall in an upright window too; on a phone one above the other, each as wide as the screen */
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){ #v-reel .rm-r.is-wall{ margin-left:0; margin-right:0; gap:0; flex-wrap:nowrap; } #v-reel .rm-r.is-wall > figure{ flex:1 1 50%; } }
+@media (max-width:720px){ #v-reel .rm-r.is-wall{ flex-direction:column; } #v-reel .rm-r.is-wall > figure{ flex:none; width:100%; } }
+/* an upright window is wide enough for a card and its figure side by side */
+@media (min-width:721px) and (max-width:1100px) and (orientation:portrait){ #v-reel #r-cardnews .rm-two{ align-items:center; } #v-reel #r-cardnews .rm-card{ grid-column:1 / span 6; } #v-reel #r-cardnews .rm-two .rm-s{ grid-column:7 / -1; margin:0; } #v-reel #r-cardnews .rm-n{ font-size:min(15vw, 150px) !important; font-weight:200 !important; letter-spacing:-.07em !important; white-space:nowrap; } #v-reel #r-cardnews .rm-n small:first-child{ display:block; margin:0 0 .4em; letter-spacing:0; } }

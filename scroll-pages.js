@@ -19,7 +19,7 @@
   /* home v2: the screen follows the kind of work. dark = the flagships in the room's black, obj = a made thing alone on the sheet,
      print = a flat piece on a white mat. One Korean name per work; the English one stands under it, small */
   var MODE = { hanhin:"dark", beauty:"dark", cardnews:"dark", relic:"dark", speaker:"dark", bag:"obj", ediya:"print", emart:"print", askal:"dark" };
-  var NAME = { hanhin:"한힌", beauty:"뷰티 서울 2026", cardnews:"엔터테크 카드뉴스", relic:"유물이 된 슈퍼카", speaker:"빗물 스피커", bag:"트위드 백", ediya:"이디야 컬러 이벤트", emart:"이마트 장난감 기부", askal:"쿠데타의 밤" };
+  var NAME = { hanhin:"한힌", beauty:"뷰티 서울 2026", cardnews:"엔터테크 카드뉴스", relic:"유물이 된 슈퍼카", speaker:"빗물 스피커", bag:"트위드 백", ediya:"이디야 컬러 이벤트", emart:"이마트 장난감 기부", askal:"엘라니아 — 물망초가 피는 곳" };
   var PIC = { hanhin:"img/pack.jpg", beauty:"w/beauty-signage.jpg", relic:"w/relic-rust.jpg", speaker:"w/speaker-1.jpg", bag:"w/bag-3.jpg", ediya:"w/redy.jpg", emart:["w/emart-1.jpg", "w/emart-3.jpg", "w/emart-5.jpg", "w/emart-7.jpg"], askal:"w/askal-gate.jpg" };
   var arts = reel.querySelectorAll("article.work");
   /* the pictures of the About page wait until somebody goes there */
@@ -32,7 +32,8 @@
     speaker:"기왓장에 떨어지는 빗물의 파동을 그릴로 옮긴 스피커 컨셉입니다.",
     bag:"거친 트위드와 매끈한 진주의 대비를 담은 가방 컨셉입니다.",
     ediya:"14일 동안 매일 다른 컬러를 찾는 캠페인을 팀 과제로 기획했습니다.",
-    emart:"장난감 기부 캠페인을 카드뉴스 8장으로 풀어낸 팀 과제입니다."
+    emart:"장난감 기부 캠페인을 카드뉴스 8장으로 풀어낸 팀 과제입니다.",
+    askal:"장편 영화를 목표로 만들고 있는 오리지널 판타지입니다."
   };
   var SUB = {
     relic:"같은 원형에 메탈릭과 러스트, 두 가지 표면 처리를 입혀 현재와 미래의 모습을 함께 표현했습니다.",
@@ -40,7 +41,7 @@
     bag:"둥근 바스켓 형태의 실루엣에, 거친 트위드의 질감과 매끈한 진주의 대비를 담고 싶었습니다.",
     ediya:"14일 동안 매일 다른 컬러를 AR 카메라로 찾아내는 인터랙션을 중심으로 컬러 이벤트를 기획했습니다.",
     emart:"기부하는 양이 많을수록 보상도 커지는 구조를 더해, 계속 참여하고 싶어지도록 만들었습니다.",
-    askal:"군대는 성문을 부수지 않습니다. 보초가 직접 열어줍니다. 쿠데타가 배신이라는 것을 장면 하나로 전하고 싶었습니다."
+    askal:"산 정상의 왕은 한 번도 만난 적 없는 또 한 명의 누나입니다."
   };
   /* the bag is shown as the object itself, whole, not worn */
   var POS = { hanhin:"50% 60%" }, FIT = { bag:1, ediya:1, emart:1 };
@@ -240,7 +241,7 @@
       if (!s){ x = 0; ar.forEach(function(a){ xs.push([x, 0, HH * a, HH]); x += HH * a + GAP; }); W0 = x - GAP; H0 = HH; cuts = [0, 1, 2].map(function(i){ return (xs[i][0] + xs[i][2] + GAP / 2) / W0; }); }
       else { W0 = 1200; var g0 = 44, cap = 128, h1 = (W0 - g0) / (ar[0] + ar[1]), h2 = (W0 - g0) / (ar[2] + ar[3]); xs = [[0, 0, h1 * ar[0], h1], [h1 * ar[0] + g0, 0, h1 * ar[1], h1], [0, h1 + cap, h2 * ar[2], h2], [h2 * ar[2] + g0, h1 + cap, h2 * ar[3], h2]]; H0 = h1 + cap + h2; cuts = [(xs[0][2] + g0 / 2) / W0, (xs[2][2] + g0 / 2) / W0, 1 - (h1 + cap / 2) / H0]; }
       var c = document.createElement("canvas"); c.width = Math.round(W0); c.height = Math.round(H0); figs.forEach(function(g){ g.querySelector("img")._d = 0; }); if (lv) lv.t = null;
-      lv = { im:c, w:W0, h:H0, ok:1, fresh:1, holes:1, key:"about", fog:.026, air:.2, fall:.6, two:s, cuts:cuts, man:null, box:function(asp, H){ var F = s ? .845 : .8, m = asp * (s ? 1 - 40 / (asp * H) : .92), h = Math.min(s ? asp > .6 ? .43 : .5 : .37, m / (W0 / H0)), low = s ? 46 / H : .092; return [0, low + h / 2, h * W0 / H0 / 2, h / 2, F]; } }; }
+      lv = { im:c, w:W0, h:H0, ok:1, fresh:1, holes:1, key:"about", fog:.026, air:.2, fall:.6, two:s, cuts:cuts, man:null, box:function(asp, H){ var F = s ? (asp > .6 ? .925 : .845) : .8, m = asp * (s ? 1 - 40 / (asp * H) : .92), h = Math.min(s ? asp > .6 ? .60 : .5 : .40, m / (W0 / H0)), low = s ? 46 / H : .092; return [0, low + h / 2, h * W0 / H0 / 2, h / 2, F]; } }; }
     function draw(){ shape(); var g = lv.im.getContext("2d"); figs.forEach(function(q, i){ var m = q.querySelector("img"); if (!m.complete || !m.naturalWidth || m._d) return; m._d = 1; g.imageSmoothingQuality = "high"; g.drawImage(m, xs[i][0], xs[i][1], xs[i][2], xs[i][3]); lv.fresh = 1; avg[i] = strong(lv.im, xs[i][0], xs[i][1], xs[i][2], xs[i][3]); }); }
     function set(){ var w = cv.clientWidth, h = cv.clientHeight, p = D.listPlace(lv, w, h), k = p[2] / lv.w; lv.man = two ? [w / h * .3, .3, .05, 1] : [w / h * .085, .3, .058, 1]; figs.forEach(function(g, i){ g.style.left = p[0] + xs[i][0] * k + "px"; g.style.top = p[1] + xs[i][1] * k + "px"; g.style.width = xs[i][2] * k + "px"; g.style.setProperty("--th", xs[i][3] * k + "px"); }); }
     /* behind the four: the first place, out of focus. A hand on one of them, and it is the place that moment became */
@@ -271,7 +272,7 @@
     if (!i || i === last) return;
     var c = cards[i - 1], a = document.createElement("a"); a.className = "dv-cap"; a.href = c.getAttribute("href");
     a.innerHTML = "<h2></h2><div class=\"dv-txt\"><span class=\"dv-k\"></span><p></p><span class=\"dv-go\">작업 보기 &rarr;</span></div>";
-    letters(a.querySelector("h2"), c.querySelector("h2").firstChild.textContent);
+    letters(a.querySelector("h2"), c.querySelector("h2").firstChild.textContent); if (c.querySelector("h2").textContent.length > 12) a.querySelector("h2").className = "is-long";
     a.querySelector(".dv-k").textContent = c.querySelector(".st-no").textContent + "  " + c.querySelector(".st-kind").textContent;
     a.querySelector("p").textContent = c.querySelector(".st-lead").textContent;
     p.replaceChildren(a);
@@ -322,7 +323,7 @@
     if (deeps.relic) R("relic").querySelector(".rm-rl").classList.add("moved");
     /* cards: one after another they come on */
     function cards(cols, size, gap, step){ return function(d, q, t){ var out = false, st = []; d.ims.forEach(function(m, i){ var b = ease((t - d.t0 - 250 - i * step) / 620); st.push(b.toFixed(2)); }); var n = st.join(); if (n === d.last) return st[st.length - 1] < 1; d.last = n; var g = d.g, h = size[1]; g.clearRect(0, 0, g.canvas.width, g.canvas.height); d.ims.forEach(function(m, i){ var x = (i % cols) * (size[0] + gap), y = (i / cols | 0) * (h + gap); g.fillStyle = "#000"; g.fillRect(x, y, size[0], h); g.globalAlpha = +st[i]; g.drawImage(m, x, y, size[0], h); g.globalAlpha = 1; }); return true; }; }
-    var em = R("emart").querySelectorAll(".rm-s"), up1 = innerWidth < 721 || innerHeight > innerWidth && innerWidth < 1101, src = [1, 2, 3, 4, 5, 6, 7, 8].map(function(i){ return "w/emart-" + i + ".jpg"; });
+    var em = R("emart").querySelectorAll(".rm-s"), up1 = innerWidth < 721, src = [1, 2, 3, 4, 5, 6, 7, 8].map(function(i){ return "w/emart-" + i + ".jpg"; });
     made("emart", em[em.length - 1], up1 ? 1240 : 2064, up1 ? 2524 : 1016, src, cards(up1 ? 2 : 4, up1 ? [604, 604] : [492, 492], up1 ? 32 : 32, 130), { holes:1 });
     /* the mark: one line after another is drawn in light, and the hall and the water brighten with it. The line itself is the original's, seen through a moving stencil */
     var logo = R("hanhin").querySelector('img[src$="hanhin-logo.jpg"]'), lf = logo && logo.closest("figure"), st = document.createElement("canvas"), sg = null, LN = [["M267 299H634A352 352 0 0 1 634 1003", 0, .56], ["M630 190V305", .3, .1], ["M648 412A218 218 0 1 0 858 640", .52, .48]].map(function(a){ var e = document.createElementNS("http://www.w3.org/2000/svg", "path"); e.setAttribute("d", a[0]); return [new Path2D(a[0]), e.getTotalLength(), a[1], a[2]]; }); st.width = st.height = 860;
@@ -365,7 +366,7 @@
   })();
   /* ===== the place of a work steps back out of focus and the finished thing comes before it. Beside it: what it was for, what I did, what came of it =====
      The words are the page's own; those that stood at the end of a page are brought here. A wide picture then comes nearer until it is all one sees */
-  var ACT = { beauty:"beauty-signage.jpg", hanhin:"hanhin-car.jpg", speaker:"video", bag:"bag-3.jpg", ediya:"ediya-banner.jpg", askal:"askal-key.jpg", relic:0, emart:0, cardnews:0 }, PLAIN = { relic:"w/relic-rust.jpg", emart:"w/emart-1.jpg", cardnews:"w/cardnews-3.jpg" }, SAY9 = { relic:"금속 표면의 자동차 조각이 천천히 녹슨 유물로 바뀌는 모습", emart:"이마트 장난감 기부 카드뉴스 여덟 장", cardnews:"엔터테크 카드뉴스 표지 두 장" };
+  var ACT = { beauty:"beauty-signage.jpg", hanhin:"hanhin-car.jpg", speaker:"video", bag:"bag-3.jpg", ediya:"ediya-banner.jpg", askal:"film/key.jpg", relic:0, emart:0, cardnews:0 }, PLAIN = { relic:"w/relic-rust.jpg", emart:"w/emart-1.jpg", cardnews:"w/cardnews-3.jpg" }, SAY9 = { relic:"금속 표면의 자동차 조각이 천천히 녹슨 유물로 바뀌는 모습", emart:"이마트 장난감 기부 카드뉴스 여덟 장", cardnews:"엔터테크 카드뉴스 표지 두 장" };
   var acts = {}, flat9 = reduce || HALL.flat;
   arts.forEach(function(art, i){
     var k = keys[i], what = ACT[k], f = firsts[i], box = document.createElement("div"), res = document.createElement("div"), p = document.createElement("figure"), fx = document.createElement("div"), m = null, d = deeps[k], a;
@@ -388,7 +389,7 @@
     if (q.m.loading === "lazy") q.m.loading = "eager"; var po = q.m.getAttribute("data-poster"); if (po){ q.m.removeAttribute("data-poster"); q.m.poster = po; }
     var up = up9(), cs = act.cs || (act.cs = getComputedStyle(document.documentElement)), gl = Math.max(20, W * .04), bar = up ? 74 : Math.max(62, H * .085), low = up ? 0 : H * .06, wide = !up && q.a > 1.15;
     /* its place beside the words, and the place where it is all there is */
-    var bw = up ? W - gl * 2 : W * (wide ? .625 : .40), bh = up ? H * (q.a < 1 ? .46 : .42) : H - bar - low, w = Math.min(bw, bh * q.a), h = w / q.a, x = up ? (W - w) / 2 : wide ? gl : W * .575 - w, t = up ? bar : bar + (bh - h) / 2;
+    var bw = up ? W - gl * 2 : W * (wide ? .625 : .40), bh = up ? H * (W > 720 ? (q.a < 1 ? .55 : .50) : q.a < 1 ? .46 : .42) : H - bar - low, w = Math.min(bw, bh * q.a), h = w / q.a, x = up ? (W - w) / 2 : wide ? gl : W * .575 - w, t = up ? bar : bar + (bh - h) / 2;
     var gw = W - gl * 1.5, gh = H - bar - H * .035, w1 = wide ? Math.min(gw, gh * q.a) : w, h1 = w1 / q.a, g = wide ? ease((y - 1.0) / .52) : 0, x1 = (W - w1) / 2, t1 = bar + (gh - h1) / 2;
     var on = ease((y - .20) / .30), ww = w + (w1 - w) * g, xx = x + (x1 - x) * g, tt = t + (up ? q.dy || 0 : 0) + (t1 - t) * g + (1 - on) * H * .09, sc = ww / w1 * (.965 + .035 * on);
     var key = [W, H, Math.round(w1)].join(); if (q.was !== key){ q.was = key; q.p.style.width = w1.toFixed(1) + "px"; q.p.style.height = h1.toFixed(1) + "px"; var fx = up ? gl : x + w + W * .034; q.fx.style.left = fx + "px"; q.fx.style.width = (up ? W - gl * 2 : Math.min(W - fx - gl, 420)) + "px"; q.fh = q.fx.offsetHeight; if (up){ q.dy = Math.max(0, (H - bar - h - 22 - q.fh) * .40); } q.fx.style.top = (up ? t + q.dy + h + 22 : Math.max(bar, bar + (bh - q.fh) / 2)) + "px"; }
@@ -452,7 +453,7 @@
   /* behind an open page nothing is drawn: it would also ask for its own pictures, and throw out those of the page that is open */
   function covered(){ return !busy && location.hash.length > 1 && location.hash !== "#contact"; }
   function paint(z, x){ if (on9 || covered()) return;
-    D.render(z, x); var goal = tw ? tw.b : Math.round(aim);
+    D.render(z, x); var goal = tw ? tw.b : Math.round(aim); /* the next room is still being made: until then the first one keeps its words */ if (pos === 0 && goal && D.fullReady && !D.fullReady()) goal = 0;
     panels.forEach(function(p, i){ var d = Math.abs(z - i), on = !x && (i === goal ? d < (p._v ? .5 : .3) : !tw && d < .1); if (p._v !== on){ p._v = on; p.classList.toggle("on", on); } var nr = !x && d < (i === goal ? .52 : .08); if (p._n !== nr){ p._n = nr; p.classList.toggle("near", nr); } });
     var f = z - Math.floor(z), n = f > .5 ? Math.ceil(z) : Math.floor(z), k = barInk(n) ? 1 : 0; if (ui && ui._k !== k){ ui._k = k; ui.classList.toggle("ink", !!k); } if (ui && ui._0 !== (n === 0)){ ui._0 = n === 0; } if (ui) ui.classList.toggle("at0", n === 0 && !!D.box().tall);
   }
@@ -461,6 +462,8 @@
     panels.forEach(function(q, k){ q.inert = k !== i; }); arrows();
     if (ui) ui.classList.toggle("down", i > 0);
     drawTo(i / last);
+    /* away from the address by hand: then the address bar must not go on saying "contact", or the next press on it would only close it */
+    if (i !== last && location.hash === "#contact") setTimeout(function(){ if (at === last || location.hash !== "#contact") return; cameBy = 0; location.replace("#"); setTimeout(function(){ var a = document.activeElement; if (a && a.id === "contact-toggle") a.blur(); }, 0); }, 0);
   }
   var weak = 0;
   function frame(now){

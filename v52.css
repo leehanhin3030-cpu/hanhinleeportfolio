@@ -1,0 +1,47 @@
+/* v52: the list and the about page fill the window they are in; an upright window is not a large phone: its words are larger too */
+@media (min-width:721px) and (max-width:1100px) and (orientation:portrait){
+  .fx9 .fx-k{ margin-bottom:20px; } .fx9 dl{ gap:18px; } .fx9 dt{ font-size:16px; } .fx9 dd{ font-size:clamp(18px, 2.2vw, 22px); line-height:1.5; }
+  .work .rm-c, .work .rm-b > p, .work .rm-l dd, .work .rm-u li{ line-height:1.8; } #v-reel .work .rm-say .lead{ font-size:clamp(38px, 5vw, 54px); } #v-reel .work .rm-t .lead{ font-size:clamp(32px, 4vw, 44px); }
+}
+/* a small picture under the words it belongs to, never larger than it was made */
+#v-reel .rm-card.is-few{ grid-column:auto; margin:clamp(28px, 5vh, 56px) 0 0; width:min(100%, 384px, 44vh) !important; }
+@media (min-width:1101px), (min-width:721px) and (orientation:landscape){
+  #v-reel .rm-two.is-side.is-flip .rm-card{ grid-column:7 / -1; justify-self:end; grid-row:1; } #v-reel .rm-two.is-side.is-flip .rm-s{ grid-column:1 / span 6; grid-row:1; }
+}
+/* the book can be turned with the arrow keys: one must see that one is on it */
+#v-reel .book:focus-visible{ outline:2px solid #111315 !important; outline-offset:10px; }
+/* the about page: its first sentence as large as a work's own, what is told stands under it, and the two lists of tools side by side */
+@media (min-width:1101px), (min-width:721px) and (orientation:landscape){
+  #v-about .rm-ab > .rm-s:not(.rm-sk) .rm-t{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--vg); } #v-about .rm-ab > .rm-s:not(.rm-sk) .lead{ grid-column:1 / span 10; max-width:none; font-size:clamp(34px, 3.35vw, 72px); line-height:1.34; letter-spacing:-.05em; text-wrap:balance; } #v-about .rm-ab > .rm-s:not(.rm-sk) .rm-b{ grid-column:5 / -1; margin-top:clamp(34px, 6vh, 72px); }
+  #v-about .rm-ab > .rm-sk{ display:inline-grid; width:calc(50% - 4px); vertical-align:top; grid-template-columns:minmax(0, 1fr); padding-right:var(--vg); } #v-about .rm-ab > .rm-sk + .rm-sk{ padding-left:var(--vg); padding-right:var(--gr); } #v-about .rm-ab > .rm-sk > *{ grid-column:1; } #v-about .rm-ab > .rm-sk h3{ padding:0 0 22px; }
+}
+/* two pictures on one wall end on one line */
+@media (min-width:721px){ #v-reel .rm-r.is-wall > figure{ flex:var(--r) 1 0 !important; } }
+/* an upright window: the name of a work and its line are read from further away than on a phone */
+@media (min-width:721px) and (max-width:1100px) and (orientation:portrait){
+  .dv-cap h2, .st-panel.dv .dv-cap h2, .thru .dv-cap b, .dv-first .dv-cap h2{ font-size:clamp(50px, 7.4vw, 78px) !important; } .dv-cap .dv-k{ font-size:18px !important; } .dv-cap .dv-txt p, .thru .dv-txt i, .dv-cap .dv-go{ font-size:clamp(19px, 2.35vw, 24px) !important; } .dv-cap.dv-cap{ row-gap:14px !important; } .dv-cap .dv-go{ margin-top:14px !important; } #home .dv-role{ font-size:clamp(19px, 2.35vw, 24px) !important; }
+  .work .rm-end .rm-f{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:30px var(--vg); }
+}
+/* the closing facts stand on one line across the page */
+@media (min-width:1101px), (min-width:721px) and (orientation:landscape){ .rm-end .rm-f{ grid-column:1 / -1; grid-template-columns:repeat(4, minmax(0, 1fr)); } }
+.rm-end .rm-f .fact b{ text-wrap:balance; }
+/* where a picture is still on its way there is a faint plate, not a hole */
+#v-reel .rm-card > img, #v-reel .rm-card .zoom, #v-reel .rm-r > figure > img, #v-reel .rm-r .zoom, #v-reel .rm-p.full > img, #v-reel .nt-pic > img{ background-color:rgba(255,255,255,.045); }
+/* a phone: every colour of the scale has room for its words; facing pages of the book touch, and the pages with the rules are read one by one */
+@media (max-width:720px){
+  #v-reel .work .ratio{ height:auto !important; min-height:0 !important; } #v-reel .work .ratio > div{ flex:none !important; } #v-reel .work .ratio > .r-black{ min-height:300px; } #v-reel .work .ratio > :is(.r-carbon, .r-bone, .r-midnight){ min-height:104px; } #v-reel .work .ratio > .r-taillight{ height:6px; }
+  #v-reel #r-hanhin .rm-r.is-spread{ gap:0; flex-wrap:nowrap; margin-left:0; margin-right:0; } #v-reel #r-hanhin .rm-r.col:not(.is-spread){ flex-direction:column; } #v-reel #r-hanhin .rm-r.col:not(.is-spread) > figure{ flex:none; width:100%; }
+}
+/* wherever the scale stands upright it is as tall as its colours need: four of the five were cut off in windows between a phone and a wide screen */
+@media (max-width:980px), (max-width:1100px) and (orientation:portrait){
+  #v-reel .work .ratio{ display:flex; flex-direction:column; height:auto !important; min-height:0 !important; } #v-reel .work .ratio > div{ flex:none !important; } #v-reel .work .ratio > .r-black{ height:min(72vw, 420px); } #v-reel .work .ratio > :is(.r-carbon, .r-bone, .r-midnight){ height:auto; min-height:112px; } #v-reel .work .ratio > .r-taillight{ height:8px; min-height:0; }
+}
+@media (max-width:980px), (max-width:1100px) and (orientation:portrait){ #v-reel .work .ratio > .r-midnight{ display:flex; justify-content:space-between; align-items:flex-end; } #v-reel .work .ratio > .r-midnight .tl{ position:static !important; order:2; text-align:right; padding-right:20px; margin:0; } }
+@media (max-width:980px), (max-width:1100px) and (orientation:portrait){ #v-reel .work .ratio > .r-midnight > p.tl{ padding-right:var(--gl) !important; } #v-reel .work .ratio > div > p:not(.tl){ padding-left:var(--gl) !important; } }
+/* small things: the label stands exactly over its figure, the two signs exactly in the middle of their fields */
+@media (min-width:1101px){ #v-reel .work .rm-n small:first-child{ margin-left:calc(min(14.6vw, 34vh, 300px) * .04) !important; } }
+.rm-unit .u-img img{ left:-22.1% !important; top:-28.4% !important; } .rm-unit .u-img.two img{ left:-181.9% !important; top:-30.2% !important; }
+/* the comma of a figure hangs below its line: the link under it keeps clear on every screen */
+@media (min-width:1101px){ #v-reel .work .rm-n{ line-height:1.12 !important; margin-bottom:.12em !important; } }
+/* on a very wide screen the time grows with the height as well, so that it never leaves it */
+@media (min-width:721px){ #v-reel .nt:not(.free) .nt-act:not(.bare) .nt-time{ font-size:clamp(60px, min((100vw - var(--gl) - var(--gr) - var(--pw) - 64px) / 2.1, 23vh), 17vw); } }
